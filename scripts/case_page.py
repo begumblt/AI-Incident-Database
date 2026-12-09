@@ -41,8 +41,8 @@ LINKS = {
     "jobs": "https://aisafety.com/jobs",
     "aisafety": "https://aisafety.com/",
     "maissi": "https://munichaisafety.com/student-initiative/",
-    "repo": "https://github.com/begumblt/AI-Incident-Database",
-    "issue": "https://github.com/begumblt/AI-Incident-Database/issues/new",
+    "repo": "https://github.com/begumblt/Faultwake",
+    "issue": "https://github.com/begumblt/Faultwake/issues/new",
 }
 
 
