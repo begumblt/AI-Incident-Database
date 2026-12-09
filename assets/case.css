@@ -53,12 +53,36 @@ section { max-width: 70ch; overflow-wrap: anywhere; }
 .lead p { margin: .5em 0; font-size: 1.25rem; }
 .lead small { font-size: .8rem; }
 
-/* Incident timeline (incident-timeline.css from timeline-build), in this page's palette. */
-.incident-timeline {
-  --bg: #fbfaf6; --border: #adbfba; --accent: #005e57; --muted: #4f6764;
-  margin: 2rem 0 1rem;
+/* Incident timeline: key dates on a vertical line. Dots and line share one centre
+   point and are centred on it with translate(-50%), so they cannot drift apart. */
+.incident-timeline { margin: 2rem 0 1rem; }
+.itl {
+  --itl-cx: -1.3rem;   /* line/dot centre, relative to each entry's left edge */
+  --itl-cy: .75rem;    /* dot centre below each entry's top (mid first line) */
+  list-style: none; margin: 0; padding: 0 0 0 1.75rem;
 }
+.itl-event { position: relative; padding-bottom: 1.1rem; }
+.itl-event:last-child { padding-bottom: 0; }
+.itl-event::before, .itl-event::after {
+  content: ""; position: absolute; left: var(--itl-cx); box-sizing: border-box;
+}
+.itl-event:not(:last-child)::after {   /* the line, from this dot to the next */
+  top: var(--itl-cy); bottom: calc(-1 * var(--itl-cy));
+  width: 2px; transform: translateX(-50%); background: #adbfba;
+}
+.itl-event::before {                   /* the dot */
+  top: var(--itl-cy); width: .75rem; height: .75rem; transform: translate(-50%, -50%);
+  border-radius: 50%; border: 2px solid #005e57; background: #fbfaf6; z-index: 1;
+}
+.itl-anchor::before { width: 1rem; height: 1rem; background: #005e57; }  /* filed-under date */
+.itl-date { display: block; font-size: .85rem; color: #4f6764; font-variant-numeric: tabular-nums; }
+.itl-anchor .itl-date { color: #005e57; font-weight: 650; }
+.itl-text { margin: .1rem 0 0; }
 .itl-cite { display: inline; margin: 0; font-size: .8rem; }
+@media (forced-colors: active) {
+  .itl-event::after, .itl-anchor::before { background: CanvasText; }
+  .itl-event::before { border-color: CanvasText; }
+}
 
 footer { max-width: 52rem; margin: 0 auto; padding: 1rem clamp(1rem, 5vw, 4rem) 3rem;
   border-top: 1px solid #adbfba; font-size: .9rem; color: #4f6764; }

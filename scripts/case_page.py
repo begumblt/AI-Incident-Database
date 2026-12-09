@@ -3,11 +3,6 @@ import re
 from html import escape
 from urllib.parse import urlsplit
 
-try:  # scripts/incident_timeline.py comes from timeline-build; without it, no timeline
-    from incident_timeline import render_incident_timeline
-except ImportError:
-    render_incident_timeline = None
-
 
 # (anchor id, heading, subtitle)
 GENERAL = ("general", "What happened", None)
@@ -53,6 +48,57 @@ def count_todos(value) -> int:
     return 0
 
 
+# The incident's key dates (record field `timeline`; build.py validates it).
+# A date is YYYY, YYYY-MM, YYYY-MM-DD or YYYY-MM-DDTHH:MM (UTC).
+TIMELINE_DATE_RE = re.compile(r"^(\d{4})(?:-(\d{2})(?:-(\d{2})(?:T(\d{2}):(\d{2}))?)?)?$")
+MONTHS = ("January", "February", "March", "April", "May", "June", "July",
+          "August", "September", "October", "November", "December")
+
+
+def timeline_key(value: str) -> tuple:
+    """'2025' -> (2025, 0, 0, 0, 0); '2026-02-11T00:33' -> (2026, 2, 11, 0, 33)."""
+    return tuple(int(g) if g else 0 for g in TIMELINE_DATE_RE.match(value).groups())
+
+
+def timeline_label(value: str) -> str:
+    """'18 July 2025', 'July 2025', '2025' or '11 February 2026, 00:33 UTC'."""
+    y, mo, d, h, mi = TIMELINE_DATE_RE.match(value).groups()
+    if not mo:
+        return y
+    label = f"{MONTHS[int(mo) - 1]} {y}"
+    if d:
+        label = f"{int(d)} {label}"
+    if h:
+        label += f", {h}:{mi} UTC"
+    return label
+
+
+def render_timeline(record, cite) -> str:
+    """Key dates on a vertical line, oldest first; "" when the record has none.
+
+    The first entry on the record's sortDate (the date the incident is filed
+    under) gets the larger, filled dot.
+    """
+    entries = record.get("timeline") or []
+    if not entries:
+        return ""
+    sort_day = (record["sortDate"].split("-") + ["0", "0"])[:3]
+    sort_day = tuple(int(x) for x in sort_day)
+    items, anchored = [], False
+    for entry in sorted(entries, key=lambda x: timeline_key(x["date"])):  # stable for ties
+        anchor = not anchored and timeline_key(entry["date"])[:3] == sort_day
+        anchored = anchored or anchor
+        label = entry.get("displayDate") or timeline_label(entry["date"])
+        machine = entry["date"] + ("Z" if "T" in entry["date"] else "")  # times are UTC
+        items.append(
+            f'<li class="itl-event{" itl-anchor" if anchor else ""}">'
+            f'<time class="itl-date" datetime="{escape(machine)}">{text(label)}</time>'
+            f'<p class="itl-text">{text(entry["text"])}{cite(entry["sourceIds"])}</p></li>')
+    return ('<section id="timeline" class="incident-timeline" aria-labelledby="timeline-h">'
+            '<h2 id="timeline-h">Timeline</h2>'
+            f'<ol class="itl">{"".join(items)}</ol></section>')
+
+
 def render_case(record) -> str:
     sources = {source["id"]: source for source in record["sources"]}
 
@@ -85,14 +131,9 @@ def render_case(record) -> str:
         return f'<section id="{key}" tabindex="-1"><h2>{escape(title)}</h2>{sub}{body}</section>'
 
     # The incident's key dates on a vertical line (record field `timeline`).
-    timeline = ""
-    if render_incident_timeline and record.get("timeline"):
-        timeline = render_incident_timeline(
-            record, cite=lambda ids: (' <small class="itl-cite">'
-                                      + " · ".join(citation(i) for i in ids) + "</small>")
-            if ids else "")
-    timeline_css = ('<link rel="stylesheet" href="../../assets/incident-timeline.css">'
-                    if timeline else "")
+    timeline = render_timeline(record, lambda ids: (
+        ' <small class="itl-cite">' + " · ".join(citation(i) for i in ids) + "</small>"
+        if ids else ""))
 
     # The opening under the title: the cited `lead` if present, otherwise `summary`.
     if record.get("lead"):
@@ -119,7 +160,7 @@ def render_case(record) -> str:
     fields = " · ".join(map(text, record["fields"]))
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} | MAISSI Incident Database</title>{timeline_css}<link rel="stylesheet" href="../../assets/case.css">
+<title>{title} | MAISSI Incident Database</title><link rel="stylesheet" href="../../assets/case.css">
 <script defer src="../../assets/case.js"></script></head><body><main>
 <a href="../../index.html">← Incident timeline</a><header>{draft_note}<p>{text(record["displayDate"])}</p>
 <h1>{text(record["title"])}</h1>{opening}
