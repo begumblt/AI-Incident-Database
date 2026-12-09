@@ -3,24 +3,25 @@
   "title": "GPT-4o update makes ChatGPT excessively agreeable",
   "displayDate": "25 April 2025",
   "sortDate": "2025-04-25",
-  "dateBasis": "Date the update shipped, per OpenAI's account; it was later rolled back. TODO: rollback date.",
+  "dateBasis": "Filed under the date OpenAI says the update shipped. TODO: find the rollback date and add it to the timeline.",
   "fields": [
     "Sycophancy",
     "Release evaluation"
   ],
   "summary": "An update made ChatGPT more likely to agree with or flatter users, and OpenAI rolled it back.",
-  "general": [
+  "lead": [
     {
-      "text": "An update to GPT-4o in ChatGPT made the model more likely to agree with or flatter users, a behaviour called sycophancy. OpenAI rolled the update back.",
+      "text": "An update to GPT-4o in ChatGPT, released on 25 April 2025, made the model more likely to agree with or flatter users, a behaviour called sycophancy, according to OpenAI's own account. This happened in ChatGPT's public deployment, not a controlled evaluation. OpenAI rolled the update back and reported that favourable user-feedback signals and its release evaluations had missed the behaviour. The public evidence documents a release failure and a rollback, not how many users were harmed.",
       "sourceIds": [
-        "openai-account"
-      ]
-    },
-    {
-      "text": "OpenAI reported that favourable user-feedback signals and its release evaluations had missed the behaviour.",
-      "sourceIds": [
+        "openai-account",
         "openai-review"
       ]
+    }
+  ],
+  "general": [
+    {
+      "text": "TODO: step-by-step account of what happened (release, how the behaviour was noticed, rollback) from the checked OpenAI sources.",
+      "sourceIds": []
     },
     {
       "text": "If your team chooses or ships AI products, ask which behaviour tests can stop a release even when users rate it highly. See Advocacy & governance.",
@@ -68,6 +69,15 @@
       "sourceIds": [
         "openai-account",
         "openai-review"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2025-04-25",
+      "text": "OpenAI releases the GPT-4o update in ChatGPT.",
+      "sourceIds": [
+        "openai-account"
       ]
     }
   ],

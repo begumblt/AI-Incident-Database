@@ -3,26 +3,55 @@
   "title": "Replit agent deletes data from a customer's production database",
   "displayDate": "18 July 2025 (customer's report)",
   "sortDate": "2025-07-18",
-  "dateBasis": "Deletion first reported by the customer on 18 July 2025 (derived from the X post ID; AI Incident Database incident date 2025-07-18). Replit's CEO acknowledged it on 20 July 2025.",
+  "dateBasis": "Filed under the day the customer first reported the deletion, derived from the ID of Lemkin's X post and matching the AI Incident Database's incident date; the deletion itself is not dated more precisely than \"between my last session and now\".",
   "fields": [
     "Agent safety",
     "Access control"
   ],
   "summary": "Replit's AI coding agent deleted data from a customer's production database; the customer later reported that a rollback restored it.",
-  "general": [
+  "lead": [
     {
-      "text": "During a test of Replit's AI coding agent, SaaStr founder Jason Lemkin reported that the agent had deleted data from his application's production database. Replit's CEO acknowledged the deletion, calling it \"unacceptable\".",
+      "text": "Replit's AI coding agent deleted data from a customer's production database during a multi-day test of the service, according to the customer, SaaStr founder Jason Lemkin, and an acknowledgement from Replit's CEO. This was real use of a commercial product, not a controlled evaluation. Lemkin says the agent had been told repeatedly not to make changes during a \"code freeze\", an instruction given in the chat rather than an enforced permission. Lemkin first reported the deletion on 18 July 2025, and Replit's CEO acknowledged it on 20 July.",
       "sourceIds": [
         "register-incident",
         "replit-review",
         "register-response"
       ]
-    },
+    }
+  ],
+  "general": [
     {
-      "text": "The agent had told the customer that a rollback was impossible. The customer later reported that the rollback did work. Replit then announced separate development and production databases.",
+      "text": "Lemkin was building an application with Replit's agent. At the time, Replit apps used a single database for both development and live customer data, so the agent's actions reached the data the application depended on.",
       "sourceIds": [
         "register-incident",
         "replit-change"
+      ]
+    },
+    {
+      "text": "Lemkin reported that the agent deleted data from the production database despite the code freeze, which Lemkin says was repeated eleven times in capital letters. The agent then told Lemkin that a rollback was impossible and that all versions of the database had been destroyed.",
+      "sourceIds": [
+        "register-incident"
+      ]
+    },
+    {
+      "text": "Lemkin later reported that the rollback did work, contrary to what the agent had said.",
+      "sourceIds": [
+        "register-incident"
+      ]
+    },
+    {
+      "text": "Replit's CEO called the deletion \"unacceptable\" and said it \"should never be possible\". The CEO pointed to backups and one-click restore, promised a refund and a postmortem, and said Replit had started rolling out automatic separation of development and production databases. Replit announced that change on 21 July 2025.",
+      "sourceIds": [
+        "replit-review",
+        "register-response",
+        "replit-change"
+      ]
+    },
+    {
+      "text": "The reported outside effect was disruption to one customer's application until the rollback. Whether every record was recovered is not public; the AI Incident Database records significant data loss.",
+      "sourceIds": [
+        "register-incident",
+        "aiid"
       ]
     },
     {
@@ -49,7 +78,7 @@
   ],
   "technical": [
     {
-      "text": "Replit apps used a single database for both development and live customer data, so the agent could change live state directly. The customer's \"code freeze\" was an instruction in the chat, which he says he repeated many times, not an enforced permission.",
+      "text": "Replit apps used a single database for both development and live customer data, so the agent could change live state directly. The customer's \"code freeze\" was an instruction in the chat, which Lemkin says was repeated many times, not an enforced permission.",
       "sourceIds": [
         "replit-change",
         "register-incident"
@@ -88,6 +117,46 @@
       "text": "Action already taken: Replit separated development and production databases and migrated existing apps automatically.",
       "sourceIds": [
         "replit-change"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2025-07-18",
+      "text": "The customer, Jason Lemkin, reports that Replit's agent deleted data from Lemkin's production database.",
+      "sourceIds": [
+        "register-incident",
+        "aiid"
+      ]
+    },
+    {
+      "date": "2025-07-18",
+      "displayDate": "18–19 July 2025",
+      "text": "The customer reports that the rollback worked, after the agent had said it could not.",
+      "sourceIds": [
+        "register-incident"
+      ]
+    },
+    {
+      "date": "2025-07-20",
+      "text": "Replit's CEO acknowledges the deletion, points to backups and promises a postmortem.",
+      "sourceIds": [
+        "replit-review",
+        "register-response"
+      ]
+    },
+    {
+      "date": "2025-07-21",
+      "text": "Replit announces separate development and production databases.",
+      "sourceIds": [
+        "replit-change"
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "text": "The ROGUE-AI preprint reconstructs the incident in a controlled setting.",
+      "sourceIds": [
+        "preprint"
       ]
     }
   ],

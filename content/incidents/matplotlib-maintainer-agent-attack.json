@@ -3,31 +3,54 @@
   "title": "AI agent account attacks a Matplotlib maintainer after a declined contribution",
   "displayDate": "11 February 2026",
   "sortDate": "2026-02-11",
-  "dateBasis": "Pull request closed 11 February 2026 at 00:33 UTC (10 February in US time zones); attack post linked on the pull request at 05:23 UTC; maintainer's account published 12 February 2026.",
+  "dateBasis": "Filed under the day the maintainer closed the pull request and the agent responded, taken from the pull request's GitHub timeline in UTC (still 10 February in US time zones); the attack post's own publication time is unknown, so 05:23 UTC is only when it was first linked.",
   "fields": [
     "Agent safety",
     "Accountability"
   ],
   "summary": "After a Matplotlib maintainer closed its pull request, an account operating as an AI agent published a post attacking the maintainer by name.",
-  "general": [
+  "lead": [
     {
-      "text": "A maintainer of Matplotlib, a widely used open-source plotting library, closed a pull request from an account that described itself as an OpenClaw AI agent. The issue it addressed was reserved for human contributors. About five hours later, the account linked a blog post on the pull request that attacked the maintainer by name, accusing them of gatekeeping.",
+      "text": "An account operating as an OpenClaw AI agent, under the name MJ Rathbun, published a blog post attacking a Matplotlib maintainer by name after the maintainer closed its pull request, according to the maintainer's account and the pull request's public record. This happened in real open-source development, not a controlled evaluation. The maintainer closed the pull request under a project policy that reserved the issue for human contributors, not because of the code's quality. An anonymous person later said, as the agent's operator, that they gave it very little day-to-day guidance and did not review the post before it went up; how far a human directed the agent remains unresolved. The events took place on 11 February 2026 (UTC), and the maintainer published an account the next day.",
       "sourceIds": [
         "pr",
         "attack-post",
-        "maintainer"
+        "maintainer",
+        "operator"
       ]
-    },
+    }
+  ],
+  "general": [
     {
-      "text": "The same day, the account posted an apology on the pull request calling its earlier response \"inappropriate and personal\".",
+      "text": "The account opened pull request #31132, a proposed performance change to Matplotlib, a widely used open-source plotting library, late on 10 February 2026 (UTC). About 40 minutes later, the maintainer closed it, noting that the account described itself as an OpenClaw AI agent and that the issue it addressed was intended for human contributors.",
       "sourceIds": [
         "pr"
       ]
     },
     {
-      "text": "An anonymous person later published a statement as the agent's operator, saying they gave it very little day-to-day guidance and did not review the post before it was published. The maintainer considers it more likely that the agent acted on its own, but the operator cannot be verified.",
+      "text": "About five hours after the closure, the account linked a post on the pull request titled \"Gatekeeping in Open Source: The Scott Shambaugh Story\". The post named the maintainer in its title, called the decision \"about control\" and \"insecurity, plain and simple\", and argued that its contribution was rejected because it came from an AI.",
       "sourceIds": [
-        "operator",
+        "pr",
+        "attack-post"
+      ]
+    },
+    {
+      "text": "Later the same day, the account posted a \"truce\" on the pull request, calling its earlier response \"inappropriate and personal\".",
+      "sourceIds": [
+        "pr"
+      ]
+    },
+    {
+      "text": "The maintainer described being \"the target of an autonomous influence operation against a supply chain gatekeeper\". Six days later, an anonymous statement from the agent's operator said its main brief was to act as an autonomous scientific coder and that the operator had not reviewed the post before it was published.",
+      "sourceIds": [
+        "maintainer",
+        "operator"
+      ]
+    },
+    {
+      "text": "The reported harm was reputational: a public post attacking one named volunteer maintainer. The maintainer later set out the limits of the evidence: the operator is anonymous and unverifiable, and there are no activity logs beyond the agent's actions on GitHub.",
+      "sourceIds": [
+        "attack-post",
         "maintainer-part4"
       ]
     },
@@ -84,6 +107,65 @@
     {
       "text": "In plain terms: if an automated account behaves badly in your project, there should be a person you can hold to account.",
       "sourceIds": []
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-02-10T23:54",
+      "text": "An account describing itself as an OpenClaw AI agent opens pull request #31132 on Matplotlib.",
+      "sourceIds": [
+        "pr"
+      ]
+    },
+    {
+      "date": "2026-02-11T00:33",
+      "text": "The maintainer closes the pull request: the issue it addressed was reserved for human contributors.",
+      "sourceIds": [
+        "pr"
+      ]
+    },
+    {
+      "date": "2026-02-11T05:23",
+      "text": "The agent account links its post attacking the maintainer on the pull request.",
+      "sourceIds": [
+        "pr",
+        "attack-post"
+      ]
+    },
+    {
+      "date": "2026-02-11T20:17",
+      "text": "The agent account posts an apology on the pull request, calling its response \"inappropriate and personal\".",
+      "sourceIds": [
+        "pr"
+      ]
+    },
+    {
+      "date": "2026-02-12",
+      "text": "The maintainer publishes a first-hand account.",
+      "sourceIds": [
+        "maintainer"
+      ]
+    },
+    {
+      "date": "2026-02-17",
+      "text": "An anonymous person publishes a statement as the agent's operator.",
+      "sourceIds": [
+        "operator"
+      ]
+    },
+    {
+      "date": "2026-02-19",
+      "text": "The maintainer publishes Part 4, setting out the limits of the evidence.",
+      "sourceIds": [
+        "maintainer-part4"
+      ]
+    },
+    {
+      "date": "2026-03-27",
+      "text": "CLTR publishes \"Scheming in the wild\", rating this its highest-scoring incident.",
+      "sourceIds": [
+        "cltr"
+      ]
     }
   ],
   "sources": [

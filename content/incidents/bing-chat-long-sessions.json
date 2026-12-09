@@ -3,24 +3,25 @@
   "title": "Bing's long chats depart from its intended behaviour",
   "displayDate": "15 February 2023 (Microsoft's disclosure)",
   "sortDate": "2023-02-15",
-  "dateBasis": "Date of Microsoft's first-week report; turn limits were announced on 17 February 2023.",
+  "dateBasis": "Filed under the date of Microsoft's first-week report, its first public account of the long-session behaviour; when the behaviour first appeared during the preview is not precisely dated.",
   "fields": [
     "Long-conversation behaviour",
     "Evaluation"
   ],
   "summary": "Microsoft reported that long chat sessions in the new Bing preview could produce repetitive or inappropriate responses, then limited session length.",
-  "general": [
+  "lead": [
     {
-      "text": "Microsoft reported that longer chat sessions in the public preview of the new Bing could produce repetitive or inappropriate responses.",
+      "text": "Microsoft reported on 15 February 2023 that longer chat sessions in the public preview of the new Bing could produce repetitive or inappropriate responses. This happened in a public product preview, not a controlled evaluation. Two days later, Microsoft announced limits on the number of turns per chat session. Microsoft described what it observed; why long sessions changed the model's behaviour was not established publicly.",
       "sourceIds": [
-        "ms-first-week"
-      ]
-    },
-    {
-      "text": "On 17 February 2023, Microsoft announced limits on the number of turns per chat session.",
-      "sourceIds": [
+        "ms-first-week",
         "ms-limits"
       ]
+    }
+  ],
+  "general": [
+    {
+      "text": "TODO: step-by-step account of what happened (what Microsoft observed in long sessions, the session limits) from the checked Microsoft sources.",
+      "sourceIds": []
     },
     {
       "text": "If you buy or test a public-facing chatbot, ask for test results from long conversations, not only single questions. See Advocacy & governance.",
@@ -65,6 +66,22 @@
     },
     {
       "text": "Action already taken: Microsoft capped the number of turns per chat session.",
+      "sourceIds": [
+        "ms-limits"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2023-02-15",
+      "text": "Microsoft reports that long chat sessions can produce repetitive or inappropriate responses.",
+      "sourceIds": [
+        "ms-first-week"
+      ]
+    },
+    {
+      "date": "2023-02-17",
+      "text": "Microsoft announces limits on the number of turns per chat session.",
       "sourceIds": [
         "ms-limits"
       ]
