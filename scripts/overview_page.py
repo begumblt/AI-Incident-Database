@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from case_page import (KIND_NOTES, anchor_index, kind_pill, label_legend,  # noqa: E402
-                       make_citation, render_paragraph, text, timeline_item)
+                       make_citation, render_paragraph, text, timeline_list)
 from incident_timeline import (KINDS, date_key, day_number, entry_label,  # noqa: E402
                                sorted_entries)
 
@@ -213,12 +213,13 @@ def render_detail(r: dict, published_status: str) -> str:
     shown = own[first:first + KEY_DATES]
     dates = ""
     if shown:
-        items = "".join(timeline_item(x, citation, i == anchor) for i, x in shown)
+        sources = {source["id"]: source for source in r["sources"]}
+        items = timeline_list(shown, sources, anchor)
         rest = len(entries) - len(shown)
         more = (f'<p class="more-line"><a class="more" href="{case}#timeline">Full timeline'
                 + (f' ({rest} more date{"s" if rest != 1 else ""})' if rest > 0 else "")
                 + '</a></p>')
-        dates = f'<section class="key-dates"><h3>Key dates</h3><ol class="itl">{items}</ol>{more}</section>'
+        dates = f'<section class="key-dates"><h3>Key dates</h3>{items}{more}</section>'
 
     counts = [f'<a href="{case}#sources">{len(r["sources"])} sources</a>']
     if r.get("verification"):

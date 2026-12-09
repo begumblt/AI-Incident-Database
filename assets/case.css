@@ -1,38 +1,116 @@
-/* Case pages in the site's own style: timeline.css brings the MAIS colours (tokens.css),
-   the system font and the page width. Begüm's case-page theme (colours, Georgia
-   headings, type sizes) stays on the case-pages branch. */
+/* Case pages and the marks shared with the overview.
+   timeline.css brings the MAIS colours (tokens.css) and the system font.
+   Shared marks (any page): verification labels, kind labels, the dated timeline,
+   TODO marks, date facts, tags. Case-page layout is scoped to body.case-page:
+   a contents sidebar, the article, a Key facts box beside the lead, numbered references. */
 @import url("timeline.css");
 
-main > a:first-child { display: inline-block; padding-top: 1.25rem; font-size: .9rem; }
-header { margin: 1rem 0 1.5rem; }
-h1 { margin: .2rem 0 .5rem; font-size: 1.9rem; line-height: 1.2; }
-h2 { margin: 2rem 0 .5rem; font-size: 1.35rem; line-height: 1.25; }
-h3 { font-size: 1.05rem; }
-header > p, header > small { color: var(--muted); }
-.summary { margin: .25rem 0; font-size: 1.05rem; color: var(--text) !important; }
-nav[aria-label="Case sections"] {
-  display: flex; flex-wrap: wrap; gap: .25rem 1rem;
-  margin: 1rem 0; padding: .6rem 0; font-size: .9rem;
-  border-block: 1px solid var(--border);
+:root {
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --paper: #ffffff;
+  /* One colour per kind of dated entry, used for its label and its dot. */
+  --k-event: #1747c2;
+  --k-disclosure: #b45309;
+  --k-response: #15803d;
+  --k-research: #7c3aed;
+  --k-context: #6b7c93;
 }
+
+/* ---------------------------------------------------------------- shared marks */
+
 small { display: block; margin-top: .25em; font-size: .8rem; }
-section { scroll-margin-top: 1rem; }
-
-.subtitle { margin: -.3em 0 1em; font-size: 1rem; font-weight: 600; color: var(--muted); }
-
-/* Tabs below What happened (assets/case.js). Without JavaScript the panels stay stacked. */
-.case-tabs { margin-top: 3rem; }
-.tablist { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 1px solid var(--border); }
-.tablist [role="tab"] {
-  margin-bottom: -1px; padding: .6rem 1.1rem;
-  border: 1px solid transparent; border-bottom: 0; border-radius: 10px 10px 0 0;
-  background: none; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer;
+.tags { display: flex; flex-wrap: wrap; gap: .25rem; }
+.tag { padding: 0 .5em; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); font-size: .74rem; color: var(--muted); white-space: nowrap; }
+.draft-note {
+  display: inline-block; padding: .05rem .55rem;
+  border: 1px dashed var(--muted); border-radius: 6px; font-size: .8rem; color: var(--muted);
 }
-.tablist [role="tab"]:hover { color: var(--accent); background: var(--accent-soft); }
-.tablist [role="tab"][aria-selected="true"] {
-  color: var(--text); background: var(--bg); border-color: var(--border); box-shadow: inset 0 3px 0 var(--accent);
+.para-heading { margin: 1.4rem 0 .3rem; font-size: 1.02rem; }
+.relation { display: block; margin-top: 1rem; font-size: .72rem; font-weight: 650; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.cites { color: var(--muted); }
+
+/* Verification labels (paragraph field `label`): always a word, never colour alone. */
+.vlabel {
+  display: inline-block; margin-right: .15em; padding: 0 .45em;
+  border: 1px solid; border-radius: 999px;
+  font: 650 .7rem/1.55 system-ui, sans-serif; letter-spacing: .02em; white-space: nowrap;
+  vertical-align: .1em;
 }
-.case-tabs [hidden] { display: none; }
+.vlabel-established { background: #dff0e5; border-color: #8fc3a2; color: #14532d; }
+.vlabel-reported    { background: #fbefd2; border-color: #d9b565; color: #6b4500; }
+.vlabel-inferred    { background: var(--accent-soft); border-color: #9db4ea; color: #12379a; }
+.vlabel-unverified  { background: #f6e4e4; border-color: #c98f8f; border-style: dashed; color: #7a1f1f; }
+.legend { margin: .9rem 0 0; font-size: .85rem; color: var(--muted); }
+.legend summary { cursor: pointer; color: var(--accent); width: fit-content; }
+.legend ul { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .35rem; }
+
+/* What a dated entry is (timeline field `kind`): small capitals in the kind's colour. */
+.kind {
+  margin-right: .3em;
+  font: 700 .64rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  white-space: nowrap; vertical-align: .12em;
+}
+.kind-event { color: var(--k-event); }
+.kind-disclosure { color: var(--k-disclosure); }
+.kind-response { color: var(--k-response); }
+.kind-research { color: var(--k-research); }
+.kind-context { color: var(--k-context); }
+.kind-legend { list-style: none; display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; margin: 0 0 1.1rem; padding: 0; font-size: .78rem; color: var(--muted); }
+.kind-legend li { display: flex; align-items: baseline; gap: .1rem; }
+
+/* The dated timeline: date column, dot on a vertical line, kind, text linked to its source. */
+.tle-list { list-style: none; margin: 0; padding: 0; }
+.tle {
+  position: relative; display: grid; grid-template-columns: 6.6rem 1fr; gap: 0 1.6rem;
+  padding: 0 0 1rem;
+}
+.tle::before {   /* the line */
+  content: ""; position: absolute; left: calc(6.6rem + .8rem); top: 0; bottom: 0;
+  width: 1px; background: var(--border); transform: translateX(-50%);
+}
+.tle:first-child::before { top: .55rem; }
+.tle:last-child::before { bottom: auto; height: .55rem; }
+.tle::after {    /* the dot */
+  content: ""; position: absolute; left: calc(6.6rem + .8rem); top: .55rem;
+  width: .55rem; height: .55rem; border-radius: 50%; transform: translate(-50%, -50%);
+  background: var(--dot); box-shadow: 0 0 0 3px var(--paper);
+}
+.tle { --dot: var(--k-context); }
+.tle-event { --dot: var(--k-event); }
+.tle-disclosure { --dot: var(--k-disclosure); }
+.tle-response { --dot: var(--k-response); }
+.tle-research { --dot: var(--k-research); }
+.tle-plain::after { background: var(--paper); border: 1.5px solid var(--muted); box-sizing: border-box; }
+/* The date the incident is filed under: a larger dot with a ring in its own colour. */
+.tle-anchor::after { width: .75rem; height: .75rem; box-shadow: 0 0 0 2.5px var(--paper), 0 0 0 4px var(--dot); }
+.tle-date {
+  justify-self: end; text-align: right; padding-top: .08rem;
+  font: .72rem/1.5 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.tle-date span { display: block; font-size: .66rem; }
+.tle-anchor .tle-date { color: var(--text); font-weight: 700; }
+.tle-body { font-size: .86rem; line-height: 1.45; }
+.tle-link { color: var(--text); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 2px; }
+.tle-link:hover { color: var(--accent); text-decoration-color: currentColor; }
+.tle-domain { margin-left: .25em; font: .68rem var(--mono); color: var(--muted); text-decoration: none; white-space: nowrap; }
+a.tle-domain:hover { color: var(--accent); text-decoration: underline; }
+.tle-when { display: block; margin-top: .1rem; font-size: .76rem; font-style: italic; color: var(--muted); }
+.tle-gap {
+  position: relative; margin: -.35rem 0 .65rem; padding-left: calc(6.6rem + 1.6rem);
+  font-size: .72rem; font-style: italic; color: var(--muted);
+}
+.tle-gap::before {
+  content: ""; position: absolute; left: calc(6.6rem + .8rem); top: -.5rem; bottom: -.65rem;
+  border-left: 1px dashed var(--border);
+}
+.tle-more { margin-top: .6rem; }
+.tle-more summary { cursor: pointer; color: var(--accent); font-size: .88rem; margin-bottom: .9rem; }
+
+/* The event and its disclosure, named separately (record fields eventDate, disclosureDate). */
+.date-facts { display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; margin: .9rem 0 .4rem; }
+.date-facts div { display: grid; }
+.date-facts dt { font-weight: 650; font-size: .7rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.date-facts dd { margin: 0; font-weight: 600; color: var(--text); }
 
 /* Unfinished work in drafts. Reviewed records cannot contain TODO. */
 .todo {
@@ -45,102 +123,130 @@ section { scroll-margin-top: 1rem; }
   background: #a36a00; color: #fff; font: 700 .72em/1.5 system-ui, sans-serif;
   font-style: normal; letter-spacing: .04em; vertical-align: .1em;
 }
-.draft-note {
-  display: inline-block; padding: .2rem .6rem;
-  border: 1px dashed var(--muted); border-radius: 6px; font-size: .9rem; color: var(--muted);
+
+/* Tabs (the overview's five views). */
+.tablist { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 1px solid var(--border); }
+.tablist [role="tab"] {
+  margin-bottom: -1px; padding: .6rem 1.1rem;
+  border: 1px solid transparent; border-bottom: 0; border-radius: 10px 10px 0 0;
+  background: none; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer;
 }
+.tablist [role="tab"]:hover { color: var(--accent); background: var(--accent-soft); }
+.tablist [role="tab"][aria-selected="true"] {
+  color: var(--text); background: var(--bg); border-color: var(--border); box-shadow: inset 0 3px 0 var(--accent);
+}
+
 @media (forced-colors: active) {
-  .tablist [role="tab"][aria-selected="true"] { border-color: Highlight; }
+  .tle::after { background: CanvasText; }
   .todo { border-color: CanvasText; }
+  .tablist [role="tab"][aria-selected="true"] { border-color: Highlight; }
 }
 
-/* Cited opening under the title (record field `lead`). */
-.lead p { margin: .4em 0; font-size: 1.05rem; color: var(--text); }
-.lead small { font-size: .8rem; }
+/* ---------------------------------------------------------------- case page */
 
-/* Incident timeline: key dates on a vertical line. Dots and line share one centre
-   point and are centred on it with translate(-50%), so they cannot drift apart. */
-.incident-timeline { margin: 2rem 0 1rem; }
-.itl {
-  --itl-cx: -1.3rem;   /* line/dot centre, relative to each entry's left edge */
-  --itl-cy: .75rem;    /* dot centre below each entry's top (mid first line) */
-  list-style: none; margin: 0; padding: 0 0 0 1.75rem;
+body.case-page { max-width: 80rem; padding: 0 20px 2rem; }
+.case-page .topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .9rem 0; border-bottom: 1px solid var(--border);
 }
-.itl-event { position: relative; padding-bottom: 1.1rem; }
-.itl-event:last-child { padding-bottom: 0; }
-.itl-event::before, .itl-event::after {
-  content: ""; position: absolute; left: var(--itl-cx); box-sizing: border-box;
-}
-.itl-event:not(:last-child)::after {   /* the line, from this dot to the next */
-  top: var(--itl-cy); bottom: calc(-1 * var(--itl-cy));
-  width: 2px; transform: translateX(-50%); background: var(--border);
-}
-.itl-event::before {                   /* the dot */
-  top: var(--itl-cy); width: .75rem; height: .75rem; transform: translate(-50%, -50%);
-  border-radius: 50%; border: 2px solid var(--accent); background: var(--bg); z-index: 1;
-}
-.itl-anchor::before { width: 1rem; height: 1rem; background: var(--accent); }  /* filed-under date */
-.itl-date { display: block; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.itl-anchor .itl-date { color: var(--accent); font-weight: 650; }
-.itl-text { margin: .1rem 0 0; }
-.itl-cite { display: inline; margin: 0; font-size: .8rem; }
-@media (forced-colors: active) {
-  .itl-event::after, .itl-anchor::before { background: CanvasText; }
-  .itl-event::before { border-color: CanvasText; }
-}
+.case-page .brand { color: var(--text); text-decoration: none; font-weight: 750; letter-spacing: -.01em; }
+.case-page .brand span { font-weight: 400; color: var(--muted); }
 
-body > footer {
-  margin-top: 3rem; padding-top: 1rem;
-  border-top: 1px solid var(--border);
-  font-size: .9rem; color: var(--muted);
+.case-layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.75rem; align-items: start; padding-top: 1.25rem; }
+
+/* Contents sidebar */
+.toc { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; font-size: .8rem; }
+.toc-back { display: inline-block; margin-bottom: .8rem; font-size: .82rem; text-decoration: none; }
+.toc-back:hover { text-decoration: underline; }
+.toc summary {
+  list-style: none; margin-bottom: .3rem; cursor: default;
+  font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
 }
+.toc summary::-webkit-details-marker { display: none; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 0; }
+.toc a { display: block; padding: .18rem .5rem; border-left: 2px solid transparent; color: var(--text); text-decoration: none; line-height: 1.35; }
+.toc ol ol a { padding-left: 1.15rem; color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+.toc a.is-current { border-left-color: var(--text); font-weight: 650; color: var(--text); }
+/* With the script, a section's subheadings show only while it is being read. */
+.toc.is-live ol ol { display: none; }
+.toc.is-live li.is-open > ol { display: block; }
 
-/* Paragraph subheadings (record field `heading`) and research relation. */
-.para-heading { margin: 1.4rem 0 .3rem; font-size: 1.02rem; }
-.relation { display: block; margin-top: 1rem; font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-.relation + p { margin-top: .15rem; }
-.pathways-h { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 1.15rem; }
-.cites { color: var(--muted); }
-
-/* Verification labels (paragraph field `label`): always a word, never colour alone. */
-.vlabel {
-  display: inline-block; margin-right: .15em; padding: 0 .45em;
-  border: 1px solid; border-radius: 999px;
-  font: 650 .72rem/1.55 system-ui, sans-serif; letter-spacing: .02em; white-space: nowrap;
-  vertical-align: .08em;
+/* Article: header and lead on the left, Key facts on the right, the rest below. */
+.article {
+  display: grid; grid-template-columns: minmax(0, 1fr) 17rem; column-gap: 2.25rem; align-items: start;
+  padding: 2rem 2.25rem 2.5rem; background: var(--paper); border: 1px solid var(--border); border-radius: 10px;
 }
-.vlabel-established { background: #dff0e5; border-color: #8fc3a2; color: #14532d; }
-.vlabel-reported    { background: #fbefd2; border-color: #d9b565; color: #6b4500; }
-.vlabel-inferred    { background: var(--accent-soft); border-color: #9db4ea; color: #12379a; }
-.vlabel-unverified  { background: #f6e4e4; border-color: #c98f8f; border-style: dashed; color: #7a1f1f; }
-.legend { margin: .9rem 0 0; font-size: .88rem; color: var(--muted); }
-.legend summary { cursor: pointer; color: var(--accent); width: fit-content; }
-.legend ul { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .35rem; }
+.article:focus { outline: none; }
+.article > * { grid-column: 1; }
+.article > .facts { grid-column: 2; grid-row: 1 / span 4; }
+.article > .sec:not(#timeline) { grid-column: 1 / -1; max-width: 46rem; }
+.article-head h1 { margin: .35rem 0 .2rem; font-size: 2rem; line-height: 1.15; letter-spacing: -.015em; }
+.head-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0; }
+.head-date { margin: 0; font-size: .85rem; color: var(--muted); }
+.lead p { margin: 1rem 0 0; font-size: 1.04rem; line-height: 1.65; }
+.basis { margin: .9rem 0 0; font-size: .8rem; color: var(--muted); }
 
-/* What a dated entry is (timeline field `kind`). */
-.kind {
-  display: inline-block; margin-right: .15em; padding: 0 .4em;
-  border: 1px solid var(--border); border-radius: 4px; background: var(--surface);
-  font: 650 .7rem/1.55 system-ui, sans-serif; letter-spacing: .03em; text-transform: uppercase;
-  color: var(--muted); white-space: nowrap; vertical-align: .08em;
+.fn { margin-left: .08em; font-size: .64em; line-height: 0; white-space: nowrap; }
+.fn a { color: var(--accent); text-decoration: none; }
+.fn a:hover { text-decoration: underline; }
+
+.sec { scroll-margin-top: 1rem; }
+.sec:focus, .sec h3:focus { outline: none; }
+.sec h2 { margin: 2.4rem 0 .2rem; padding-bottom: .35rem; border-bottom: 1px solid var(--border); font-size: 1.3rem; }
+#timeline h2 { margin-bottom: 1rem; }
+.sec .subtitle { margin: .3rem 0 1rem; font-size: .88rem; color: var(--muted); }
+.sec h3 { margin: 1.6rem 0 .3rem; font-size: 1rem; scroll-margin-top: 1rem; }
+.sec p { margin: .6rem 0; line-height: 1.6; }
+.sec .relation + .vlabel, .sec .relation { margin-top: 0; }
+.sec p .relation { display: block; margin: 0 0 .1rem; }
+.pathways-h { margin-top: 2rem !important; padding-top: 1rem; border-top: 1px dashed var(--border); }
+.updated { font-size: .8rem; color: var(--muted); }
+
+/* Key facts */
+.facts {
+  margin-top: .4rem; padding: .7rem .8rem .8rem;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px; font-size: .78rem;
 }
-.kind-event { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.kind-disclosure { background: var(--bg); border-color: var(--accent); color: var(--accent); }
-.kind-response { border-color: var(--text); color: var(--text); }
-.kind-legend { margin: 0 0 1rem; font-size: .82rem; color: var(--muted); line-height: 1.9; }
-.kind-note { margin-right: .8em; }
-.itl-disclosure::before { border-radius: 2px; transform: translate(-50%, -50%) rotate(45deg); }
-.itl-response::before { border-radius: 2px; border-color: var(--text); background: var(--text); width: .6rem; height: .6rem; }
-.itl-research::before, .itl-context::before { border-color: var(--muted); width: .55rem; height: .55rem; }
-.itl-more { margin-top: 1rem; }
-.itl-more summary { cursor: pointer; color: var(--accent); font-size: .92rem; }
-.itl-more .itl { margin-top: .9rem; }
+.facts h2 { margin: 0 0 .4rem; font-size: .82rem; }
+.facts dl { margin: 0; }
+.kf-band {
+  margin: .7rem -.8rem .35rem; padding: .2rem .8rem;
+  background: var(--surface); text-align: center;
+  font-size: .62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+}
+.kf-row { display: grid; grid-template-columns: 4.6rem 1fr; gap: .5rem; padding: .18rem 0; }
+.kf-row dt { color: var(--muted); }
+.kf-row dd { margin: 0; line-height: 1.4; }
+.kf-num { display: grid; grid-template-columns: 2.4rem 1fr; align-items: baseline; padding: .12rem 0; }
+.kf-num span:first-child { font: 650 .8rem var(--mono); }
+.kf-legend .legend { margin-top: .35rem; font-size: .76rem; }
 
-.source-list { padding-left: 1.4rem; font-size: .9rem; }
-.source-list li { margin: .25rem 0; }
+/* References */
+.refs { margin: 0; padding-left: 2rem; font-size: .84rem; }
+.refs li { margin: .3rem 0; padding-left: .2rem; scroll-margin-top: 1rem; }
+.refs li:target { background: var(--accent-soft); border-radius: 4px; }
+.ref-domain { margin-left: .3em; font: .7rem var(--mono); color: var(--muted); }
 
-/* The event and its disclosure, named separately (record fields eventDate, disclosureDate). */
-.date-facts { display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; margin: .9rem 0 .4rem; }
-.date-facts div { display: grid; }
-.date-facts dt { font-weight: 650; font-size: .7rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
-.date-facts dd { margin: 0; font-weight: 600; color: var(--text); }
+.page-foot { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: .85rem; color: var(--muted); }
+
+@media (max-width: 68rem) {
+  .article { grid-template-columns: minmax(0, 1fr); padding: 1.5rem 1.4rem 2rem; }
+  .article > .facts { grid-column: 1; grid-row: auto; margin-top: 1.2rem; }
+}
+@media (max-width: 52rem) {
+  .case-layout { grid-template-columns: 1fr; gap: 1rem; }
+  .toc { position: static; max-height: none; }
+  .toc-box { padding: .5rem .7rem; background: var(--paper); border: 1px solid var(--border); border-radius: 8px; }
+  .toc summary { cursor: pointer; margin: 0; }
+  .toc-box[open] summary { margin-bottom: .4rem; }
+  .article-head h1 { font-size: 1.6rem; }
+  /* One column: the date sits above its entry, the line runs down the left edge. */
+  .tle { grid-template-columns: 1fr; padding-left: 1.4rem; }
+  .tle::before, .tle::after { left: .45rem; }
+  .tle-date { justify-self: start; text-align: left; }
+  .tle-date span { display: inline; margin-left: .5em; }
+  .tle-gap { padding-left: 1.4rem; }
+  .tle-gap::before { left: .45rem; }
+}
