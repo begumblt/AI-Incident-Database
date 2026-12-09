@@ -91,5 +91,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .relation { font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
 .action { padding: .75rem 1rem; border-left: 3px solid var(--accent); background: var(--accent-soft); }
 .cite { text-decoration: none; font-size: .85em; }
-.case-summary { margin: .25rem 0; font-size: 1.05rem; }
+.case-summary, .case-lead p { margin: .25rem 0; font-size: 1.05rem; }
+.case-lead p + p { margin-top: .6rem; }
 .case-fields, .reviewed { margin: 0; font-size: .85rem; color: var(--muted); }

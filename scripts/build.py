@@ -10,12 +10,17 @@ See SCHEMA.md for the record format and the render_case contract.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
 import shutil
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from incident_timeline import (  # noqa: E402
+    STYLESHEET as TIMELINE_CSS, render_incident_timeline, validate_timeline)
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT_DIR = ROOT / "content" / "incidents"
@@ -26,11 +31,15 @@ KEEP_IN_OUT = {"CNAME"}  # files in docs/ that survive a rebuild
 
 # Agreed schema (project page, "Shared implementation agreement").
 SECTION_IDS = ("general", "technical", "research", "governance")  # fragment IDs
-PARAGRAPH_LISTS = ("general", "uncertainty", "technical", "research", "governance")
+PARAGRAPH_LISTS = ("lead", "general", "uncertainty", "technical", "research", "governance")
 REQUIRED_NONEMPTY = ("general", "technical", "research", "governance")
+OPTIONAL_WARNINGS = {  # warning when an optional paragraph list is missing or empty
+    "lead": "lead: missing (summary is shown instead; write a longer cited opening)",
+    "uncertainty": "uncertainty: empty (say what is still uncertain)",
+}
 KNOWN_FIELDS = {
     "slug", "title", "displayDate", "sortDate", "dateBasis", "fields", "summary",
-    *PARAGRAPH_LISTS, "sources", "reviewedOn", "status",
+    *PARAGRAPH_LISTS, "timeline", "sources", "reviewedOn", "status",
 }
 PUBLISHED_STATUS = "reviewed"
 STATUSES = ("draft", PUBLISHED_STATUS)
@@ -128,7 +137,7 @@ def validate(record: dict, path: Path) -> tuple[list[str], list[str]]:
     if record.get("dateBasis") is not None:
         _check_text(p, "dateBasis", record["dateBasis"], one_line=True)
     else:
-        p.warnings.append("dateBasis: missing (say what the date anchors to)")
+        p.warnings.append("dateBasis: missing (say why the incident is filed under this date)")
 
     try:
         sort_key(record.get("sortDate", ""))
@@ -185,9 +194,16 @@ def validate(record: dict, path: Path) -> tuple[list[str], list[str]]:
             if sec in REQUIRED_NONEMPTY:
                 p.errors.append(f"{sec}: must not be empty")
             else:
-                p.warnings.append(f"{sec}: empty (say what is still uncertain)")
+                p.warnings.append(OPTIONAL_WARNINGS[sec])
         for i, para in enumerate(items):
             _check_paragraph(p, f"{sec}[{i}]", para, source_ids, research=(sec == "research"))
+
+    t_errors, t_warnings, t_unfinished = validate_timeline(
+        record.get("timeline"), source_ids, record.get("sortDate"))
+    p.errors.extend(t_errors)
+    p.warnings.extend(t_warnings)
+    for msg in t_unfinished:
+        p.unfinished(msg)
 
     general = record.get("general")
     if isinstance(general, list) and not any(
@@ -196,7 +212,7 @@ def validate(record: dict, path: Path) -> tuple[list[str], list[str]]:
         p.warnings.append("general: no paragraph points the reader to Advocacy & governance")
 
     # Unused sources are allowed but worth a look.
-    cited = {sid for sec in PARAGRAPH_LISTS if isinstance(record.get(sec), list)
+    cited = {sid for sec in (*PARAGRAPH_LISTS, "timeline") if isinstance(record.get(sec), list)
              for x in record[sec] if isinstance(x, dict)
              for sid in (x.get("sourceIds") or []) if isinstance(sid, str)}
     for sid in sorted(source_ids - cited):
@@ -270,9 +286,16 @@ def footer(prefix: str) -> str:
             f' · <a href="{prefix}">All incidents</a></footer>')
 
 
+def asset_url(prefix: str, name: str) -> str:
+    """Asset link with a content hash, so browsers fetch a changed file instead of a cached one."""
+    path = ASSETS_DIR / name
+    version = hashlib.sha256(path.read_bytes()).hexdigest()[:10] if path.is_file() else ""
+    return f"{prefix}assets/{e(name)}" + (f"?v={version}" if version else "")
+
+
 def page(title: str, body: str, prefix: str, styles: list[str], scripts: list[str]) -> str:
-    links = "".join(f'<link rel="stylesheet" href="{prefix}assets/{e(s)}">' for s in styles)
-    js = "".join(f'<script src="{prefix}assets/{e(s)}" defer></script>' for s in scripts)
+    links = "".join(f'<link rel="stylesheet" href="{asset_url(prefix, s)}">' for s in styles)
+    js = "".join(f'<script src="{asset_url(prefix, s)}" defer></script>' for s in scripts)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -339,7 +362,7 @@ def render_impressum(site: dict) -> str:
 
 
 SECTION_TITLES = {
-    "general": "General overview",
+    "general": "What happened",
     "technical": "Technical impact",
     "research": "Current technical research",
     "governance": "Advocacy & governance",
@@ -362,12 +385,17 @@ def _fallback_render_case(record: dict) -> str:
            '<main class="case"><header>',
            f'<p class="case-date">{e(record["displayDate"])}</p>',
            f'<h1>{e(record["title"])}</h1>',
-           f'<p class="case-summary">{e(record["summary"])}</p>',
+           *([f'<div class="case-lead">{"".join(para(x) for x in record["lead"])}</div>']
+             if record.get("lead") else [f'<p class="case-summary">{e(record["summary"])}</p>']),
            f'<p class="case-fields">{e(" · ".join(record["fields"]))}</p>']
     if record.get("dateBasis"):
         out.append(f'<p class="date-note">{e(record["dateBasis"])}</p>')
+    timeline = render_incident_timeline(record)
+    toc = ([("timeline", "Timeline")] if timeline else []) + \
+        [(s, SECTION_TITLES[s]) for s in SECTION_IDS]
     out.append('<nav class="toc">' + " · ".join(
-        f'<a href="#{s}">{e(SECTION_TITLES[s])}</a>' for s in SECTION_IDS) + "</nav></header>")
+        f'<a href="#{s}">{e(t)}</a>' for s, t in toc) + "</nav></header>")
+    out.append(timeline)
     for sec in SECTION_IDS:
         out.append(f'<section id="{sec}"><h2>{e(SECTION_TITLES[sec])}</h2>')
         out.extend(para(p) for p in record[sec])
@@ -388,7 +416,8 @@ def _fallback_render_case(record: dict) -> str:
         out.append(f'<li id="src-{e(s["id"])}">{link}</li>')
     out.append("</ol></section></main>")
     return page(record["title"], "\n".join(out), "../../",
-                ["timeline.css"] + optional_assets("case.css"), optional_assets("case.js"))
+                ["timeline.css", TIMELINE_CSS] + optional_assets("case.css"),
+                optional_assets("case.js"))
 
 
 def get_case_renderer():
