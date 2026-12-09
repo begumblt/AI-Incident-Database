@@ -40,7 +40,7 @@ h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: -.01em;
 .mh-nav a { color: var(--text); text-decoration: none; }
 .mh-nav a:hover { color: var(--accent); }
 @media (max-width: 860px) { .mh-nav { display: none; } .mh .btn { margin-left: auto; } }
-@media (max-width: 420px) { .mh-sub { display: none; } }
+@media (max-width: 420px) { .mh-mark { font-size: 1.1rem; } }
 
 /* Buttons */
 .btn {

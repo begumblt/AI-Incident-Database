@@ -202,3 +202,6 @@ a.tle-domain:hover { color: var(--accent); text-decoration: underline; }
   .tle-gap { padding-left: 1.6rem; }
   .tle-gap::before { left: .55rem; }
 }
+
+.next-credit { margin: var(--space-4) 0 0; font-size: .88rem; color: var(--muted); }
+.next-credit a { color: inherit; }
