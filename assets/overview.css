@@ -12,13 +12,19 @@
 .hero h1 { max-width: 20ch; }
 .hero .intro { font-size: var(--fs-body); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: var(--space-4) 0 0; }
-/* The wave's box is tall and pulled up behind the copy, so its last peak fills the
-   empty space to the right of the text; only the bottom strip sits below the buttons. */
-.hero-wave { --wave-h: clamp(420px, 29.2vw, 640px); --wave-strip: 150px;
-  height: var(--wave-h); margin-top: calc(var(--space-4) + var(--wave-strip) - var(--wave-h)); pointer-events: none; }
+/* Plain wave strip (kept for pages built before the tall wave). */
+.hero-wave { height: 150px; margin-top: var(--space-4); pointer-events: none; }
+/* The tall wave's box is pulled up behind the copy, so its last peak fills the empty
+   space to the right of the text; only the bottom strip sits below the buttons. The
+   class only exists in pages that draw the tall wave, so a cached old page never gets
+   these sizes. */
+.hero-wave.is-tall { --wave-h: clamp(420px, 29.2vw, 640px); --wave-strip: 150px;
+  height: var(--wave-h); margin-top: calc(var(--space-4) + var(--wave-strip) - var(--wave-h)); }
+@media (max-width: 1100px) { .hero-wave.is-tall { --wave-h: 320px; } }
 @media (max-width: 860px) {
   .hero { padding-top: var(--space-6); }
-  .hero-wave { --wave-h: 250px; --wave-strip: 100px; }
+  .hero-wave { height: 110px; }
+  .hero-wave.is-tall { --wave-h: 250px; --wave-strip: 120px; }
 }
 
 /* Figures */

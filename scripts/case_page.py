@@ -100,6 +100,10 @@ def wave_svg(seed: int = 7, quiet: bool = False, tall: bool = False) -> str:
     dot_y = base
     for k, (cx, h, half) in enumerate(rises):
         h *= scale * rnd.uniform(.85, 1.15)
+        if tall and k == len(rises) - 2:
+            h, half = 150, 85                    # the build-up beside the hero text
+        if tall and k == len(rises) - 3:
+            h, half = 70, 80
         if tall and k == len(rises) - 1:
             h, cx, half = base - 28, 1322, 112   # wider, so the tall peak keeps the logo's shape
         if k == 1:
