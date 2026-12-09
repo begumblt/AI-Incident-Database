@@ -1,6 +1,6 @@
 /* Faultwake site base: page, type, header, footer, buttons, bands.
    Every page loads it (case.css and overview.css import it). */
-@import url("tokens.css");
+@import url("tokens.css?v=401c2aa826");
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-height) + 56px); }
@@ -36,14 +36,23 @@ h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: -.015em
 }
 .mh .wrap { height: 100%; display: flex; align-items: center; gap: var(--space-3); }
 .mh-brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; white-space: nowrap; }
-.mh-logo { width: 30px; height: 30px; flex: none; }
-.mh-mark { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; letter-spacing: -.035em; }
+.mh-logo { width: 64px; height: 32px; flex: none; }
+.mh-mark { font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; letter-spacing: -.04em; }
 .mh-sub { font-size: .95rem; color: var(--muted); }
 .mh-nav { display: flex; gap: var(--space-3); margin-left: auto; font-size: .95rem; }
 .mh-nav a { color: var(--text); text-decoration: none; }
 .mh-nav a:hover { color: var(--text); text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; }
-@media (max-width: 860px) { .mh-nav { display: none; } .mh .btn { margin-left: auto; } }
-@media (max-width: 420px) { .mh-mark { font-size: 1.1rem; } }
+/* Light / dark toggle (assets/mode.js) */
+.mode-toggle {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 12px;
+  border: 1.5px solid var(--border); border-radius: var(--radius-full); background: transparent;
+  color: var(--text); font: 500 .88rem/1 var(--font-text); cursor: pointer;
+}
+.mode-toggle:hover { border-color: var(--text); }
+.mode-icon { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+@media (max-width: 860px) { .mh-nav { display: none; } .mode-toggle { margin-left: auto; } .mode-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+@media (max-width: 420px) { .mh .wrap { gap: 10px; } .mh-brand { gap: 7px; } .mh-mark { font-size: 1.3rem; } .mh-logo { width: 44px; height: 22px; } .mh .btn-small { padding-inline: 14px; } }
+@media (max-width: 360px) { .mh .wrap { gap: 8px; } .mh-mark { font-size: 1.15rem; } .mh-logo { width: 36px; height: 18px; } .mh .btn-small { padding-inline: 11px; font-size: .85rem; } .mode-toggle { padding-inline: 8px; } }
 
 /* Buttons */
 .btn {
@@ -64,7 +73,7 @@ h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: -.015em
 .mf { padding: var(--space-6) 0 var(--space-8); border-top: 1px solid var(--border); font-size: .9rem; color: var(--muted); }
 .mf .wrap { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
 .mf-name { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--text); font: 700 1.1rem var(--font-display); letter-spacing: -.03em; }
-.mf-name svg { width: 22px; height: 22px; }
+.mf-name svg { width: 40px; height: 20px; }
 .mf-about p { margin: 0 0 8px; max-width: 30ch; line-height: 1.55; }
 .mf-h { margin: 0 0 10px; color: var(--text); font: 600 .75rem/1.6 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; }
 .mf ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }

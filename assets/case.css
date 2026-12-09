@@ -2,7 +2,7 @@
    (tokens.css, timeline.css). Shared marks: verification labels, kind labels,
    the dated timeline, tags, TODO marks, the "work on this" band. Page layout is
    scoped to body.case-page. */
-@import url("timeline.css");
+@import url("timeline.css?v=d2f681efc1");
 
 :root {
   /* One colour per kind of dated entry: its label and its dot. */
@@ -11,8 +11,20 @@
   --k-response: #17703c;
   --k-research: #6a3fc8;
   --k-context: #5d6f87;
-  --paper: #ffffff;
 }
+
+html[data-mode="dark"], [data-theme="dark"]:not(:root) {
+  --k-event: #8fbcf2;
+  --k-disclosure: #e7a867;
+  --k-response: #73c895;
+  --k-research: #b9a2f2;
+  --k-context: #a3adb6;
+}
+html[data-mode="dark"] .vlabel-established { background: #173a26; color: #9fdcb5; }
+html[data-mode="dark"] .vlabel-reported { background: #3d2f12; color: #f0cf8a; }
+html[data-mode="dark"] .vlabel-inferred { color: #b8d3f5; }
+html[data-mode="dark"] .vlabel-unverified { color: #f3a39b; border-color: #8a4a45; }
+html[data-mode="dark"] .todo { background: #3d2f12; color: #f0cf8a; }
 
 /* ---------------------------------------------------------------- shared marks */
 
@@ -74,7 +86,7 @@
   width: 12px; height: 12px; border-radius: 50%; transform: translate(-50%, -50%);
   background: var(--paper); border: 3px solid var(--dot); box-sizing: border-box;
 }
-.tle-anchor::after { width: 18px; height: 18px; background: var(--signal); border: 4px solid var(--paper); box-shadow: 0 0 0 2px var(--ink); }
+.tle-anchor::after { width: 16px; height: 16px; background: var(--text); border: 4px solid var(--paper); box-shadow: 0 0 0 2px var(--text); }
 .tle-plain::after { border-color: var(--muted); border-width: 2px; }
 .tle-date { justify-self: end; text-align: right; font: 500 .82rem/1.75 var(--font-mono); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .tle-date span { display: block; font-weight: 400; font-size: .8rem; }
@@ -113,23 +125,23 @@ a.tle-domain:hover { color: var(--accent); text-decoration: underline; }
 
 /* ---------------------------------------------------------------- incident page */
 
-/* Radar drawing (radar_svg in case_page.py): range rings, a slow sweep, blips, a fault line. */
-.radar { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.radar-face { fill: var(--surface); }
-.radar-grid { fill: none; stroke: var(--steel); stroke-width: 1; opacity: .35; }
-.radar-sweep { animation: radar-turn 14s linear infinite; }
-.radar-needle { stroke: var(--signal); stroke-width: 1.5; opacity: .8; }
-.radar-fault { fill: none; stroke: var(--steel); stroke-width: 1.5; stroke-linejoin: round; opacity: .7; }
-.radar-blips circle { fill: var(--signal); opacity: .8; }
-.radar-blips .blip-on { opacity: 1; transform-box: fill-box; transform-origin: center; animation: blip 12s ease-in-out infinite; }
-.radar-core { fill: var(--signal); }
-@keyframes radar-turn { to { transform: rotate(360deg); } }
-@keyframes blip { 0%, 100% { transform: scale(1); } 6% { transform: scale(2); } 12% { transform: scale(1); } }
-.case-hero { position: relative; overflow: hidden; padding: var(--space-8) 0 var(--space-6); background: var(--surface); border-bottom: 1px solid var(--border); }
-.case-hero > .wrap { position: relative; }
-.case-hero-art { position: absolute; top: 24px; right: max(-60px, calc((100vw - 1200px) / 2 - 60px)); width: min(38vw, 440px); aspect-ratio: 1; opacity: .5; pointer-events: none;
-  -webkit-mask-image: linear-gradient(to left, #000 40%, transparent); mask-image: linear-gradient(to left, #000 40%, transparent); }
-@media (max-width: 960px) { .case-hero-art { display: none; } }
+/* The signal wave (wave_svg in case_page.py): the logo's line, drawn wide, with a red
+   pulse that travels along it. Static when the reader prefers reduced motion. */
+.wave { display: block; width: 100%; height: 100%; overflow: visible; }
+.wave-base { fill: none; stroke: var(--border); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.wave-line { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.wave-pulse { fill: none; stroke: var(--signal); stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke;
+  stroke-dasharray: 36 1000; stroke-dashoffset: 36; animation: wave-run 10s linear infinite; opacity: .85; }
+.wave-dot { fill: var(--signal); }
+.wave-label { fill: var(--muted); font-family: var(--font-mono); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }
+.wave-leader { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+.wave-narrow { display: none; }
+@media (max-width: 860px) { .wave-wide .wave-label { font-size: 23px !important; } }
+@media (max-width: 520px) { .wave-wide { display: none; } .wave-narrow { display: block; } }
+.wave-halo { fill: var(--signal); opacity: .16; transform-box: fill-box; transform-origin: center; animation: halo 4.5s ease-in-out infinite; }
+@keyframes wave-run { to { stroke-dashoffset: -1000; } }
+@keyframes halo { 0%, 100% { transform: scale(1); opacity: .16; } 50% { transform: scale(1.6); opacity: .06; } }
+.case-hero { padding: var(--space-8) 0 var(--space-6); border-bottom: 1px solid var(--border); }
 .crumbs { margin: 0 0 var(--space-3); font: 500 .82rem/1.6 var(--font-mono); color: var(--muted); }
 .crumbs a { font-weight: 600; text-decoration: none; }
 .crumbs a:hover { text-decoration: underline; }
@@ -153,24 +165,64 @@ a.tle-domain:hover { color: var(--accent); text-decoration: underline; }
 .basis summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .basis p { margin: 8px 0 0; }
 
-/* Section bar: the five views and the rest, sticky under the header. */
-.viewbar {
-  position: sticky; top: var(--header-height); z-index: 10;
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: blur(var(--header-blur)); -webkit-backdrop-filter: blur(var(--header-blur));
-  border-bottom: 1px solid var(--border);
+/* Tabs on the right: General and Technical (each with its sections), then Timeline,
+   Verification and Sources. Without JavaScript they are links into one long page;
+   case.js shows one section at a time. */
+.case-layout { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: var(--space-6); align-items: start; }
+.case-main { min-width: 0; }
+.case-side { position: sticky; top: calc(var(--header-height) + var(--space-3)); padding-top: var(--space-8); }
+.path-list, .path-sub { list-style: none; margin: 0; padding: 0; }
+.path + .path { margin-top: 4px; }
+.path-tab {
+  display: block; padding: 10px 14px; border-radius: var(--radius-md); text-decoration: none; color: var(--text);
+  border: 1px solid transparent;
 }
-.viewbar .wrap { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-top: 8px; padding-bottom: 8px; }
-.viewbar .wrap::-webkit-scrollbar { display: none; }
-.viewbar a {
-  flex: none; padding: 6px 14px; border-radius: var(--radius-full);
-  color: var(--text); font-size: .92rem; font-weight: 600; text-decoration: none; white-space: nowrap;
+.path-name { display: block; font: 600 1rem/1.3 var(--font-display); }
+.path-note { display: block; margin-top: 2px; font-size: .82rem; line-height: 1.4; color: var(--muted); }
+.path-tab:hover { background: var(--surface); }
+.path.is-active > .path-tab { background: var(--paper); border-color: var(--border); box-shadow: inset 3px 0 0 var(--accent); }
+.path-sub { margin: 4px 0 8px 14px; border-left: 2px solid var(--border); }
+.path-sub a { display: block; margin-left: -2px; padding: 6px 12px; border-left: 2px solid transparent; color: var(--text); font-size: .93rem; text-decoration: none; }
+.path-sub a:hover { color: var(--accent); border-left-color: var(--muted); }
+.path-sub a[aria-current] { color: var(--accent); font-weight: 600; border-left-color: var(--accent); }
+.path-rule { height: 1px; margin: 12px 14px; background: var(--border); }
+.tabs-on .path:not(.is-active) .path-sub { display: none; }
+.tabs-on .sec[hidden] { display: none !important; }
+.sec-next { margin-top: var(--space-6) !important; padding-top: var(--space-3); border-top: 1px solid var(--border); }
+.sec-next a, .sec-back a { font-weight: 600; text-decoration: none; }
+.sec-next a:hover, .sec-back a:hover { text-decoration: underline; }
+.sec-back { margin: 0 0 var(--space-2) !important; font-size: .92rem; }
+.refs li.is-target { background: var(--accent-soft); border-radius: var(--radius-sm); }
+@media (max-width: 1023px) {
+  /* Narrow screens: the tabs sit in a bar under the header, the active group's sections below them. */
+  .case-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .case-main { display: contents; }
+  .case-hero { order: 0; } .case-body { order: 2; }
+  .case-side {
+    order: 1; z-index: 10; top: var(--header-height); padding: 8px var(--space-3);
+    margin: 0 calc(-1 * var(--space-3)); background: color-mix(in srgb, var(--bg) 94%, transparent);
+    backdrop-filter: blur(var(--header-blur)); -webkit-backdrop-filter: blur(var(--header-blur)); border-bottom: 1px solid var(--border);
+  }
+  .path-list { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .path-list::-webkit-scrollbar { display: none; }
+  .path + .path { margin-top: 0; }
+  .path-rule { flex: none; width: 1px; height: auto; margin: 6px 4px; }
+  .path-tab { padding: 6px 14px; border-radius: var(--radius-full); white-space: nowrap; }
+  .path-name { font-size: .95rem; }
+  .path-note { display: none; }
+  .path.is-active > .path-tab { background: var(--btn-bg); color: var(--btn-fg); border-color: transparent; box-shadow: none; }
+  .path-sub { display: none; }
+  .side-subbar { display: flex; gap: 2px; margin-top: 6px; overflow-x: auto; scrollbar-width: none; }
+  .side-subbar::-webkit-scrollbar { display: none; }
+  .side-subbar a { flex: none; padding: 5px 12px; border-radius: var(--radius-full); color: var(--text); font-size: .88rem; text-decoration: none; white-space: nowrap; }
+  .side-subbar a[aria-current] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .side-subbar:empty { display: none; }
 }
-.viewbar a:hover { background: var(--accent-soft); color: var(--accent); }
-.viewbar a.is-current { background: var(--accent); color: var(--on-accent); }
+@media (min-width: 1024px) { .side-subbar { display: none; } }
+@media (max-width: 640px) { .case-side { padding-inline: 20px; margin-inline: -20px; } }
 
 .case-body { padding-bottom: var(--space-12); }
-.sec { max-width: calc(var(--measure) + 10rem); padding-top: var(--space-8); scroll-margin-top: calc(var(--header-height) + 56px); }
+.sec { max-width: calc(var(--measure) + 10rem); padding-top: var(--space-8); scroll-margin-top: calc(var(--header-height) + 24px); }
 .sec:focus, .sec h3:focus, .pathways:focus { outline: none; }
 .sec > h2 { margin-bottom: 4px; }
 .sec .subtitle { margin: 0 0 var(--space-3); color: var(--muted); }
@@ -213,8 +265,20 @@ a.tle-domain:hover { color: var(--accent); text-decoration: underline; }
 .next-credit a { color: inherit; }
 
 /* "Waiting for human review" bar under the header, on drafts only. */
-.review-notice { background: var(--signal-soft); border-bottom: 1px solid color-mix(in srgb, var(--signal) 45%, transparent); color: #4a2f00; }
-.review-notice p { position: relative; margin: 0; padding: 12px 0 12px 22px; font-size: .95rem; line-height: 1.5; }
-.review-notice p::before { content: ""; position: absolute; left: 2px; top: 1.15em; width: 9px; height: 9px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 3px color-mix(in srgb, var(--signal) 30%, transparent); }
+.review-notice { background: var(--notice-bg); border-bottom: 1px solid var(--border); color: var(--notice-fg); }
+.review-notice p { position: relative; margin: 0; padding: 11px 0 11px 20px; font-size: .93rem; line-height: 1.5; }
+.review-notice p::before { content: ""; position: absolute; left: 2px; top: 1.1em; width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--muted); box-sizing: border-box; }
 .review-notice a { color: inherit; font-weight: 600; }
-[data-theme="dark"] .review-notice { background: #3a2a0c; border-color: #6b4c14; color: #f6dfb0; }
+
+/* Severity meter (record field `severity`): four rising bars filled in red up to the
+   level, with the level's name. The bars are a signal-strength meter, the logo's idea. */
+.sev { display: inline-flex; align-items: center; gap: 7px; font: 600 .8rem/1.5 var(--font-text); color: var(--text); white-space: nowrap; vertical-align: middle; }
+.sev-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 13px; }
+.sev-bars i { display: block; width: 4px; border-radius: 1px; background: var(--border); }
+.sev-bars i:nth-child(1) { height: 5px; } .sev-bars i:nth-child(2) { height: 8px; }
+.sev-bars i:nth-child(3) { height: 11px; } .sev-bars i:nth-child(4) { height: 14px; }
+.sev-1 .on { background: var(--sev-1); } .sev-2 .on { background: var(--sev-2); }
+.sev-3 .on { background: var(--sev-3); } .sev-4 .on { background: var(--sev-4); }
+.sev-state { font: 500 .72rem/1.5 var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (forced-colors: active) { .sev-bars i { border: 1px solid CanvasText; } .sev-bars .on { background: CanvasText; } }
