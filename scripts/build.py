@@ -32,14 +32,27 @@ OUT_DIR = ROOT / "docs"
 KEEP_IN_OUT = {"CNAME"}  # files in docs/ that survive a rebuild
 
 # Agreed schema (project page, "Shared implementation agreement").
-PARAGRAPH_LISTS = ("lead", "general", "uncertainty", "technical", "research", "governance")
+PARAGRAPH_LISTS = ("lead", "relevance", "general", "uncertainty", "technical", "gaps", "research",
+                   "pathways", "governance", "verification")
 REQUIRED_NONEMPTY = ("general", "technical", "research", "governance")
 OPTIONAL_WARNINGS = {  # warning when an optional paragraph list is missing or empty
     "lead": "lead: missing (summary is shown instead; write a longer cited opening)",
     "uncertainty": "uncertainty: empty (say what is still uncertain)",
+    "relevance": "relevance: empty (say why the incident matters for AI safety)",
+    "gaps": "gaps: empty (the Technical gaps in safety view is missing)",
+    "pathways": "pathways: empty (say where a newcomer can start on this problem)",
+    "verification": "verification: empty (say how the record was checked and what could not be)",
+}
+# How well a paragraph's claim is established (optional paragraph field `label`).
+LABELS = {
+    "established": "Established",
+    "reported": "Reported",
+    "inferred": "Our reading",
+    "unverified": "Not verified",
 }
 KNOWN_FIELDS = {
-    "slug", "title", "displayDate", "sortDate", "dateBasis", "fields", "summary",
+    "slug", "title", "displayDate", "sortDate", "dateBasis", "eventDate", "disclosureDate",
+    "fields", "summary",
     *PARAGRAPH_LISTS, "timeline", "sources", "reviewedOn", "evidenceUpdatedOn", "status",
 }
 PUBLISHED_STATUS = "reviewed"
@@ -102,7 +115,7 @@ def _check_paragraph(p: Problems, where: str, para: object, source_ids: set[str]
     if not isinstance(para, dict):
         p.errors.append(f"{where}: must be an object")
         return
-    allowed = {"text", "sourceIds"} | ({"relation"} if research else set())
+    allowed = {"text", "sourceIds", "label", "heading"} | ({"relation"} if research else set())
     extra = set(para) - allowed
     if extra:
         p.errors.append(f"{where}: unknown field(s) {sorted(extra)}")
@@ -114,6 +127,10 @@ def _check_paragraph(p: Problems, where: str, para: object, source_ids: set[str]
         for sid in ids:
             if sid not in source_ids:
                 p.errors.append(f"{where}.sourceIds: unknown source id {sid!r}")
+    if para.get("label") is not None and para["label"] not in LABELS:
+        p.errors.append(f"{where}.label: must be one of {sorted(LABELS)}")
+    if para.get("heading") is not None:
+        _check_text(p, f"{where}.heading", para["heading"], one_line=True)
     if research and para.get("relation") not in RELATIONS:
         p.errors.append(f"{where}.relation: must be one of {sorted(RELATIONS)}")
 
@@ -139,6 +156,11 @@ def validate(record: dict, path: Path) -> tuple[list[str], list[str]]:
         _check_text(p, "dateBasis", record["dateBasis"], one_line=True)
     else:
         p.warnings.append("dateBasis: missing (say why the incident is filed under this date)")
+    for f in ("eventDate", "disclosureDate"):  # shown side by side on the overview
+        if record.get(f) is not None:
+            _check_text(p, f, record[f], one_line=True)
+        else:
+            p.warnings.append(f"{f}: missing (the overview names the event and its disclosure separately)")
 
     try:
         sort_key(record.get("sortDate", ""))
@@ -317,35 +339,9 @@ def page(title: str, body: str, prefix: str, styles: list[str], scripts: list[st
 
 
 def render_timeline(records: list[dict], site: dict) -> str:
-    title = site.get("siteTitle", "AI Incident Database")
-    groups: list[tuple[int, list[dict]]] = []
-    for r in records:
-        year = sort_key(r["sortDate"])[0]
-        if not groups or groups[-1][0] != year:
-            groups.append((year, []))
-        groups[-1][1].append(r)
-
-    parts = [f'<header class="site-header" data-theme="dark"><h1>{e(title)}</h1>'
-             f'<p class="lede">{e(site.get("tagline", "Documented AI incidents, newest first."))}</p>'
-             f'</header>', '<main class="timeline">']
-    if not records:
-        parts.append('<p class="empty">No reviewed records yet.</p>')
-    for year, items in groups:
-        parts.append(f'<section class="year" aria-labelledby="y{year}">'
-                     f'<h2 id="y{year}">{year}</h2><ol class="cards">')
-        for r in items:
-            draft = "" if r["status"] == PUBLISHED_STATUS else \
-                f'<span class="card-status">{e(r["status"])}</span>'
-            parts.append(
-                f'<li><a class="card" href="cases/{e(r["slug"])}/">'
-                f'<time class="card-date" datetime="{e(r["sortDate"])}">{tx(r["displayDate"])}</time>'
-                f'<span class="card-title">{tx(r["title"])}</span>'
-                f'<span class="card-summary">{tx(r["summary"])}</span>'
-                f'<span class="card-field">{tx(" · ".join(r["fields"]))}</span>'
-                f'{draft}</a></li>')
-        parts.append("</ol></section>")
-    parts.append("</main>")
-    return page(title, "\n".join(parts), "", ["timeline.css"], [])
+    """The overview: filters, shared timeline, list and detail panels (scripts/overview_page.py)."""
+    from overview_page import render_overview
+    return render_overview(records, site, page, PUBLISHED_STATUS)
 
 
 def render_impressum(site: dict) -> str:

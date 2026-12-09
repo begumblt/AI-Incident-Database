@@ -94,3 +94,53 @@ body > footer {
   border-top: 1px solid var(--border);
   font-size: .9rem; color: var(--muted);
 }
+
+/* Paragraph subheadings (record field `heading`) and research relation. */
+.para-heading { margin: 1.4rem 0 .3rem; font-size: 1.02rem; }
+.relation { display: block; margin-top: 1rem; font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.relation + p { margin-top: .15rem; }
+.pathways-h { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 1.15rem; }
+.cites { color: var(--muted); }
+
+/* Verification labels (paragraph field `label`): always a word, never colour alone. */
+.vlabel {
+  display: inline-block; margin-right: .15em; padding: 0 .45em;
+  border: 1px solid; border-radius: 999px;
+  font: 650 .72rem/1.55 system-ui, sans-serif; letter-spacing: .02em; white-space: nowrap;
+  vertical-align: .08em;
+}
+.vlabel-established { background: #dff0e5; border-color: #8fc3a2; color: #14532d; }
+.vlabel-reported    { background: #fbefd2; border-color: #d9b565; color: #6b4500; }
+.vlabel-inferred    { background: var(--accent-soft); border-color: #9db4ea; color: #12379a; }
+.vlabel-unverified  { background: #f6e4e4; border-color: #c98f8f; border-style: dashed; color: #7a1f1f; }
+.legend { margin: .9rem 0 0; font-size: .88rem; color: var(--muted); }
+.legend summary { cursor: pointer; color: var(--accent); width: fit-content; }
+.legend ul { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .35rem; }
+
+/* What a dated entry is (timeline field `kind`). */
+.kind {
+  display: inline-block; margin-right: .15em; padding: 0 .4em;
+  border: 1px solid var(--border); border-radius: 4px; background: var(--surface);
+  font: 650 .7rem/1.55 system-ui, sans-serif; letter-spacing: .03em; text-transform: uppercase;
+  color: var(--muted); white-space: nowrap; vertical-align: .08em;
+}
+.kind-event { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.kind-disclosure { background: var(--bg); border-color: var(--accent); color: var(--accent); }
+.kind-response { border-color: var(--text); color: var(--text); }
+.kind-legend { margin: 0 0 1rem; font-size: .82rem; color: var(--muted); line-height: 1.9; }
+.kind-note { margin-right: .8em; }
+.itl-disclosure::before { border-radius: 2px; transform: translate(-50%, -50%) rotate(45deg); }
+.itl-response::before { border-radius: 2px; border-color: var(--text); background: var(--text); width: .6rem; height: .6rem; }
+.itl-research::before, .itl-context::before { border-color: var(--muted); width: .55rem; height: .55rem; }
+.itl-more { margin-top: 1rem; }
+.itl-more summary { cursor: pointer; color: var(--accent); font-size: .92rem; }
+.itl-more .itl { margin-top: .9rem; }
+
+.source-list { padding-left: 1.4rem; font-size: .9rem; }
+.source-list li { margin: .25rem 0; }
+
+/* The event and its disclosure, named separately (record fields eventDate, disclosureDate). */
+.date-facts { display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; margin: .9rem 0 .4rem; }
+.date-facts div { display: grid; }
+.date-facts dt { font-weight: 650; font-size: .7rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.date-facts dd { margin: 0; font-weight: 600; color: var(--text); }

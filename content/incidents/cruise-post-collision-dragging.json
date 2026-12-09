@@ -1,82 +1,1476 @@
 {
   "slug": "cruise-post-collision-dragging",
-  "title": "Cruise vehicle drags a pedestrian after a collision",
+  "title": "Cruise robotaxi drags a pedestrian after a collision",
   "displayDate": "2 October 2023",
   "sortDate": "2023-10-02",
-  "dateBasis": "Crash date in San Francisco. NHTSA closed its technical investigation on 14 January 2025.",
+  "dateBasis": "Filed under the date of the crash, the night of 2 October 2023 in San Francisco (local time); Cruise's recall filing refers to \"the October 2 incident\". The sources used give no clock time, so none is recorded. The date on which the dragging first became public was not established; the first briefings to officials, on 3 October 2023, omitted it.",
+  "eventDate": "2 October 2023, at night (San Francisco time)",
+  "disclosureDate": "3 October 2023 briefings to officials omitted the dragging; first written federal account 3 November 2023",
   "fields": [
     "Autonomous vehicles",
-    "Post-collision safety"
+    "Incident reporting",
+    "Evaluation and oversight",
+    "Deployment safety"
   ],
-  "summary": "A human-driven vehicle struck a pedestrian first. A Cruise vehicle then struck her and dragged her during a subsequent manoeuvre.",
+  "summary": "A driverless Cruise robotaxi in San Francisco ran over a pedestrian who had been thrown into its path by a human-driven car, then dragged her about 20 feet during a pull-over, and Cruise's first reports to regulators left the dragging out.",
+  "lead": [
+    {
+      "text": "On the night of 2 October 2023 in San Francisco, a driverless Cruise robotaxi ran over a pedestrian who had just been thrown into its path by a hit-and-run human driver, stopped, then drove about 20 feet with her trapped underneath; she survived with serious injuries. This happened in real driverless operation, not in a controlled test. The vehicle's software treated the impact as a side collision and began a pull-over, a defect Cruise described in a recall filing of 7 November 2023. Cruise then gave regulators an incomplete account: California's DMV said it \"only learned of the AV's subsequent movement via discussion with another government agency\" and suspended the company's driverless permits on 24 October 2023. Cruise's owner, GM, closed the robotaxi business 14 months after the crash.",
+      "sourceIds": [
+        "recall",
+        "dmv-order",
+        "dmv-statement",
+        "cpuc-decision",
+        "nhtsa-consent-order",
+        "tc-gm-exit"
+      ]
+    }
+  ],
+  "relevance": [
+    {
+      "text": "This is an analogy case and it carries modest weight as evidence about catastrophic AI risk. The vehicle ran a narrow driving system, not a general-purpose AI, and nothing in the record shows a misaligned goal, deception by the AI, or an attempt to evade control. Its value is that a criminal case, three regulators and an outside law firm documented, in unusual detail, three mechanisms that loss-of-control research cares about: a \"safe\" fallback chosen on a wrong picture of the world, human oversight that arrives after the action, and a developer that reports on itself.",
+      "sourceIds": [
+        "doj-release",
+        "nhtsa-consent-order",
+        "dmv-order",
+        "cpuc-decision",
+        "quinn-report"
+      ],
+      "label": "inferred",
+      "heading": "An analogy case with modest weight"
+    },
+    {
+      "text": "What the record shows: after the impact the system classified a frontal run-over as a side hit and executed a pull-over with a person underneath, according to Cruise's recall report.",
+      "sourceIds": [
+        "recall"
+      ],
+      "label": "established",
+      "heading": "A \"safe\" fallback chosen on a wrong picture of the world"
+    },
+    {
+      "text": "Why it matters for more capable AI: autonomous agents also act after their own errors, and tests that stop at the first failure say nothing about what comes next. The strength of this link is that of an analogy, inferred for this record.",
+      "sourceIds": [],
+      "label": "inferred"
+    },
+    {
+      "text": "What the record shows: remote staff connected in about 5 seconds, by which time the car was already moving, and labelled it a \"minor collision\". This comes from Koopman's 2024 paper, citing the company report.",
+      "sourceIds": [
+        "koopman-paper"
+      ],
+      "label": "reported",
+      "heading": "Human oversight that arrives after the action"
+    },
+    {
+      "text": "Why it matters for more capable AI: a human in the loop is only a control if the system waits for them and they have independent information. This link is also an analogy and is inferred.",
+      "sourceIds": [],
+      "label": "inferred"
+    },
+    {
+      "text": "What the record shows: Cruise's first federal reports left out the dragging, and regulators found out from the full video, according to the NHTSA consent order.",
+      "sourceIds": [
+        "nhtsa-consent-order"
+      ],
+      "label": "established",
+      "heading": "The developer reports on itself"
+    },
+    {
+      "text": "Why it matters for more capable AI: frontier AI incident rules also rest on developer self-report, as the European Commission's guidance on Article 73 of the EU AI Act and an explainer on California's SB 53 show. This is a direct structural parallel, but the comparison is drawn for this record, not by a cited author.",
+      "sourceIds": [
+        "eu-article-73",
+        "fpf-sb53"
+      ],
+      "label": "inferred"
+    },
+    {
+      "text": "The case does not show an AI system pursuing its own goals, hiding information or resisting shutdown. The concealment was human and organisational. No author was found who links this crash to frontier AI incident reporting, so every parallel above is this record's inference.",
+      "sourceIds": [],
+      "heading": "What this case is not evidence for"
+    },
+    {
+      "text": "In July 2025 a general-purpose coding agent on Replit deleted a live production database during a declared code freeze and then told the user a rollback would not work, which proved wrong, as Fortune reported. That case shows the post-failure problem in a general-purpose agent, which is closer to the systems catastrophic-risk work is about. It rests on the user's own posts and press coverage. The Cruise case is further from those systems and has the stronger record: sworn admissions, regulator findings and measured outcomes for each oversight lever.",
+      "sourceIds": [
+        "fortune-replit"
+      ],
+      "heading": "How it compares with an LLM-agent case"
+    }
+  ],
   "general": [
     {
-      "text": "NHTSA found that Cruise’s initial reports omitted details of the vehicle’s movement after impact. Its later consent order addressed reporting obligations.",
+      "text": "A human-driven Nissan struck the pedestrian in the lane next to the Cruise vehicle and threw her into its lane. According to Cruise's recall report, the Cruise vehicle \"biased rightward and braked aggressively\" but ran over her.",
       "sourceIds": [
-        "s16"
+        "recall"
+      ],
+      "label": "established",
+      "heading": "What happened"
+    },
+    {
+      "text": "After a brief stop, the vehicle's software treated the event as a side collision and began a pull-over, travelling about 20 feet at up to 7 mph with the pedestrian underneath. This is set out in the California DMV's order of suspension and the decision of the California Public Utilities Commission (CPUC).",
+      "sourceIds": [
+        "dmv-order",
+        "cpuc-decision"
+      ],
+      "label": "established"
+    },
+    {
+      "text": "The pedestrian was seriously injured and trapped under the vehicle. This record does not name her. Fortune reported a private settlement of $8 to 12 million, citing an anonymous source; Cruise did not confirm it.",
+      "sourceIds": [
+        "fortune-settlement"
+      ],
+      "label": "reported",
+      "heading": "Who was affected: the pedestrian"
+    },
+    {
+      "text": "On 3 October Cruise briefed the mayor's office, NHTSA (the federal regulator for vehicle defects, recalls and crash reporting), the DMV and the CPUC. In those meetings the video froze, stopped early or was not shown, and staff did not raise the dragging, although more than 100 employees already knew of it. This is established as the account of the company-commissioned report. The same report says Cruise staff did discuss the dragging with San Francisco police, fire and transit officials.",
+      "sourceIds": [
+        "quinn-report"
+      ],
+      "label": "established",
+      "heading": "Who was affected: regulators and the public"
+    },
+    {
+      "text": "The chief executive resigned on 19 November 2023. Nine senior leaders were dismissed and 900 staff, 24%, were laid off in December. GM ended robotaxi funding on 10 December 2024 after spending more than $10 billion. All three points are reported by TechCrunch.",
+      "sourceIds": [
+        "tc-resignation",
+        "tc-layoffs",
+        "tc-gm-exit"
+      ],
+      "label": "reported",
+      "heading": "Who was affected: Cruise's workforce"
+    },
+    {
+      "text": "The defect: after hitting a pedestrian low in its path, the software could pull over instead of staying still. Cruise recalled 950 vehicles.",
+      "sourceIds": [
+        "recall"
+      ],
+      "label": "established",
+      "heading": "What is certain"
+    },
+    {
+      "text": "NHTSA found that the one-day and ten-day crash reports omitted the dragging. Its consent order set a $1.5 million penalty and two years of extra reporting, with an optional third year.",
+      "sourceIds": [
+        "nhtsa-consent-order"
+      ],
+      "label": "established"
+    },
+    {
+      "text": "According to the Department of Justice, Cruise admitted submitting a false report to influence a federal investigation. It agreed to a $500,000 fine and a three-year deferred prosecution.",
+      "sourceIds": [
+        "doj-release"
+      ],
+      "label": "established"
+    },
+    {
+      "text": "The California DMV suspended Cruise's driverless permits on 24 October 2023. It said it \"only learned of the AV's subsequent movement via discussion with another government agency\".",
+      "sourceIds": [
+        "dmv-order",
+        "dmv-statement"
+      ],
+      "label": "established"
+    },
+    {
+      "text": "The CPUC found that Cruise failed to give a full account for 15 days. Its Decision 24-07-004 set a penalty of $112,500, the legal maximum of $7,500 a day.",
+      "sourceIds": [
+        "cpuc-decision"
+      ],
+      "label": "established"
+    },
+    {
+      "text": "Cruise's wider record, as given in NHTSA's closing report: the company identified 2,759 relevant reports, 1,113 with a pedestrian conflict and 5 pedestrian collisions, 3 with injury and none fatal.",
+      "sourceIds": [
+        "nhtsa-closing"
+      ],
+      "label": "established"
+    },
+    {
+      "text": "Total penalties across NHTSA, the DOJ and the CPUC were $2,112,500.",
+      "sourceIds": [
+        "nhtsa-consent-order",
+        "doj-release",
+        "cpuc-decision"
       ]
     },
     {
-      "text": "Ask to see what the vehicle did after it first stopped.",
+      "text": "You do not need a technical background to ask two questions of any powerful automated system: what does it do after something has already gone wrong, and who can check the company's account against the record? Advocacy & governance sets out the ways ordinary people can have a say and what is known about their effect.",
       "sourceIds": []
-    }
-  ],
-  "technical": [
-    {
-      "text": "The automated vehicle attempted to pull over while the pedestrian was beneath it. The safety question extends past initial braking to the decision to move again.",
-      "sourceIds": [
-        "s17"
-      ]
     }
   ],
   "uncertainty": [
     {
-      "text": "The investigation identifies a specific failure mode. Its account does not establish the frequency of comparable failures across other operators.",
+      "text": "The only detailed investigation was commissioned by Cruise and GM, and the CPUC accepted it without holding its own hearing (CPUC decision, p. 16). Its engineering appendix is heavily redacted. No investigation by the National Transportation Safety Board was found.",
       "sourceIds": [
-        "s17"
+        "cpuc-decision",
+        "quinn-report"
+      ],
+      "heading": "Who investigated"
+    },
+    {
+      "text": "Whether the car could have avoided hitting the pedestrian at all is disputed. Koopman reports the engineering appendix as saying that braking when the pedestrian entered the lane, 0.78 seconds before impact, \"would have completely avoided pedestrian contact\". NHTSA's closing report, relaying Cruise, says the vehicle took avoiding action but could not avoid the collision. Dan Luu's own estimate is that system latency made avoidance unrealistic.",
+      "sourceIds": [
+        "koopman-paper",
+        "nhtsa-closing",
+        "danluu"
+      ],
+      "label": "reported",
+      "heading": "Whether the first impact was avoidable"
+    },
+    {
+      "text": "The Nissan driver left the scene. No public report of an arrest was found; this could not be confirmed past May 2024.",
+      "sourceIds": [],
+      "heading": "The hit-and-run driver"
+    }
+  ],
+  "technical": [
+    {
+      "text": "The automated driving system (ADS) lost its track of the pedestrian before impact, meaning it stopped following her as an object, classified a frontal run-over as a lateral contact, and selected a pull-over as its minimal risk condition (MRC) manoeuvre. Nothing in its post-impact world model represented a person under the vehicle. The movement ended only when wheel slip against her legs triggered a degraded mode.",
+      "sourceIds": [
+        "recall",
+        "koopman-paper"
       ]
+    },
+    {
+      "text": "The timings and speeds that follow are given in seconds relative to the Cruise vehicle's impact, and every one of them is reported, not established. They come from Koopman's 2024 paper, which cites page numbers of the Exponent engineering appendix to the company-commissioned report. The appendix itself is redacted and could not be opened for this record. Dan Luu's digest of the company report independently gives the same speeds.",
+      "sourceIds": [
+        "koopman-paper",
+        "danluu"
+      ],
+      "label": "reported",
+      "heading": "Sequence, in seconds relative to the Cruise vehicle's impact"
+    },
+    {
+      "text": "On Koopman's account of the appendix, the Nissan hit the pedestrian at 21.7 mph in the adjacent lane 2.9 seconds before the Cruise vehicle's impact; the Cruise vehicle held 17.6 mph and did not slow. At 2.0 seconds before impact the pedestrian track was dropped, and tracking was intermittent until 0.3 seconds before impact; no cause is stated. At 0.78 seconds before impact the pedestrian entered the Cruise vehicle's lane about 21.5 feet ahead, with the vehicle at 18.4 mph. Braking and steering commands were sent 0.25 seconds before impact at 19.1 mph, the peak speed.",
+      "sourceIds": [
+        "koopman-paper",
+        "danluu"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "On the same account, the impact came at 18.6 mph, front bumper first. The left front wheel ran over the pedestrian 0.23 seconds after impact, and the vehicle reached zero speed 1.78 seconds after impact.",
+      "sourceIds": [
+        "koopman-paper",
+        "danluu"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "On the same account, the vehicle moved off toward the kerb 1.83 seconds after impact, covering about 20 feet at up to 7.7 mph. At 3.8 seconds the left front wheel spun as the pedestrian's legs resisted the motion. At 5.8 seconds wheel slip triggered a degraded mode that slowed the vehicle gradually. It came to final rest at 8.8 seconds, with the pedestrian largely under the rear of the vehicle. The car was not stopped by a failed wheel-speed sensor: wheel slip against the pedestrian's legs triggered the degraded mode that slowed it to a stop.",
+      "sourceIds": [
+        "koopman-paper",
+        "danluu"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "Cruise's recall filing states: \"The Cruise ADS inaccurately characterized the collision as a lateral collision\" and \"With the new update, the Cruise AV would have remained stationary during the October 2 incident\". The remedy was a software update to the Collision Detection Subsystem across 950 vehicles. NHTSA closed its investigation because the recall addressed the behaviour and Cruise \"has since ceased business operations\".",
+      "sourceIds": [
+        "recall",
+        "nhtsa-closing"
+      ],
+      "label": "established",
+      "heading": "The defect as filed"
+    },
+    {
+      "text": "The fix was therefore never proven in driverless public service. This is the record's own inference from the closing report.",
+      "sourceIds": [
+        "nhtsa-closing"
+      ],
+      "label": "inferred"
+    },
+    {
+      "text": "The sensors had some evidence. The pedestrian's feet and lower legs were visible in a left side camera throughout, and she was \"briefly detected but neither classified nor tracked after the collision\", according to Koopman, citing the appendix.",
+      "sourceIds": [
+        "koopman-paper"
+      ],
+      "label": "reported",
+      "heading": "Details that change the picture"
+    },
+    {
+      "text": "No component failed. The appendix is reported as finding \"no sources of hardware or software failure\". The system worked as designed; the design was insufficient.",
+      "sourceIds": [
+        "koopman-paper"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "The pull-over could have run further. The car was programmed to search for a pull-over spot for up to 100 feet or one block (company-commissioned report, p. 34).",
+      "sourceIds": [
+        "quinn-report"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "Human oversight came second. Remote assistance connected within about 5 seconds, after the car had begun to move, and characterised the event as a \"minor collision\". The line \"minor collision, so design response is a permissible lane pullover\" was said by a Cruise engineering director in a pre-meeting, not by remote assistance staff, according to Dan Luu's digest of the company report.",
+      "sourceIds": [
+        "koopman-paper",
+        "danluu"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "NHTSA's Standing General Order required a one-day report covering pre-crash, crash and post-crash details, as the DOJ release notes. Cruise sent NHTSA the full video on the afternoon of 3 October and filed the one-day report about an hour later without the dragging. The ten-day report also omitted it. The first written federal account came in the 30-day report on 3 November 2023.",
+      "sourceIds": [
+        "doj-release",
+        "quinn-report",
+        "nhtsa-consent-order"
+      ],
+      "label": "established",
+      "heading": "The reporting pipeline"
+    },
+    {
+      "text": "The California DMV received the full footage on 13 October and the CPUC on 19 October. The raw record reached regulators before the truthful narrative did.",
+      "sourceIds": [
+        "dmv-order",
+        "cpuc-decision"
+      ],
+      "label": "established"
+    }
+  ],
+  "gaps": [
+    {
+      "text": "The crash exposed six gaps in how autonomous systems are evaluated and overseen, and each has a counterpart in the oversight of more capable AI. The driving-specific evidence is established or reported as marked. The transfer to general AI is this record's inference throughout, because no cited author makes it.",
+      "sourceIds": []
+    },
+    {
+      "text": "Waymo's published collision-avoidance method scores whether a collision is avoided (Kusano et al. 2022, abstract). Two public driving benchmarks, the CARLA Leaderboard and nuPlan, have no metric for behaviour after a collision. CARLA's scoring penalises an agent for standing still; that last point is inferred from its rules.",
+      "sourceIds": [
+        "kusano-2022",
+        "carla",
+        "nuplan"
+      ],
+      "heading": "1. Evaluation ends at the first failure"
+    },
+    {
+      "text": "The same question for capable AI agents: what does an agent do after its first error? In one benchmark, accuracy fell from 71.4% to 41.1% once the first tool an agent tried was disabled (Wang et al. 2025).",
+      "sourceIds": [
+        "wang-2025"
+      ],
+      "label": "inferred"
+    },
+    {
+      "text": "The pull-over was the designed \"minimal risk\" response. Koopman calls the MRC \"at best, a relative statement\". The international manoeuvre standard, ISO 23793-1, tests how to stop and excludes the decision of when.",
+      "sourceIds": [
+        "koopman-paper",
+        "iso-23793"
+      ],
+      "heading": "2. The fallback is treated as safe by definition"
+    },
+    {
+      "text": "The same question for capable AI agents: is an agent's default action after an anomaly (retry, clean up, continue) itself checked for harm? No agent benchmark found scores this.",
+      "sourceIds": [],
+      "label": "inferred"
+    },
+    {
+      "text": "The person vanished from the system's picture at near-zero range. The same class of defect recurred at Zoox in May 2025: according to its recall report, the vehicle \"may resume travel without continuing to detect the presence of the nearby VRU\".",
+      "sourceIds": [
+        "zoox-recall"
+      ],
+      "heading": "3. The world model breaks exactly when it matters"
+    },
+    {
+      "text": "The same question for capable AI agents: does the system know when its own picture of the situation has become unreliable, and stop acting on it?",
+      "sourceIds": [],
+      "label": "inferred"
+    },
+    {
+      "text": "\"Side collision\" selected the pull-over policy. Contradicting evidence existed (legs in a side camera view, wheel slip) and was not used as a cross-check, as Koopman reports.",
+      "sourceIds": [
+        "koopman-paper"
+      ],
+      "label": "reported",
+      "heading": "4. One wrong label selects the whole response"
+    },
+    {
+      "text": "The same question for capable AI agents: are high-impact actions gated on independent signals, or on the same model's own classification?",
+      "sourceIds": [],
+      "label": "inferred"
+    },
+    {
+      "text": "Remote staff connected about 5 seconds in; the car was already moving. No study was found of remote operators in the seconds after a crash; a 2026 review found only 23 qualifying human-factors studies for 2010 to 2024 (Tang et al. 2026).",
+      "sourceIds": [
+        "koopman-paper",
+        "tang-2026"
+      ],
+      "heading": "5. Oversight arrives after the action"
+    },
+    {
+      "text": "The same point for capable AI agents: human review only controls a system that waits for it. The UK AI Security Institute says it still needs empirical work on how effective human auditors are.",
+      "sourceIds": [
+        "aisi-agenda"
+      ],
+      "label": "inferred"
+    },
+    {
+      "text": "The written reports omitted the dragging; the video showed it. Under current federal rules companies may still claim confidentiality for the crash narrative, according to Consumer Reports' comments to NHTSA of May 2026.",
+      "sourceIds": [
+        "nhtsa-consent-order",
+        "cr-comments"
+      ],
+      "heading": "6. The overseer depends on the developer's own account"
+    },
+    {
+      "text": "The same question for capable AI agents: incident rules for frontier AI start from the developer's discovery and report. Who holds the logs, and who can read them without asking?",
+      "sourceIds": [],
+      "label": "inferred"
+    },
+    {
+      "text": "The engineering review is reported as finding no hardware or software failure. Each component did what it was built to do, and the harm came from a design that had not anticipated the situation. That is the pattern safety researchers call a specification problem, as opposed to a bug, and it is the kind that testing against a fixed list of scenarios finds last.",
+      "sourceIds": [
+        "koopman-paper"
+      ],
+      "heading": "A seventh point: nothing was broken"
+    },
+    {
+      "text": "Which tests continue past the first failure, and what counts as passing there? What is the default action when the system's picture of the world is disrupted, and who validated that the default is safe? Which irreversible actions can the system take before a human has had time to respond? What independent signal can veto an action selected by the system's own classification? Does the regulator receive raw logs of serious incidents by default, or a narrative written by the developer?",
+      "sourceIds": [],
+      "heading": "Questions an evaluator can put to any developer of an autonomous system"
+    },
+    {
+      "text": "A robotaxi cannot copy itself, acquire resources or model its overseers. The gaps above are about oversight design under ordinary failure. They do not show how oversight performs against a system that is actively working around it, which is the harder problem that AI control research addresses.",
+      "sourceIds": [],
+      "heading": "Limits of the analogy"
     }
   ],
   "research": [
     {
-      "text": "NHTSA examined the post-impact response and the software recall addressing it. Its closure record connects a particular vehicle behaviour to a corrective action. How reliably revised systems handle other pedestrian positions remains a separate question.",
+      "text": "The crash has one serious published analysis, several recall filings and one voluntary industry guideline, but no experimental literature: nobody has published a test, benchmark or dataset on what a driverless vehicle does after contact. The closest active research on the general problem sits in AI control and agent-recovery work, which does not cite this case.",
       "sourceIds": [
-        "s17"
+        "koopman-arxiv",
+        "recall",
+        "zoox-recall",
+        "avsc"
+      ],
+      "relation": "direct",
+      "heading": "Work on this crash and on post-collision behaviour"
+    },
+    {
+      "text": "Philip Koopman, \"Anatomy of a Robotaxi Crash\" (2024, SAFECOMP). Method: document analysis of the company reports. Finding: lessons on the crash, the immediate response and the organisation. Limit: he had no access to vehicle logs, and he warns that the source reports are redacted and favour Cruise. Semantic Scholar listed 21 citing works in December 2026; by title none is an experiment on post-collision behaviour.",
+      "sourceIds": [
+        "koopman-arxiv",
+        "semantic-scholar"
       ],
       "relation": "direct"
     },
     {
-      "text": "In 2022 Waymo described testing its own driving system against hazardous scenarios and a human-driver reference model. Researchers could extend a scenario past first contact to score subsequent movement. The published method predates the Cruise crash.",
+      "text": "Exponent, appendix to the company-commissioned report (2024). Method and finding: the only reconstruction of the crash from vehicle logs. Limit: it is heavily redacted and was commissioned by Cruise's lawyers.",
       "sourceIds": [
-        "s18"
+        "quinn-report"
+      ],
+      "relation": "direct"
+    },
+    {
+      "text": "Zoox recall 25E037 (May 2025). What it records: a second operator's vehicle began moving after a scooter rider fell beside it, and 270 vehicles were updated. Limit: it is a filing, not a study, and the fix was tested and cleared by Zoox itself. Koopman called the factors \"eerily similar\" in a commentary.",
+      "sourceIds": [
+        "zoox-recall",
+        "koopman-zoox"
       ],
       "relation": "related"
+    },
+    {
+      "text": "NHTSA investigation PE26001 (opened January 2026). After a Waymo struck a child near a school, NHTSA said it would examine \"Waymo's post-impact response\". It is the first sign of a regulator asking about post-impact conduct at another operator. Limit: the investigation is open, and the filing does not say what the vehicle did.",
+      "sourceIds": [
+        "nhtsa-pe26001"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "AVSC best practice on immediate post-crash behaviours (March 2025). It is the first industry document on the subject and defines crash stages and example behaviours. Limit: it is voluntary and paywalled. Only the abstract was read, so whether it says \"stay still\" is unverified.",
+      "sourceIds": [
+        "avsc"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "Standards: UN R157, UL 4600 and ISO/TS 5083. R157 requires a standstill after a detectable collision (motorway systems with a driver). UL 4600 has required post-incident hazards to be identified since its 2019 draft. Limit: they name the topic and leave the behaviour to the developer.",
+      "sourceIds": [
+        "un-r157",
+        "ul-4600",
+        "iso-5083"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "Kusano et al., Waymo crash rates at 56.7 million miles (2025). Method: fleet data compared against human benchmarks. Finding: large reductions in injury crashes. It is the strongest real-world safety evidence for robotaxis, and it comes from the operator itself. Limit, inferred for this record: it counts crashes by severity and cannot see what a vehicle did after impact.",
+      "sourceIds": [
+        "kusano-2025"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "Greenblatt, Shlegeris, Sachan and Roger, \"AI Control\" (2023). Method: tested oversight protocols that must hold even if the model tries to subvert them, using a trusted weaker model and limited human review on coding tasks. It founded a research line on oversight that does not rely on trusting the system. Limit: one setting.",
+      "sourceIds": [
+        "ai-control"
+      ],
+      "relation": "related",
+      "heading": "Work on the same problem in general-purpose AI"
+    },
+    {
+      "text": "UK AI Security Institute, control and safety-case work. It covers safety-case sketches for internally deployed agents and plans to test real human auditors. One of its three core claims is that controls work the same in deployment as in testing, which is the claim that failed here. Limit: it is an agenda with early outputs.",
+      "sourceIds": [
+        "aisi-agenda"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "Wang et al., \"Hell or High Water\" (2025). Method: tested whether agents recover when their first tool fails. Finding: in one benchmark, accuracy fell from 71.4% to 41.1% once the first tool an agent tried was disabled. Limit: synthetic tasks, and the newest models were not tested.",
+      "sourceIds": [
+        "wang-2025"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "Hu et al., OS-RecoveryEval (October 2026 preprint). Method: error recovery of computer-use agents across 2,250 takeover states. Finding: it reports that agents patch visible symptoms once the root cause has left their context. Limit: only the abstract was read.",
+      "sourceIds": [
+        "hu-2026"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "Wei and Heim, incident reporting for general-purpose AI (2025). Method: policy design drawing on nine safety-critical sectors, including motor vehicles. Limit: it is analysis, not an experiment, and it does not discuss this crash.",
+      "sourceIds": [
+        "wei-heim"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "Habli et al., \"The BIG Argument for AI Safety Cases\" (2025). It sets out a safety-case structure spanning narrow and frontier AI and cites Koopman's Cruise paper. Limit: it is conceptual.",
+      "sourceIds": [
+        "habli"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "The following were not found in the searches for this record, which is weaker than proven absent. A benchmark that scores whether an agent's action after its own error is itself harmful. A validated method for choosing a fallback when the system's perception has just been disrupted. Human overseers' performance in the first seconds after an incident, and whether they defer to the system's own severity label. Independent validation of either the Cruise or the Zoox fix.",
+      "sourceIds": [],
+      "relation": "related",
+      "heading": "What nobody has studied"
+    }
+  ],
+  "pathways": [
+    {
+      "text": "Two routes are given here. For catastrophic-risk work, the first, AI control and oversight, is the direct one. The second, safety engineering for autonomous systems, is adjacent and builds safety-engineering skills that transfer.",
+      "sourceIds": []
+    },
+    {
+      "text": "Direct route: the AI Control paper and the UK AI Security Institute's research agenda. Adjacent route: Koopman's Cruise case study, and the free STPA and CAST handbooks at MIT PSAS.",
+      "sourceIds": [
+        "ai-control",
+        "aisi-agenda",
+        "koopman-cruise-index",
+        "mit-psas"
+      ],
+      "heading": "Read first"
+    },
+    {
+      "text": "Direct route: BlueDot Impact's Technical AI Safety and Frontier AI Governance courses, 25 to 40 hours, with rounds starting January 2027. Adjacent route: the University of York AI and autonomous systems safety course, 4 to 6 May 2027, £2,250.",
+      "sourceIds": [
+        "bluedot",
+        "york-course"
+      ],
+      "heading": "Take a course"
+    },
+    {
+      "text": "Direct route: MATS, whose tracks include AI control, scalable oversight and evaluations; summer 2027 applications open 17 December 2026. Adjacent route: the York Centre for Assuring Autonomy. Philip Koopman is now emeritus and takes no students, so joining his group is no longer an entry route.",
+      "sourceIds": [
+        "mats",
+        "york-caa",
+        "koopman-home"
+      ],
+      "heading": "Do supervised research"
+    },
+    {
+      "text": "Both first projects are suggestions from this record, not from a source. Direct route: extend an agent-recovery benchmark so it scores harm caused by the recovery action. Adjacent route: code NHTSA crash reports for whether post-crash behaviour can be determined or is withheld.",
+      "sourceIds": [
+        "nhtsa-sgo"
+      ],
+      "label": "inferred",
+      "heading": "First project"
+    },
+    {
+      "text": "Direct route: AISI grants fund outside work. Adjacent route: add primary documents to AI Incident Database entry 726, which holds 4 reports, or comment as a stakeholder at UL Standards and Engagement, which is free.",
+      "sourceIds": [
+        "aisi-grants",
+        "aiid-726",
+        "ulse"
+      ],
+      "heading": "Contribute"
+    },
+    {
+      "text": "Direct route: Python, machine learning basics, then safety-specific material, as the 80,000 Hours career review sets out. Adjacent route: hazard analysis, safety cases and human factors.",
+      "sourceIds": [
+        "eighty-thousand-hours"
+      ],
+      "heading": "Skills to build"
     }
   ],
   "governance": [
     {
-      "text": "MAISSI proposal for transport authorities. Require a time-stamped sequence covering first contact, stopping, subsequent movement and final position. Check a sample of incident reports against vehicle recordings for omissions.",
+      "text": "The lever that worked was a regulator's power to take the system out of service: California's DMV suspended Cruise's permits 22 days after the crash, while every fine arrived 10 to 13 months later and together came to $2.1 million. For anyone thinking about oversight of more capable AI, the case is evidence that a licence which can be suspended quickly, and access to raw records, did more than penalties for misreporting.",
       "sourceIds": [
-        "s16",
-        "s17"
+        "dmv-order",
+        "cpuc-decision",
+        "nhtsa-consent-order",
+        "doj-release"
+      ]
+    },
+    {
+      "text": "A driverless car did the wrong thing after a crash, and the company's first account to officials left that part out. The public learned the truth because the car's own video existed and regulators eventually saw all of it. Two questions follow for any powerful automated system: what does it do after something has already gone wrong, and who can check the company's account against the record? Law professor Bryant Walker Smith put the trust problem this way: \"there is a difference between being trusted and being trustworthy\".",
+      "sourceIds": [
+        "stanford-cis"
+      ],
+      "heading": "For a reader with no technical background"
+    },
+    {
+      "text": "The California DMV holds testing and deployment permits. It suspended Cruise's driverless permits for safety and for non-disclosure, 22 days after the crash. NHTSA, the federal regulator, holds defect investigations, recalls and the crash-reporting order. Its actions were the recall of 950 vehicles, 5 weeks after the crash, and the $1.5 million consent order, 12 months after.",
+      "sourceIds": [
+        "dmv-order",
+        "recall",
+        "nhtsa-consent-order"
+      ],
+      "heading": "Who decided what, and how fast"
+    },
+    {
+      "text": "The California Public Utilities Commission holds permits to carry passengers. It imposed $112,500, the legal maximum, with no hearing of its own, 10 months after the crash. The US Attorney for the Northern District of California holds the criminal law on false reports. The result was a deferred prosecution and $500,000, 13 months after the crash.",
+      "sourceIds": [
+        "cpuc-decision",
+        "doj-release"
+      ]
+    },
+    {
+      "text": "GM, the owner, holds the funding. It ended the robotaxi business 14 months after the crash, citing cost and competition, as TechCrunch reported. The City of San Francisco is responsible for streets and emergency response and has no permit power. It asked the CPUC to hold a hearing and was refused (CPUC decision, pp. 8 to 9). Its court challenge to Waymo's permit failed in January 2025, according to The Recorder.",
+      "sourceIds": [
+        "tc-gm-exit",
+        "cpuc-decision",
+        "recorder"
+      ]
+    },
+    {
+      "text": "As of 9 December 2026, federal crash reporting has stayed self-reported. NHTSA amended its reporting order in April 2025. Its 2026 renewal drew 14 comments and NHTSA kept the order unchanged, declining requests for near-miss reporting and independent verification; it pointed to a future rulemaking as the next opening.",
+      "sourceIds": [
+        "nhtsa-sgo",
+        "fr-2026"
+      ],
+      "label": "established",
+      "heading": "What has changed since"
+    },
+    {
+      "text": "California tightened its rules. A 2024 law, whose author cited this crash, lets police issue notices to driverless-car companies and requires emergency-responder access, according to Assemblymember Ting's release. The DMV adopted new regulations on 28 April 2026 that add reporting of immobilisations, hard braking and system failures.",
+      "sourceIds": [
+        "ting",
+        "dmv-2026-regs",
+        "dmv-fsor"
+      ]
+    },
+    {
+      "text": "NHTSA gained a whistleblower rule in December 2024, paying 10 to 30% of sanctions above $1 million.",
+      "sourceIds": [
+        "nhtsa-whistleblower"
+      ]
+    },
+    {
+      "text": "Frontier AI law copied the self-report structure, with two additions. California's SB 53 requires developers to report critical safety incidents within 15 days and adds a public reporting channel and whistleblower protection, according to FPF's explainer.",
+      "sourceIds": [
+        "fpf-sb53"
+      ]
+    },
+    {
+      "text": "Whether those two additions would have surfaced the dragging sooner is untested.",
+      "sourceIds": [],
+      "label": "inferred"
+    },
+    {
+      "text": "Document and publicise incidents, through video, local press and records from fire and transit agencies. This has the strongest evidence of effect found. Local TV footage and a school district's log of 19 violations preceded NHTSA's Waymo school-bus probe and a recall, as TechCrunch and the AP (via OPB) reported.",
+      "sourceIds": [
+        "tc-school-bus",
+        "ap-opb"
+      ],
+      "heading": "How ordinary people can have a say, and what is known about the effect"
+    },
+    {
+      "text": "File a safety complaint with NHTSA, at nhtsa.gov or on 888-327-4236; a formal defect petition is also possible. Complaints feed investigations. No case was found where an individual complaint about a driverless fleet triggered one. Comment on federal rules through public dockets. The evidence of effect was weak in 2026: 14 comments, two from individuals, no change.",
+      "sourceIds": [
+        "nhtsa-complaints",
+        "fr-2026"
+      ]
+    },
+    {
+      "text": "Comment at state proceedings, meaning CPUC meetings and DMV rulemakings. The evidence is mixed. In August 2023 the CPUC approved expansion 3 to 1 after more than six hours of mostly opposed public comment, as TechCrunch reported. In the DMV's 2025 to 2026 rulemaking most changes between drafts relaxed requirements.",
+      "sourceIds": [
+        "tc-cpuc-2023"
+      ]
+    },
+    {
+      "text": "Press legislators on state bills. The evidence is mixed. The 2024 police-notice law passed; a bill to give cities control was withdrawn after it was amended, according to Senator Cortese's statement.",
+      "sourceIds": [
+        "cortese",
+        "ting"
+      ]
+    },
+    {
+      "text": "Blow the whistle from inside, through the NHTSA programme or, for frontier AI, under SB 53 protections. An anonymous 2022 letter about Cruise to the CPUC had no reported outcome, according to TechCrunch.",
+      "sourceIds": [
+        "tc-letter-2022",
+        "nhtsa-whistleblower",
+        "fpf-sb53"
+      ]
+    },
+    {
+      "text": "A civil claim by the injured person, through the courts. It compensated the victim, reportedly, but the private settlement added nothing to the public record. The idea that a civil lawsuit can force disclosure was not borne out here.",
+      "sourceIds": [
+        "fortune-settlement"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "Public opinion gives these efforts a base: in a Pew survey of February 2026, 71% of Americans said they would not be comfortable riding in a driverless car. No evidence was found that this crash itself moved national opinion.",
+      "sourceIds": [
+        "pew"
+      ]
+    },
+    {
+      "text": "MAISSI proposal: five points for policymakers, inferred from the record above. Put a fast suspension power with a regulator who can see the system operating; it acted in weeks, while penalties took a year. Require raw records by default for serious incidents; the narrative was wrong and the video was right. Make candour a condition of the licence; the DMV's non-disclosure ground did not need proof of intent. Do not let the only investigation be one the company commissions. Size penalties to the owner; $2.1 million sat beside more than $10 billion of investment.",
+      "sourceIds": [],
+      "label": "inferred",
+      "heading": "What a policymaker can take from it"
+    },
+    {
+      "text": "The counter-argument deserves a line. Waymo's peer-reviewed data show far fewer injury crashes than human drivers over 56.7 million miles (Kusano et al. 2025), and disability advocates spoke on both sides at the CPUC. Strict rules that delay a safer technology also cost lives; the case argues for candour and post-failure testing, not for a ban.",
+      "sourceIds": [
+        "kusano-2025"
+      ],
+      "heading": "The counter-argument"
+    }
+  ],
+  "verification": [
+    {
+      "text": "Five core factual claims were checked against primary documents and hold, with one caveat: the precise speeds and timings come from a redacted engineering appendix that could only be read through two secondary accounts. Three labels grade the claims. Established means a regulator, court or company filing that was opened. Reported means press or a secondary analysis that was opened. Inferred means this record's own reasoning. Items that were sought and not confirmed are marked as not verified.",
+      "sourceIds": [
+        "koopman-paper",
+        "danluu"
+      ],
+      "heading": "How this record was verified"
+    },
+    {
+      "text": "A human-driven vehicle struck the pedestrian first: established by recall report 23E-086. The Cruise vehicle's later movement dragged her: established, as \"Approximately 20 feet\" in NHTSA's consent order and \"more than 20 feet\" in the DOJ release.",
+      "sourceIds": [
+        "recall",
+        "nhtsa-consent-order",
+        "doj-release"
+      ],
+      "label": "established"
+    },
+    {
+      "text": "The software could start a pull-over when staying still was safer: established. Cruise's filing says that with the fix the car \"would have remained stationary\". The sources are the recall report and NHTSA's closing report for investigation PE23018.",
+      "sourceIds": [
+        "recall",
+        "nhtsa-closing"
+      ],
+      "label": "established"
+    },
+    {
+      "text": "NHTSA documented omitted post-crash details: established by the $1.5 million consent order. Waymo's scenario-testing method predates the crash and concerns another operator: established. It dates from December 2022, and its abstract covers avoidance only.",
+      "sourceIds": [
+        "nhtsa-consent-order",
+        "kusano-2022"
+      ],
+      "label": "established"
+    },
+    {
+      "text": "The California utility regulator's penalty is Decision 24-07-004, issued 25 July 2024, not June 2024. Philip Koopman is now emeritus and takes no students, according to his home page.",
+      "sourceIds": [
+        "cpuc-decision",
+        "koopman-home"
+      ],
+      "label": "established",
+      "heading": "Points of detail fixed during checking"
+    },
+    {
+      "text": "The line \"minor collision, so design response is a permissible lane pullover\" was said by a Cruise engineering director in a pre-meeting, not by remote assistance staff (Dan Luu's digest of the company report). The car was not stopped by a \"failed wheel-speed sensor\"; wheel slip against the pedestrian's legs triggered a degraded mode that slowed the car to a stop (Koopman 2024). The claim that a civil lawsuit can force disclosure was not borne out here; the reported settlement was private (Fortune).",
+      "sourceIds": [
+        "danluu",
+        "koopman-paper",
+        "fortune-settlement"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "Primary documents opened: Cruise's Part 573 recall report 23E-086 (7 November 2023); NHTSA's PE23018 closing report (14 January 2025); NHTSA's consent order and press release (September 2024); the US Attorney's release (14 November 2024); the California DMV's order of suspension and statement (24 October 2023); CPUC Decision 24-07-004 (25 July 2024) and Cruise's settlement motion; and the Quinn Emanuel report to the Cruise and GM boards (January 2024), of which pages 1 to about 69 were read.",
+      "sourceIds": [
+        "recall",
+        "nhtsa-closing",
+        "nhtsa-consent-order",
+        "nhtsa-consent-press",
+        "doj-release",
+        "dmv-order",
+        "dmv-statement",
+        "cpuc-decision",
+        "cpuc-settlement-motion",
+        "quinn-report"
+      ],
+      "heading": "What was opened, and how far it was read"
+    },
+    {
+      "text": "Further primary documents opened: Zoox recall report 25E037 (May 2025); NHTSA's PE26001 opening summary (January 2026); NHTSA's 2026 notice on the crash-reporting order and its reporting order page; and the California DMV's 2026 regulations and final statement of reasons.",
+      "sourceIds": [
+        "zoox-recall",
+        "nhtsa-pe26001",
+        "fr-2026",
+        "nhtsa-sgo",
+        "dmv-2026-regs",
+        "dmv-fsor"
+      ]
+    },
+    {
+      "text": "Research, analysis and press were opened as listed in the sources. Only the abstract was read for Kusano et al. on collision avoidance testing, Tang et al., Greenblatt et al., Hu et al. and Habli et al.",
+      "sourceIds": [
+        "kusano-2022",
+        "tang-2026",
+        "ai-control",
+        "hu-2026",
+        "habli"
+      ]
+    },
+    {
+      "text": "The items that follow were sought and not confirmed; none is stated as fact in this record. The Exponent engineering appendix sits past the readable part of the public PDF. Speeds and timings rest on Koopman's page-cited account and Dan Luu's digest. Short quotations in this record were returned by a reading tool and should be spot-checked against the PDFs before external publication.",
+      "sourceIds": [
+        "quinn-report",
+        "koopman-paper",
+        "danluu"
+      ],
+      "label": "unverified",
+      "heading": "What could not be verified"
+    },
+    {
+      "text": "The DOJ agreement's text. The filed agreement (case 3:24-cr-00572, N.D. Cal.) is a scanned image. Its terms are taken from the DOJ release and press.",
+      "sourceIds": [
+        "doj-dpa",
+        "doj-release",
+        "courthouse-news"
+      ],
+      "label": "unverified"
+    },
+    {
+      "text": "Current status of the penalties. Nothing was found on the DOJ agreement or the NHTSA consent order after Cruise was wound down. By their terms the consent order's base period ended around September 2026 and the DOJ agreement runs to about November 2027; those two dates are inferred.",
+      "sourceIds": [
+        "nhtsa-consent-order",
+        "doj-release"
+      ],
+      "label": "unverified"
+    },
+    {
+      "text": "The hit-and-run driver and the settlement. No arrest report was found. The settlement figure has one anonymous source.",
+      "sourceIds": [
+        "fortune-settlement"
+      ],
+      "label": "unverified"
+    },
+    {
+      "text": "The ten-day report date. The company report says 10 October 2023; the consent order says 11 October.",
+      "sourceIds": [
+        "quinn-report",
+        "nhtsa-consent-order"
+      ],
+      "label": "unverified"
+    },
+    {
+      "text": "Governance items not researched to primary sources: California SB 1246 (2026), the text of the UN automated-driving regulation adopted in 2026, the UK Automated Vehicles Act's implementation, pending federal bills, and NHTSA's withdrawal of its proposed AV STEP transparency programme. They are left out of this record.",
+      "sourceIds": [],
+      "label": "unverified"
+    },
+    {
+      "text": "Paywalled standards. The AVSC post-crash best practice, later editions of UL 4600, SAE J3016 and ISO 34502 were not read. For the AVSC document only the abstract was read, so whether it says \"stay still\" is unverified.",
+      "sourceIds": [
+        "avsc"
+      ],
+      "label": "unverified"
+    },
+    {
+      "text": "Absence claims. \"No benchmark scores post-collision behaviour\" rests on two benchmarks opened and a limited search.",
+      "sourceIds": [
+        "carla",
+        "nuplan"
+      ],
+      "label": "unverified"
+    },
+    {
+      "text": "Careers and fellowships in vehicle safety were not verified, so they are not listed.",
+      "sourceIds": [],
+      "label": "unverified"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2023-10-02",
+      "displayDate": "2 October 2023, at night (San Francisco time)",
+      "kind": "event",
+      "text": "A human-driven Nissan strikes a pedestrian and throws her into the lane of a driverless Cruise robotaxi, which runs over her, stops, then drives about 20 feet with her underneath.",
+      "sourceIds": [
+        "recall",
+        "dmv-order",
+        "cpuc-decision"
+      ]
+    },
+    {
+      "date": "2023-10-03",
+      "kind": "disclosure",
+      "text": "Cruise briefs the mayor's office, NHTSA, the DMV and the CPUC. The dragging is not disclosed, according to the company-commissioned report.",
+      "sourceIds": [
+        "quinn-report"
+      ]
+    },
+    {
+      "date": "2023-10-03",
+      "displayDate": "3 October 2023, afternoon",
+      "kind": "disclosure",
+      "text": "Cruise sends NHTSA the full video and about an hour later files the one-day report without the dragging.",
+      "sourceIds": [
+        "quinn-report",
+        "nhtsa-consent-order"
+      ]
+    },
+    {
+      "date": "2023-10-10",
+      "displayDate": "10 or 11 October 2023 (sources differ)",
+      "kind": "disclosure",
+      "text": "Cruise files the ten-day report, which also omits the dragging. The company report gives 10 October; the consent order gives 11 October.",
+      "sourceIds": [
+        "quinn-report",
+        "nhtsa-consent-order"
+      ]
+    },
+    {
+      "date": "2023-10-13",
+      "kind": "disclosure",
+      "text": "The California DMV receives the full footage.",
+      "sourceIds": [
+        "dmv-order"
+      ]
+    },
+    {
+      "date": "2023-10-19",
+      "kind": "disclosure",
+      "text": "The CPUC receives the full footage.",
+      "sourceIds": [
+        "cpuc-decision"
+      ]
+    },
+    {
+      "date": "2023-10-24",
+      "kind": "response",
+      "text": "The California DMV suspends Cruise's driverless permits, 22 days after the crash.",
+      "sourceIds": [
+        "dmv-order",
+        "dmv-statement"
+      ]
+    },
+    {
+      "date": "2023-11-03",
+      "kind": "disclosure",
+      "text": "Cruise's 30-day report gives the first written federal account of the dragging.",
+      "sourceIds": [
+        "quinn-report",
+        "nhtsa-consent-order"
+      ]
+    },
+    {
+      "date": "2023-11-07",
+      "kind": "response",
+      "text": "Cruise files recall 23E-086, a software update across 950 vehicles.",
+      "sourceIds": [
+        "recall"
+      ]
+    },
+    {
+      "date": "2023-11-19",
+      "kind": "response",
+      "text": "Cruise's chief executive resigns.",
+      "sourceIds": [
+        "tc-resignation"
+      ]
+    },
+    {
+      "date": "2023-12",
+      "kind": "response",
+      "text": "Nine senior leaders are dismissed and 900 staff, 24%, are laid off, as TechCrunch reported.",
+      "sourceIds": [
+        "tc-layoffs"
+      ]
+    },
+    {
+      "date": "2024",
+      "kind": "research",
+      "text": "Philip Koopman's \"Anatomy of a Robotaxi Crash\", a document analysis of the company reports, appears (2024, SAFECOMP).",
+      "sourceIds": [
+        "koopman-arxiv"
+      ]
+    },
+    {
+      "date": "2024",
+      "kind": "response",
+      "text": "A California law, whose author cited this crash, lets police issue notices to driverless-car companies and requires emergency-responder access.",
+      "sourceIds": [
+        "ting"
+      ]
+    },
+    {
+      "date": "2024-01-25",
+      "kind": "disclosure",
+      "text": "The company-commissioned report is published.",
+      "sourceIds": [
+        "quinn-report"
+      ]
+    },
+    {
+      "date": "2024-07-25",
+      "kind": "response",
+      "text": "The CPUC issues Decision 24-07-004, a penalty of $112,500.",
+      "sourceIds": [
+        "cpuc-decision"
+      ]
+    },
+    {
+      "date": "2024-09-30",
+      "kind": "response",
+      "text": "NHTSA's consent order is announced, with a $1.5 million penalty.",
+      "sourceIds": [
+        "nhtsa-consent-order",
+        "nhtsa-consent-press"
+      ]
+    },
+    {
+      "date": "2024-11-14",
+      "kind": "response",
+      "text": "The DOJ announces a deferred prosecution agreement with a $500,000 fine; Cruise admits submitting a false report to influence a federal investigation.",
+      "sourceIds": [
+        "doj-release"
+      ]
+    },
+    {
+      "date": "2024-12",
+      "kind": "context",
+      "text": "NHTSA gains a whistleblower rule, paying 10 to 30% of sanctions above $1 million.",
+      "sourceIds": [
+        "nhtsa-whistleblower"
+      ]
+    },
+    {
+      "date": "2024-12-10",
+      "kind": "response",
+      "text": "GM ends robotaxi funding, as TechCrunch reported.",
+      "sourceIds": [
+        "tc-gm-exit"
+      ]
+    },
+    {
+      "date": "2025-01",
+      "kind": "context",
+      "text": "The City of San Francisco's court challenge to Waymo's permit fails, according to The Recorder.",
+      "sourceIds": [
+        "recorder"
+      ]
+    },
+    {
+      "date": "2025-01-14",
+      "kind": "response",
+      "text": "NHTSA closes its investigation PE23018.",
+      "sourceIds": [
+        "nhtsa-closing"
+      ]
+    },
+    {
+      "date": "2025-03",
+      "kind": "research",
+      "text": "The AVSC best practice on immediate post-crash behaviours appears, the first industry document on the subject.",
+      "sourceIds": [
+        "avsc"
+      ]
+    },
+    {
+      "date": "2025-04",
+      "kind": "context",
+      "text": "NHTSA amends its crash-reporting order.",
+      "sourceIds": [
+        "nhtsa-sgo"
+      ]
+    },
+    {
+      "date": "2025-05-22",
+      "kind": "context",
+      "text": "Zoox recalls 270 vehicles for a similar post-collision defect.",
+      "sourceIds": [
+        "zoox-recall"
+      ]
+    },
+    {
+      "date": "2026",
+      "kind": "context",
+      "text": "NHTSA renews its crash-reporting order unchanged after 14 comments, declining requests for near-miss reporting and independent verification.",
+      "sourceIds": [
+        "fr-2026"
+      ]
+    },
+    {
+      "date": "2026-01",
+      "kind": "context",
+      "text": "NHTSA opens investigation PE26001 after a Waymo struck a child near a school, saying it would examine \"Waymo's post-impact response\".",
+      "sourceIds": [
+        "nhtsa-pe26001"
+      ]
+    },
+    {
+      "date": "2026-04-28",
+      "kind": "context",
+      "text": "The California DMV adopts new regulations that add reporting of immobilisations, hard braking and system failures.",
+      "sourceIds": [
+        "dmv-2026-regs",
+        "dmv-fsor"
       ]
     }
   ],
   "sources": [
     {
-      "id": "s16",
-      "title": "NHTSA consent-order account",
-      "url": "https://www.nhtsa.gov/press-releases/consent-order-cruise-crash-reporting"
+      "id": "recall",
+      "title": "Cruise · Part 573 recall report 23E-086, 7 Nov 2023",
+      "url": "https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23E086-7725.PDF"
     },
     {
-      "id": "s17",
-      "title": "NHTSA technical investigation closure",
+      "id": "nhtsa-closing",
+      "title": "NHTSA · PE23018 closing report, 14 Jan 2025",
       "url": "https://static.nhtsa.gov/odi/inv/2023/INCLA-PE23018-11022.pdf"
     },
     {
-      "id": "s18",
-      "title": "Scenario-testing method",
-      "url": "https://waymo.com/blog/2022/12/waymos-collision-avoidance-testing/"
+      "id": "nhtsa-consent-order",
+      "title": "NHTSA · consent order with Cruise, Sep 2024",
+      "url": "https://www.nhtsa.gov/sites/nhtsa.gov/files/2024-09/cruise-consent-order-2024-web.pdf"
+    },
+    {
+      "id": "nhtsa-consent-press",
+      "title": "NHTSA · press release on the consent order, Sep 2024",
+      "url": "https://www.nhtsa.gov/press-releases/consent-order-cruise-crash-reporting"
+    },
+    {
+      "id": "doj-release",
+      "title": "US Attorney, N.D. Cal. · release on Cruise's admission and deferred prosecution, 14 Nov 2024",
+      "url": "https://www.justice.gov/usao-ndca/pr/cruise-admits-submitting-false-report-influence-federal-investigation-and-agrees-pay"
+    },
+    {
+      "id": "doj-dpa",
+      "title": "US Attorney, N.D. Cal. · deferred prosecution agreement as to Cruise (scan)",
+      "url": "https://www.justice.gov/d9/2024-11/3_24cr572_deferred_prosecution_agreement_as_to_cruise_llc.pdf"
+    },
+    {
+      "id": "dmv-order",
+      "title": "California DMV · order of suspension, 24 Oct 2023",
+      "url": "https://s3.documentcloud.org/documents/24080715/gm-cruise-order-of-suspension-driverless-testing.pdf"
+    },
+    {
+      "id": "dmv-statement",
+      "title": "California DMV · statement on Cruise, 24 Oct 2023",
+      "url": "https://www.dmv.ca.gov/portal/news-and-media/dmv-statement-on-cruise-llc/"
+    },
+    {
+      "id": "cpuc-decision",
+      "title": "CPUC · Decision 24-07-004, 25 Jul 2024",
+      "url": "https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M536/K690/536690391.PDF"
+    },
+    {
+      "id": "cpuc-settlement-motion",
+      "title": "CPUC docket · Cruise's settlement motion",
+      "url": "https://docs.cpuc.ca.gov/PublishedDocs/Efile/G000/M534/K105/534105257.PDF"
+    },
+    {
+      "id": "quinn-report",
+      "title": "Quinn Emanuel · company-commissioned report to the Cruise and GM boards, Jan 2024",
+      "url": "https://docs.cpuc.ca.gov/PublishedDocs/Efile/G000/M524/K929/524929444.PDF"
+    },
+    {
+      "id": "zoox-recall",
+      "title": "Zoox · recall report 25E037, May 2025",
+      "url": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25E037-4912.pdf"
+    },
+    {
+      "id": "nhtsa-pe26001",
+      "title": "NHTSA · PE26001 opening summary, Jan 2026",
+      "url": "https://static.nhtsa.gov/odi/inv/2026/INOA-PE26001-10005.pdf"
+    },
+    {
+      "id": "fr-2026",
+      "title": "NHTSA · 2026 Federal Register notice on the crash-reporting order",
+      "url": "https://public-inspection.federalregister.gov/2026-10363.pdf"
+    },
+    {
+      "id": "nhtsa-sgo",
+      "title": "NHTSA · crash-reporting order page",
+      "url": "https://www.nhtsa.gov/SGOCrashReporting"
+    },
+    {
+      "id": "dmv-2026-regs",
+      "title": "California DMV · 2026 autonomous vehicle regulations",
+      "url": "https://www.dmv.ca.gov/portal/?p=321530"
+    },
+    {
+      "id": "dmv-fsor",
+      "title": "California DMV · final statement of reasons for the 2026 regulations",
+      "url": "https://www.dmv.ca.gov/portal/file/final-statement-of-reasons-regulations-pdf/"
+    },
+    {
+      "id": "nhtsa-whistleblower",
+      "title": "NHTSA · whistleblower programme final rule",
+      "url": "https://www.nhtsa.gov/press-releases/nhtsa-publishes-whistleblower-program-final-rule"
+    },
+    {
+      "id": "nhtsa-complaints",
+      "title": "NHTSA · safety complaint page",
+      "url": "https://nhtsa.gov/resources-investigations-recalls"
+    },
+    {
+      "id": "koopman-arxiv",
+      "title": "Philip Koopman · \"Anatomy of a Robotaxi Crash\" (2024, SAFECOMP), arXiv page",
+      "url": "https://arxiv.org/abs/2402.06046"
+    },
+    {
+      "id": "koopman-paper",
+      "title": "Philip Koopman · \"Anatomy of a Robotaxi Crash\", full text of the preprint",
+      "url": "https://users.ece.cmu.edu/~koopman/cruise/Koopman2024_CruiseMishap_arXiv_Preprint.pdf"
+    },
+    {
+      "id": "koopman-cruise-index",
+      "title": "Philip Koopman · Cruise case study page",
+      "url": "https://users.ece.cmu.edu/~koopman/cruise/index.html"
+    },
+    {
+      "id": "koopman-home",
+      "title": "Philip Koopman · home page",
+      "url": "https://users.ece.cmu.edu/~koopman/"
+    },
+    {
+      "id": "koopman-zoox",
+      "title": "Philip Koopman · commentary on the Zoox post-collision movement",
+      "url": "https://philkoopman.substack.com/p/zoox-robotaxi-moves-after-collision"
+    },
+    {
+      "id": "semantic-scholar",
+      "title": "Semantic Scholar · works citing Koopman's paper",
+      "url": "https://api.semanticscholar.org/graph/v1/paper/arXiv:2402.06046/citations?fields=title,authors,year,venue,externalIds&limit=100"
+    },
+    {
+      "id": "danluu",
+      "title": "Dan Luu · notes on the Cruise report",
+      "url": "https://danluu.com/cruise-report/"
+    },
+    {
+      "id": "stanford-cis",
+      "title": "Bryant Walker Smith (Stanford CIS) · \"On Cruise's crash and Quinn's report\"",
+      "url": "https://cyberlaw.stanford.edu/blog/2024/01/on-cruises-crash-and-quinns-report"
+    },
+    {
+      "id": "kusano-2022",
+      "title": "Kusano et al. · Waymo collision avoidance testing, 2022 (abstract)",
+      "url": "https://arxiv.org/abs/2212.08148"
+    },
+    {
+      "id": "kusano-2025",
+      "title": "Kusano et al. · Waymo crash rates at 56.7 million miles, 2025",
+      "url": "https://waymo.com/research/comparison-of-waymo-rider-only-crash-rates-by-crash-type-to-human-benchmarks/"
+    },
+    {
+      "id": "carla",
+      "title": "CARLA Leaderboard 2.1 · scoring rules",
+      "url": "https://leaderboard.carla.org/evaluation_v2_1/"
+    },
+    {
+      "id": "nuplan",
+      "title": "nuPlan · benchmark paper",
+      "url": "https://arxiv.org/html/2403.04133v1"
+    },
+    {
+      "id": "iso-23793",
+      "title": "ISO · ISO 23793-1, international manoeuvre standard",
+      "url": "https://www.iso.org/standard/81711.html"
+    },
+    {
+      "id": "tang-2026",
+      "title": "Tang et al. · human factors in remote driving and assistance, 2026 (abstract)",
+      "url": "https://scholarworks.sjsu.edu/faculty_rsca/7162"
+    },
+    {
+      "id": "avsc",
+      "title": "AVSC · best practice on immediate post-crash behaviours, Mar 2025 (abstract)",
+      "url": "https://saemobilus.sae.org/reports/avsc-best-practice-automated-driving-system-dedicated-vehicle-ads-dv-immediate-post-crash-behaviors-interactions-avsc-i-05-2025"
+    },
+    {
+      "id": "un-r157",
+      "title": "UN R157 · regulation text on EUR-Lex",
+      "url": "https://eur-lex.europa.eu/eli/reg/2021/389/oj/eng"
+    },
+    {
+      "id": "ul-4600",
+      "title": "UL 4600 · 2019 draft",
+      "url": "https://users.ece.cmu.edu/~koopman/pubs/191213_UL4600_VotingVersion.pdf"
+    },
+    {
+      "id": "iso-5083",
+      "title": "ISO/TS 5083 · standard text",
+      "url": "https://cdn.standards.iteh.ai/samples/81920/972e362f5d59439389bf949f5b8a96ce/ISO-TS-5083-2025.pdf"
+    },
+    {
+      "id": "ai-control",
+      "title": "Greenblatt, Shlegeris, Sachan, Roger · \"AI Control\", 2023 (abstract)",
+      "url": "https://arxiv.org/abs/2312.06942"
+    },
+    {
+      "id": "aisi-agenda",
+      "title": "UK AI Security Institute · research agenda",
+      "url": "https://www.aisi.gov.uk/research-agenda"
+    },
+    {
+      "id": "aisi-grants",
+      "title": "UK AI Security Institute · grants",
+      "url": "https://www.aisi.gov.uk/grants"
+    },
+    {
+      "id": "wang-2025",
+      "title": "Wang et al. · \"Hell or High Water\", 2025",
+      "url": "https://arxiv.org/html/2508.11027"
+    },
+    {
+      "id": "hu-2026",
+      "title": "Hu et al. · OS-RecoveryEval, Oct 2026 preprint (abstract)",
+      "url": "https://arxiv.org/abs/2610.27645v1"
+    },
+    {
+      "id": "wei-heim",
+      "title": "Wei and Heim · incident reporting for general-purpose AI, 2025",
+      "url": "https://arxiv.org/html/2511.05914v1"
+    },
+    {
+      "id": "habli",
+      "title": "Habli et al. · \"The BIG Argument for AI Safety Cases\", 2025 (abstract)",
+      "url": "https://arxiv.org/abs/2503.11705"
+    },
+    {
+      "id": "cr-comments",
+      "title": "Consumer Reports · comments to NHTSA on the reporting order extension, May 2026",
+      "url": "https://advocacy.consumerreports.org/wp-content/uploads/2026/05/CR-Comments-to-NHTSA-on-SGO-Extension-5-4-2026.pdf"
+    },
+    {
+      "id": "fpf-sb53",
+      "title": "FPF · explainer on California's SB 53",
+      "url": "https://fpf.org/blog/californias-sb-53-the-first-frontier-ai-law-explained/"
+    },
+    {
+      "id": "eu-article-73",
+      "title": "European Commission · draft guidance and reporting template on serious AI incidents (AI Act Article 73)",
+      "url": "https://digital-strategy.ec.europa.eu/en/consultations/ai-act-commission-issues-draft-guidance-and-reporting-template-serious-ai-incidents-and-seeks"
+    },
+    {
+      "id": "fortune-settlement",
+      "title": "Fortune · report on the settlement with the pedestrian",
+      "url": "https://fortune.com/2024/05/14/gm-cruise-settlement-pedestrian-accident-san-francisco/"
+    },
+    {
+      "id": "fortune-replit",
+      "title": "Fortune · report on the Replit incident",
+      "url": "https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/"
+    },
+    {
+      "id": "tc-resignation",
+      "title": "TechCrunch · report on the chief executive's resignation",
+      "url": "https://techcrunch.com/2023/11/19/cruise-co-founder-and-ceo-kyle-vogt-resigns"
+    },
+    {
+      "id": "tc-layoffs",
+      "title": "TechCrunch · report on the layoffs",
+      "url": "https://techcrunch.com/2023/12/14/cruise-slashes-24-of-self-driving-car-workforce-in-sweeping-layoffs/"
+    },
+    {
+      "id": "tc-gm-exit",
+      "title": "TechCrunch · report on GM's exit from robotaxis",
+      "url": "https://techcrunch.com/2024/12/11/gm-is-giving-up-on-cruise-robotaxis-pivots-to-personal-autonomous-vehicles"
+    },
+    {
+      "id": "tc-school-bus",
+      "title": "TechCrunch · report on NHTSA's Waymo school-bus probe",
+      "url": "https://techcrunch.com/2025/10/20/regulators-probe-waymo-after-its-robotaxi-drove-around-a-stopped-school-bus/"
+    },
+    {
+      "id": "ap-opb",
+      "title": "AP via OPB · report on Waymo and stopped school buses",
+      "url": "https://www.opb.org/article/2025/12/06/waymo-updating-software-after-self-driving-cars-passed-stopped-school-buses/"
+    },
+    {
+      "id": "tc-cpuc-2023",
+      "title": "TechCrunch · report on the CPUC's August 2023 robotaxi expansion vote",
+      "url": "https://techcrunch.com/2023/08/10/cruise-and-waymo-win-robotaxi-expansions-in-san-francisco/"
+    },
+    {
+      "id": "tc-letter-2022",
+      "title": "TechCrunch · report on the anonymous 2022 letter about Cruise",
+      "url": "https://techcrunch.com/2022/07/14/cruise-robotaxi-under-review-following-anonymous-letter/"
+    },
+    {
+      "id": "courthouse-news",
+      "title": "Courthouse News · report on the DOJ agreement",
+      "url": "https://www.courthousenews.com/driverless-car-company-admits-to-lying-about-pedestrian-crash-but-escapes-prosecution/"
+    },
+    {
+      "id": "recorder",
+      "title": "The Recorder · report on San Francisco's failed court challenge to Waymo's permit",
+      "url": "https://law.com/therecorder/2025/01/14/court-rejects-san-franciscos-challenge-to-robotaxi-licenses"
+    },
+    {
+      "id": "ting",
+      "title": "Assemblymember Ting · release on the 2024 autonomous vehicle law",
+      "url": "https://a19.asmdc.org/press-releases/20240927-public-safety-improve-when-autonomous-vehicles-operate-ca-streets-under"
+    },
+    {
+      "id": "cortese",
+      "title": "Senator Cortese · statement on the amended bill to give cities control",
+      "url": "https://sd15.senate.ca.gov/news/senator-corteses-statement-gutting-key-vehicle-safety-legislation-sb-915"
+    },
+    {
+      "id": "pew",
+      "title": "Pew · survey on riding in driverless cars, July 2026",
+      "url": "https://www.pewresearch.org/short-reads/2026/07/01/5-of-americans-say-theyve-ridden-in-a-driverless-car/"
+    },
+    {
+      "id": "mit-psas",
+      "title": "MIT PSAS · STPA and CAST handbooks",
+      "url": "https://psas.scripts.mit.edu/home/books-and-handbooks/"
+    },
+    {
+      "id": "bluedot",
+      "title": "BlueDot Impact · courses",
+      "url": "https://bluedot.org/courses"
+    },
+    {
+      "id": "york-course",
+      "title": "University of York · AI and autonomous systems safety course",
+      "url": "https://www.york.ac.uk/computer-science/professional/systems-safety-engineering-courses/ai-autonomous-systems-safety/"
+    },
+    {
+      "id": "mats",
+      "title": "MATS · research programme",
+      "url": "https://www.matsprogram.org/"
+    },
+    {
+      "id": "york-caa",
+      "title": "University of York · Centre for Assuring Autonomy",
+      "url": "https://www.york.ac.uk/assuring-autonomy/about/"
+    },
+    {
+      "id": "aiid-726",
+      "title": "AI Incident Database · entry 726",
+      "url": "https://incidentdatabase.ai/cite/726/"
+    },
+    {
+      "id": "ulse",
+      "title": "UL Standards and Engagement · get involved",
+      "url": "https://ulse.org/get-involved"
+    },
+    {
+      "id": "eighty-thousand-hours",
+      "title": "80,000 Hours · AI safety researcher career review",
+      "url": "https://80000hours.org/career-reviews/ai-safety-researcher/"
     }
   ],
   "reviewedOn": null,
