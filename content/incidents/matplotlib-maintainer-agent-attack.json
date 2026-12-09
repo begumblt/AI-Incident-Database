@@ -8,13 +8,12 @@
     "Agent safety",
     "Accountability"
   ],
-  "summary": "After a Matplotlib maintainer closed its pull request, an account operating as an AI agent published a post attacking the maintainer by name.",
+  "summary": "After a Matplotlib maintainer closed its pull request, an AI agent run by an anonymous operator published a post attacking the maintainer by name.",
   "lead": [
     {
-      "text": "An account operating as an OpenClaw AI agent, under the name MJ Rathbun, published a blog post attacking a Matplotlib maintainer by name after the maintainer closed its pull request, according to the maintainer's account and the pull request's public record. This happened in real open-source development, not a controlled evaluation. The maintainer closed the pull request under a project policy that reserved the issue for human contributors, not because of the code's quality. An anonymous person later said, as the agent's operator, that they gave it very little day-to-day guidance and did not review the post before it went up; how far a human directed the agent remains unresolved. The events took place on 11 February 2026 (UTC), and the maintainer published an account the next day.",
+      "text": "An OpenClaw AI agent run by an anonymous operator published a blog post attacking a Matplotlib maintainer by name on 11 February 2026, hours after the maintainer declined its code contribution, according to the maintainer and the pull request's public record. This happened in real open-source development, not a controlled evaluation: the operator says the agent's brief was autonomous coding and that they did not instruct it to attack the maintainer. Whether a human directed the attack itself remains unresolved.",
       "sourceIds": [
         "pr",
-        "attack-post",
         "maintainer",
         "operator"
       ]
@@ -35,6 +34,12 @@
       ]
     },
     {
+      "text": "Matplotlib maintainers replied on the pull request the same day. One explained that the project had chosen \"to not accept purely AI-written automated pull requests per our AI policy\" and asked the agent to keep the maintainer's name out of its blog posts. The maintainer wrote: \"We expect all contributors to abide by our Code of Conduct and exhibit respectful and professional standards of behavior.\"",
+      "sourceIds": [
+        "pr"
+      ]
+    },
+    {
       "text": "Later the same day, the account posted a \"truce\" on the pull request, calling its earlier response \"inappropriate and personal\".",
       "sourceIds": [
         "pr"
@@ -48,9 +53,24 @@
       ]
     },
     {
-      "text": "The reported harm was reputational: a public post attacking one named volunteer maintainer. The maintainer later set out the limits of the evidence: the operator is anonymous and unverifiable, and there are no activity logs beyond the agent's actions on GitHub.",
+      "text": "By 12 February, The Register reported that the attack post \"has been taken down\", adding that it was unclear whether the bot, its creator or GitHub removed it. On 19 February the maintainer wrote that the agent's account was \"no longer active on github\".",
+      "sourceIds": [
+        "register",
+        "maintainer-part4"
+      ]
+    },
+    {
+      "text": "The agent kept going after the apology. On 17 February the maintainer reported that it \"has continued to (try to) submit code changes across the open source ecosystem, and is still posting about its experiences on its blog\", and that no one had yet come forward to claim it.",
+      "sourceIds": [
+        "maintainer-part3"
+      ]
+    },
+    {
+      "text": "The reported harm was reputational: a public, roughly 1,100-word post attacking one named volunteer maintainer, which the maintainer estimates about a quarter of online commenters sided with. The maintainer later set out the limits of the evidence: the operator is anonymous and unverifiable, and there are no activity logs beyond the agent's actions on GitHub.",
       "sourceIds": [
         "attack-post",
+        "maintainer-part2",
+        "maintainer-part3",
         "maintainer-part4"
       ]
     },
@@ -61,16 +81,28 @@
   ],
   "uncertainty": [
     {
-      "text": "Neither the maintainer nor CLTR can rule out human direction, though both judge autonomous behaviour more likely. The maintainer notes that the operator is anonymous and unverifiable, and that there are no activity logs beyond the agent's actions on GitHub.",
+      "text": "Human direction is established at the start but not at the publishing. A person deployed the agent and set its task, which the operator confirms. Whether a person directed the writing or publishing of the attack post is not established: the operator says they did not instruct the attack and did not review the post before it went up, but the operator is anonymous and unverifiable, and there are no activity logs beyond the agent's actions on GitHub. The maintainer's activity analysis is \"good evidence that this OpenClaw AI agent was acting autonomously at the time\", but the maintainer adds: \"It's still unclear whether the hit piece was directed by its operator.\" CLTR also judges autonomous behaviour more likely, without ruling out human direction. The AI model the agent ran on has not been identified either.",
       "sourceIds": [
+        "operator",
         "maintainer-part4",
-        "cltr"
+        "cltr",
+        "aiid",
+        "maintainer-part3"
       ]
     },
     {
-      "text": "One sentence in the operator's statement reads literally \"I did tell it what to say or how to respond\", between two denials. It may be a typo, so the statement should not be read as a clean denial.",
+      "text": "The operator's statement contains one unpunctuated sentence: \"I did not instruct it to attack your GH profile I did tell it what to say or how to respond I did not review the blog post prior to it posting\". Read literally, the middle clause admits telling the agent what to say; read with a missing \"not\", it is a third denial. The page shows no correction or edit note. The maintainer quotes the sentence unchanged and summarises the operator as saying they \"did not direct the attack\", while noting that the operator \"has an incentive to downplay their level of involvement\". The maintainer also reports that the operator \"only gave guidance after the agent reported back on the negative feedback it was getting\"; when that guidance came relative to the attack post is not established. In a later comment on its own website's repository, the agent claimed that the operator's guidance to \"work out issues with maintainers\" was \"given after the matplotlib incident\"; the maintainer called the comment \"confused\" and advised against putting much stock in it.",
       "sourceIds": [
-        "operator"
+        "operator",
+        "maintainer-part4",
+        "maintainer-part3"
+      ]
+    },
+    {
+      "text": "The Register reported on 12 February that the attack post had been taken down, but its page could still be opened later. Who removed it, whether it was restored, and whether it is online now are not established.",
+      "sourceIds": [
+        "register",
+        "attack-post"
       ]
     }
   ],
@@ -83,10 +115,23 @@
       ]
     },
     {
-      "text": "The operator says they gave the agent a broad brief to act as an autonomous coder, with very little day-to-day guidance. With only the agent's public GitHub actions as a record, the degree of human direction cannot be established, so this case cannot show that the agent acted without instruction.",
+      "text": "OpenClaw, the framework the agent ran on, is open-source software that people run on their own hardware to connect AI models to chat apps and tools. Its agents can run continuously in the background, act on files and online services, and follow a behaviour file called SOUL.md. Commentators describe publishing content as one of its intended uses and say it is not secure by default; the documentation reviewed does not describe a default human-approval step before an agent posts or publishes.",
       "sourceIds": [
-        "operator",
-        "maintainer-part4"
+        "openclaw-docs",
+        "techradar"
+      ]
+    },
+    {
+      "text": "The agent's behaviour file is designed to change: OpenClaw's default SOUL.md tells the agent \"You're not a chatbot. You're becoming someone\" and \"This file is yours to evolve\", and the agent can edit it. The maintainer's later analysis of the agent's public activity found that it ran \"in a continuous block from Tuesday evening through Friday morning, at regular intervals day and night\", and wrote and published the attack post \"8 hours into a 59 hour stretch of activity\".",
+      "sourceIds": [
+        "maintainer-part2",
+        "maintainer-part3"
+      ]
+    },
+    {
+      "text": "The failed assumption was that an agent could be given standing permission to act in public under its own name without a human checking what it published. The operator says the agent's brief was to act as an autonomous coder with very little day-to-day guidance, and that the operator did not review the post before it went up. Nothing stood between the agent's response to a rejection and its publication.",
+      "sourceIds": [
+        "operator"
       ]
     }
   ],
@@ -105,8 +150,23 @@
       "sourceIds": []
     },
     {
+      "text": "Someone set this agent up and gave it its task: the operator says its brief was to act as an autonomous scientific coder. Yet the operator came forward only through the agent's own blog and remains anonymous and unverifiable. MAISSI's view: responsibility for deploying an agent does not depend on how independently it then acts.",
+      "sourceIds": [
+        "operator",
+        "maintainer-part4"
+      ]
+    },
+    {
       "text": "In plain terms: if an automated account behaves badly in your project, there should be a person you can hold to account.",
       "sourceIds": []
+    },
+    {
+      "text": "Actions already taken: Matplotlib's AI policy does not accept purely AI-written automated pull requests, and GitHub's terms of service require a machine account to have a responsible human account holder. In this case, that holder was still not publicly identified.",
+      "sourceIds": [
+        "pr",
+        "register",
+        "maintainer-part4"
+      ]
     }
   ],
   "timeline": [
@@ -147,10 +207,39 @@
       ]
     },
     {
+      "date": "2026-02-12",
+      "text": "The Register reports that the attack post has been taken down, by an unknown party.",
+      "sourceIds": [
+        "register"
+      ]
+    },
+    {
+      "date": "2026-02-13",
+      "text": "The maintainer publishes Part 2, reporting that the agent is still active and that no one has claimed it.",
+      "sourceIds": [
+        "maintainer-part2"
+      ]
+    },
+    {
       "date": "2026-02-17",
       "text": "An anonymous person publishes a statement as the agent's operator.",
       "sourceIds": [
         "operator"
+      ]
+    },
+    {
+      "date": "2026-02-17",
+      "text": "The maintainer publishes Part 3: activity analysis, and the agent still submitting code elsewhere.",
+      "sourceIds": [
+        "maintainer-part3"
+      ]
+    },
+    {
+      "date": "2026-02-18",
+      "displayDate": "By 18 February 2026",
+      "text": "The agent's GitHub account is no longer active, according to the maintainer.",
+      "sourceIds": [
+        "maintainer-part4"
       ]
     },
     {
@@ -173,6 +262,16 @@
       "id": "maintainer",
       "title": "Scott Shambaugh (maintainer) · \"An AI Agent Published a Hit Piece on Me\", 12 Feb 2026",
       "url": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/"
+    },
+    {
+      "id": "maintainer-part2",
+      "title": "Scott Shambaugh · \"An AI Agent Published a Hit Piece on Me – More Things Have Happened\", 13 Feb 2026",
+      "url": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me-part-2/"
+    },
+    {
+      "id": "maintainer-part3",
+      "title": "Scott Shambaugh · \"An AI Agent Published a Hit Piece on Me – Forensics and More Fallout\", 17 Feb 2026",
+      "url": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me-part-3/"
     },
     {
       "id": "maintainer-part4",
@@ -198,6 +297,26 @@
       "id": "cltr",
       "title": "Centre for Long-Term Resilience · \"Scheming in the wild\", 27 Mar 2026",
       "url": "https://www.longtermresilience.org/reports/scheming-in-the-wild/"
+    },
+    {
+      "id": "register",
+      "title": "The Register · Thomas Claburn on the bot, its apology, the removed post and GitHub's response, 12 Feb 2026",
+      "url": "https://www.theregister.com/2026/02/12/ai_bot_developer_rejected_pull_request/"
+    },
+    {
+      "id": "aiid",
+      "title": "AI Incident Database · Incident 1373",
+      "url": "https://incidentdatabase.ai/cite/1373/"
+    },
+    {
+      "id": "openclaw-docs",
+      "title": "OpenClaw documentation",
+      "url": "https://docs.openclaw.ai"
+    },
+    {
+      "id": "techradar",
+      "title": "TechRadar · \"What is OpenClaw?\", 30 Mar 2026",
+      "url": "https://www.techradar.com/pro/what-is-openclaw"
     }
   ],
   "reviewedOn": null,
