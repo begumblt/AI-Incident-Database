@@ -1,31 +1,33 @@
-:root { color: #172f32; background: #fbfaf6; font: 1rem/1.6 system-ui, sans-serif; }
+@import url("tokens.css");  /* MAIS colours; the teal theme lives on the case-pages branch */
+
+:root { color: var(--text); background: var(--bg); font: 1rem/1.6 system-ui, sans-serif; }
 main { max-width: 52rem; margin: auto; padding: 2rem clamp(1rem, 5vw, 4rem) 4rem; }
 header { margin: 2.5rem 0 1.5rem; }
 h1, h2 { font-family: Georgia, serif; line-height: 1.12; }
 h1 { font-size: clamp(2rem, 6vw, 3.8rem); margin: .4em 0; }
 h2 { font-size: 2rem; }
 .summary { font-size: 1.25rem; }
-nav { display: flex; flex-wrap: wrap; gap: .4rem; padding: 1rem 0; border-block: 1px solid #adbfba; }
+nav { display: flex; flex-wrap: wrap; gap: .4rem; padding: 1rem 0; border-block: 1px solid var(--border); }
 nav a { padding: .5rem .75rem; }
-a { color: #005e57; text-underline-offset: .18em; }
-a[aria-current] { background: #074c45; color: white; }
-:focus-visible { outline: 3px solid #a34a15; outline-offset: 3px; }
+a { color: var(--accent); text-underline-offset: .18em; }
+a[aria-current] { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 small { display: block; margin-top: .5em; }
 section { max-width: 70ch; overflow-wrap: anywhere; }
 
-.subtitle { margin: -.4em 0 1em; font-size: 1.1rem; font-weight: 600; color: #4f6764; }
+.subtitle { margin: -.4em 0 1em; font-size: 1.1rem; font-weight: 600; color: var(--muted); }
 
 /* Tabs below What happened (assets/case.js). Without JavaScript the panels stay stacked. */
 .case-tabs { margin-top: 3rem; }
-.tablist { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 1px solid #adbfba; }
+.tablist { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 1px solid var(--border); }
 .tablist [role="tab"] {
   margin-bottom: -1px; padding: .6rem 1.1rem;
   border: 1px solid transparent; border-bottom: 0; border-radius: 10px 10px 0 0;
-  background: none; color: #4f6764; font: inherit; font-weight: 600; cursor: pointer;
+  background: none; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer;
 }
-.tablist [role="tab"]:hover { color: #005e57; background: #eef3f1; }
+.tablist [role="tab"]:hover { color: var(--accent); background: var(--accent-soft); }
 .tablist [role="tab"][aria-selected="true"] {
-  color: #172f32; background: #fbfaf6; border-color: #adbfba; box-shadow: inset 0 3px 0 #005e57;
+  color: var(--text); background: var(--bg); border-color: var(--border); box-shadow: inset 0 3px 0 var(--accent);
 }
 .case-tabs [hidden] { display: none; }
 
@@ -42,7 +44,7 @@ section { max-width: 70ch; overflow-wrap: anywhere; }
 }
 .draft-note {
   display: inline-block; padding: .2rem .6rem;
-  border: 1px dashed #4f6764; border-radius: 6px; font-size: .9rem; color: #4f6764;
+  border: 1px dashed var(--muted); border-radius: 6px; font-size: .9rem; color: var(--muted);
 }
 @media (forced-colors: active) {
   .tablist [role="tab"][aria-selected="true"] { border-color: Highlight; }
@@ -68,15 +70,15 @@ section { max-width: 70ch; overflow-wrap: anywhere; }
 }
 .itl-event:not(:last-child)::after {   /* the line, from this dot to the next */
   top: var(--itl-cy); bottom: calc(-1 * var(--itl-cy));
-  width: 2px; transform: translateX(-50%); background: #adbfba;
+  width: 2px; transform: translateX(-50%); background: var(--border);
 }
 .itl-event::before {                   /* the dot */
   top: var(--itl-cy); width: .75rem; height: .75rem; transform: translate(-50%, -50%);
-  border-radius: 50%; border: 2px solid #005e57; background: #fbfaf6; z-index: 1;
+  border-radius: 50%; border: 2px solid var(--accent); background: var(--bg); z-index: 1;
 }
-.itl-anchor::before { width: 1rem; height: 1rem; background: #005e57; }  /* filed-under date */
-.itl-date { display: block; font-size: .85rem; color: #4f6764; font-variant-numeric: tabular-nums; }
-.itl-anchor .itl-date { color: #005e57; font-weight: 650; }
+.itl-anchor::before { width: 1rem; height: 1rem; background: var(--accent); }  /* filed-under date */
+.itl-date { display: block; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.itl-anchor .itl-date { color: var(--accent); font-weight: 650; }
 .itl-text { margin: .1rem 0 0; }
 .itl-cite { display: inline; margin: 0; font-size: .8rem; }
 @media (forced-colors: active) {
@@ -85,4 +87,4 @@ section { max-width: 70ch; overflow-wrap: anywhere; }
 }
 
 footer { max-width: 52rem; margin: 0 auto; padding: 1rem clamp(1rem, 5vw, 4rem) 3rem;
-  border-top: 1px solid #adbfba; font-size: .9rem; color: #4f6764; }
+  border-top: 1px solid var(--border); font-size: .9rem; color: var(--muted); }

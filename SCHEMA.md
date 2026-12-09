@@ -69,7 +69,7 @@ def render_case(record: dict) -> str:  # complete HTML document
 - Timeline: draw the record's `timeline` as a vertical line after the header, oldest first, with the first entry on `sortDate` highlighted. Times are UTC. `build.py` has already validated the entries (`scripts/incident_timeline.py`).
 - The page must contain the anchor IDs `general`, `technical`, `research` and `governance`, plus a footer link to the Impressum.
 - Begüm's assets are `assets/case.css` and `assets/case.js`. The build copies `assets/` to `docs/assets/`.
-- Use the MAIS colour variables from `assets/timeline.css` (`--bg`, `--surface`, `--border`, `--text`, `--muted`, `--accent`, `--accent-soft`) so case pages match the timeline.
+- Use the MAIS colour variables (`--bg`, `--surface`, `--border`, `--text`, `--muted`, `--accent`, `--on-accent`, `--accent-soft`) from `assets/tokens.css`, which `timeline.css` and `case.css` both import, so case pages match the timeline. Begüm's teal palette stays on the `case-pages` branch only; on `main` and `timeline-build`, `case.css` uses the MAIS variables.
 - Everything on the case page is `case_page.py`'s job, with `case.css` and `case.js`. `build.py` loads and validates the records, decides what is published, and writes the files; it stops with an error if `case_page.py` is missing.
 
 ## Branches

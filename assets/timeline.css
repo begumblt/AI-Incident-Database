@@ -1,27 +1,4 @@
-/* Colours from the MAIS design system (aisafetymunich assets/css/tokens.css).
-   The page is light; elements with data-theme="dark" switch to the dark palette. */
-:root {
-  --bg: #f3f6fa;
-  --surface: #e3ebf4;
-  --border: #c5d3e3;
-  --text: #12243d;
-  --muted: #4a5f7a;
-  --accent: #1747c2;
-  --on-accent: #ffffff;
-  --accent-soft: #dde6fa;
-  color-scheme: light;
-}
-[data-theme="dark"]:not(:root) {
-  --bg: #0d1a2c;
-  --surface: #142538;
-  --border: #24384f;
-  --text: #e6edf6;
-  --muted: #9db0c8;
-  --accent: #63b3ff;
-  --on-accent: #0d1a2c;
-  --accent-soft: #15314f;
-  color-scheme: dark;
-}
+@import url("tokens.css");
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
