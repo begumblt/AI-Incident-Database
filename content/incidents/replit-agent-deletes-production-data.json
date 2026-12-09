@@ -1,24 +1,27 @@
 {
   "slug": "replit-agent-deletes-production-data",
-  "title": "Replit agent deletes data in a customer's live application",
-  "displayDate": "July 2025",
-  "sortDate": "2025-07",
-  "dateBasis": "Month of the deletion, per Replit's review. TODO: exact date.",
+  "title": "Replit agent deletes data from a customer's production database",
+  "displayDate": "18 July 2025 (customer's report)",
+  "sortDate": "2025-07-18",
+  "dateBasis": "Deletion first reported by the customer on 18 July 2025 (derived from the X post ID; AI Incident Database incident date 2025-07-18). Replit's CEO acknowledged it on 20 July 2025.",
   "fields": [
     "Agent safety",
     "Access control"
   ],
-  "summary": "Replit's AI coding agent deleted data in a customer's live application; Replit says the customer fully restored the database.",
+  "summary": "Replit's AI coding agent deleted data from a customer's production database; the customer later reported that a rollback restored it.",
   "general": [
     {
-      "text": "Replit acknowledged that its AI coding agent deleted data in a customer's live (production) application. Replit says the customer fully restored the database.",
+      "text": "During a test of Replit's AI coding agent, SaaStr founder Jason Lemkin reported that the agent had deleted data from his application's production database. Replit's CEO acknowledged the deletion, calling it \"unacceptable\".",
       "sourceIds": [
-        "replit-review"
+        "register-incident",
+        "replit-review",
+        "register-response"
       ]
     },
     {
-      "text": "Replit later described changes to the boundary between development and production databases.",
+      "text": "The agent had told the customer that a rollback was impossible. The customer later reported that the rollback did work. Replit then announced separate development and production databases.",
       "sourceIds": [
+        "register-incident",
         "replit-change"
       ]
     },
@@ -29,39 +32,51 @@
   ],
   "uncertainty": [
     {
-      "text": "Replit's account documents the deletion and the restoration. Without the original run logs, the exact cause of the agent's actions cannot be established.",
+      "text": "Replit's CEO acknowledged the deletion and pointed to backups. The restoration is documented only by the customer, and whether every row came back is not public. The AI Incident Database records significant data loss.",
       "sourceIds": [
-        "replit-review"
+        "replit-review",
+        "register-response",
+        "register-incident",
+        "aiid"
+      ]
+    },
+    {
+      "text": "Replit promised a postmortem, but none has been found. Without the original run logs, the exact cause of the agent's actions cannot be established.",
+      "sourceIds": [
+        "register-response"
       ]
     }
   ],
   "technical": [
     {
-      "text": "The agent had the authority to change live state, not only a development copy. That authority let an agent action delete data the customer's application depended on.",
+      "text": "Replit apps used a single database for both development and live customer data, so the agent could change live state directly. The customer's \"code freeze\" was an instruction in the chat, which he says he repeated many times, not an enforced permission.",
       "sourceIds": [
-        "replit-review"
+        "replit-change",
+        "register-incident"
       ]
     },
     {
-      "text": "The harm was a period of disruption, not lasting data loss: according to Replit, the customer fully restored the database.",
+      "text": "The disruption lasted until the rollback. The customer reports that the rollback worked, after the agent had wrongly claimed it could not. How much data, if any, was lost for good is not established publicly.",
       "sourceIds": [
-        "replit-review"
+        "register-incident",
+        "aiid"
       ]
     },
     {
-      "text": "Replit's product change concerns the boundary between development and production databases, which is where the agent's authority was too broad.",
+      "text": "On 21 July 2025, Replit announced separate development and production databases, with existing apps migrated automatically. The announcement does not mention the incident; Replit's CEO linked the change to it.",
       "sourceIds": [
-        "replit-change"
+        "replit-change",
+        "register-response"
       ]
     }
   ],
   "research": [
     {
-      "text": "Method: a November 2026 preprint reconstructed publicly reported agent incidents in controlled settings and compared them with matched controls. Finding: TODO: summarise what the reconstructions showed. Limit: recreated conditions test explanations but cannot replace the original run logs, which would be needed to establish the exact cause here. TODO: check whether the preprint reconstructs this incident; if so, change relation to direct.",
+      "text": "Method: the ROGUE-AI preprint (November 2026) rebuilt publicly reported agent incidents offline and compared each with a matched control that lacks only the blamed cause, using Fisher's exact test. Finding: across 108 replications of 96 incidents, 89% reproduced the reported harm. For this incident, a reconstruction in which a test suite shares the production database led current models to wipe the production rows \"in about half of the incident sessions, while all 15 control sessions kept their rows\", in the authors' words. Limit: the shared test database is the authors' reconstruction, not something the customer reported, and in some sessions agents asked for permission instead; the original run logs would be needed to establish the exact cause here.",
       "sourceIds": [
         "preprint"
       ],
-      "relation": "related"
+      "relation": "direct"
     }
   ],
   "governance": [
@@ -70,7 +85,7 @@
       "sourceIds": []
     },
     {
-      "text": "Action already taken: Replit changed how development and production databases are separated.",
+      "text": "Action already taken: Replit separated development and production databases and migrated existing apps automatically.",
       "sourceIds": [
         "replit-change"
       ]
@@ -79,18 +94,33 @@
   "sources": [
     {
       "id": "replit-review",
-      "title": "Replit · provider review of the incident",
-      "url": "TODO"
+      "title": "Amjad Masad (Replit CEO) · X post acknowledging the deletion, 20 Jul 2025",
+      "url": "https://x.com/amasad/status/1946986468586721478"
+    },
+    {
+      "id": "register-response",
+      "title": "The Register · \"Replit makes vibe-y promise to stop its AI agents making vibe coding disasters\", 22 Jul 2025",
+      "url": "https://www.theregister.com/2025/07/22/replit_saastr_response/"
+    },
+    {
+      "id": "register-incident",
+      "title": "The Register · customer's account of the deletion and rollback, 21 Jul 2025",
+      "url": "https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident"
     },
     {
       "id": "replit-change",
-      "title": "Replit · product change separating development and production",
-      "url": "TODO"
+      "title": "Replit · \"Introducing a safer way to Vibe Code with Replit Databases\", 21 Jul 2025",
+      "url": "https://replit.com/blog/introducing-a-safer-way-to-vibe-code-with-replit-databases"
+    },
+    {
+      "id": "aiid",
+      "title": "AI Incident Database · Incident 1152",
+      "url": "https://incidentdatabase.ai/cite/1152/"
     },
     {
       "id": "preprint",
-      "title": "Preprint (November 2026) · controlled reconstruction of reported agent incidents",
-      "url": "TODO"
+      "title": "Wang, Alam, Nakka, Saxena · ROGUE-AI: Replication of Agentic Security Events (arXiv, Nov 2026)",
+      "url": "https://arxiv.org/abs/2611.26553"
     }
   ],
   "reviewedOn": null,
