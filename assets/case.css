@@ -1,21 +1,24 @@
-@import url("tokens.css");  /* MAIS colours; the teal theme lives on the case-pages branch */
+/* Case pages in the site's own style: timeline.css brings the MAIS colours (tokens.css),
+   the system font and the page width. Begüm's case-page theme (colours, Georgia
+   headings, type sizes) stays on the case-pages branch. */
+@import url("timeline.css");
 
-:root { color: var(--text); background: var(--bg); font: 1rem/1.6 system-ui, sans-serif; }
-main { max-width: 52rem; margin: auto; padding: 2rem clamp(1rem, 5vw, 4rem) 4rem; }
-header { margin: 2.5rem 0 1.5rem; }
-h1, h2 { font-family: Georgia, serif; line-height: 1.12; }
-h1 { font-size: clamp(2rem, 6vw, 3.8rem); margin: .4em 0; }
-h2 { font-size: 2rem; }
-.summary { font-size: 1.25rem; }
-nav { display: flex; flex-wrap: wrap; gap: .4rem; padding: 1rem 0; border-block: 1px solid var(--border); }
-nav a { padding: .5rem .75rem; }
-a { color: var(--accent); text-underline-offset: .18em; }
-a[aria-current] { background: var(--accent); color: var(--on-accent); }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-small { display: block; margin-top: .5em; }
-section { max-width: 70ch; overflow-wrap: anywhere; }
+main > a:first-child { display: inline-block; padding-top: 1.25rem; font-size: .9rem; }
+header { margin: 1rem 0 1.5rem; }
+h1 { margin: .2rem 0 .5rem; font-size: 1.9rem; line-height: 1.2; }
+h2 { margin: 2rem 0 .5rem; font-size: 1.35rem; line-height: 1.25; }
+h3 { font-size: 1.05rem; }
+header > p, header > small { color: var(--muted); }
+.summary { margin: .25rem 0; font-size: 1.05rem; color: var(--text) !important; }
+nav[aria-label="Case sections"] {
+  display: flex; flex-wrap: wrap; gap: .25rem 1rem;
+  margin: 1rem 0; padding: .6rem 0; font-size: .9rem;
+  border-block: 1px solid var(--border);
+}
+small { display: block; margin-top: .25em; font-size: .8rem; }
+section { scroll-margin-top: 1rem; }
 
-.subtitle { margin: -.4em 0 1em; font-size: 1.1rem; font-weight: 600; color: var(--muted); }
+.subtitle { margin: -.3em 0 1em; font-size: 1rem; font-weight: 600; color: var(--muted); }
 
 /* Tabs below What happened (assets/case.js). Without JavaScript the panels stay stacked. */
 .case-tabs { margin-top: 3rem; }
@@ -52,7 +55,7 @@ section { max-width: 70ch; overflow-wrap: anywhere; }
 }
 
 /* Cited opening under the title (record field `lead`). */
-.lead p { margin: .5em 0; font-size: 1.25rem; }
+.lead p { margin: .4em 0; font-size: 1.05rem; color: var(--text); }
 .lead small { font-size: .8rem; }
 
 /* Incident timeline: key dates on a vertical line. Dots and line share one centre
@@ -86,5 +89,8 @@ section { max-width: 70ch; overflow-wrap: anywhere; }
   .itl-event::before { border-color: CanvasText; }
 }
 
-footer { max-width: 52rem; margin: 0 auto; padding: 1rem clamp(1rem, 5vw, 4rem) 3rem;
-  border-top: 1px solid var(--border); font-size: .9rem; color: var(--muted); }
+body > footer {
+  margin-top: 3rem; padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: .9rem; color: var(--muted);
+}
