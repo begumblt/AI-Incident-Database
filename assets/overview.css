@@ -7,15 +7,18 @@
 /* Hero */
 .hero { position: relative; padding: var(--space-8) 0 0; overflow: hidden; }
 .hero-grid { display: block; }
-.hero-copy { max-width: 760px; }
+.hero-copy { position: relative; z-index: 1; max-width: 760px; }
 .hero-kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 var(--space-3); font: 500 .8rem/1.6 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .hero h1 { max-width: 20ch; }
 .hero .intro { font-size: var(--fs-body); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: var(--space-4) 0 0; }
-.hero-wave { height: 150px; margin-top: var(--space-4); }
+/* The wave's box is tall and pulled up behind the copy, so its last peak fills the
+   empty space to the right of the text; only the bottom strip sits below the buttons. */
+.hero-wave { --wave-h: clamp(420px, 29.2vw, 640px); --wave-strip: 150px;
+  height: var(--wave-h); margin-top: calc(var(--space-4) + var(--wave-strip) - var(--wave-h)); pointer-events: none; }
 @media (max-width: 860px) {
   .hero { padding-top: var(--space-6); }
-  .hero-wave { height: 110px; }
+  .hero-wave { --wave-h: 250px; --wave-strip: 100px; }
 }
 
 /* Figures */

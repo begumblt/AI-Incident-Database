@@ -63,7 +63,7 @@
   --fs-body: clamp(1rem, 0.9278rem + 0.3082vw, 1.0625rem);
   --lh-body: clamp(1.65rem, 1.58rem + 0.3vw, 1.8rem);
   --content-max: 1200px; --measure: 68ch; --intro-max: 640px;
-  --header-height: 64px; --header-blur: 12px; --touch-min: 48px;
+  --header-height: 72px; --header-blur: 12px; --touch-min: 48px;
   --focus-width: 2px; --focus-offset: 3px;
   --duration-fast: 150ms; --duration-base: 200ms;
 }

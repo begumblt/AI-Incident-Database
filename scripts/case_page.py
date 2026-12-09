@@ -83,11 +83,14 @@ def logo_svg(cls: str = "mh-logo", title: str = "") -> str:
             f'<circle cx="19.4" cy="26.3" r="2.3" style="fill:{sig}"/></svg>')
 
 
-def wave_svg(seed: int = 7, quiet: bool = False) -> str:
+def wave_svg(seed: int = 7, quiet: bool = False, tall: bool = False) -> str:
     """A wide signal wave in the logo's style: mostly flat, a few bumps and peaks, and a
-    red pulse travelling along it. `quiet` draws lower peaks, for the incident hero."""
+    red pulse travelling along it. `quiet` draws lower peaks, for the incident hero.
+    `tall` (the overview hero) lets the last peak rise high into the space beside the
+    hero text; the drawing is pinned to the right and bottom of its box."""
     rnd = random.Random(seed)
-    base, w = 120, 1440
+    vh = 420 if tall else 150
+    base, w = vh - 30, 1440
     scale = .5 if quiet else 1.0
     # (centre x, height, half width) of each rise. Like the logo, the signal builds from
     # small bumps to its tallest peak at the end: the catastrophic case.
@@ -97,6 +100,8 @@ def wave_svg(seed: int = 7, quiet: bool = False) -> str:
     dot_y = base
     for k, (cx, h, half) in enumerate(rises):
         h *= scale * rnd.uniform(.85, 1.15)
+        if tall and k == len(rises) - 1:
+            h, cx, half = base - 28, 1322, 112   # wider, so the tall peak keeps the logo's shape
         if k == 1:
             dot_y = base - h
         x0, x1 = cx - half, cx + half
@@ -104,7 +109,7 @@ def wave_svg(seed: int = 7, quiet: bool = False) -> str:
               f" C{cx + half * .35:.0f} {base - h:.0f} {x1 - half * .45:.0f} {base} {x1:.0f} {base}")
     d += f" L{w} {base}"
     g = _uid("wave-grad")
-    return (f'<svg class="wave" viewBox="0 0 {w} 150" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">'
+    return (f'<svg class="wave" viewBox="0 0 {w} {vh}" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">'
             f'<defs><linearGradient id="{g}" x1="0" y1="0" x2="{w}" y2="0" gradientUnits="userSpaceOnUse">'
             '<stop offset="0" style="stop-color:var(--text);stop-opacity:.25"/>'
             '<stop offset=".3" style="stop-color:var(--text);stop-opacity:.45"/>'
