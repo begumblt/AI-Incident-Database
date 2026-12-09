@@ -329,6 +329,21 @@ def asset_url(prefix: str, name: str) -> str:
     return f"{prefix}assets/{e(name)}" + (f"?v={version}" if version else "")
 
 
+def version_imports(assets: Path) -> None:
+    """Add a content hash to each CSS @import, like asset_url does for page links, so a
+    browser fetches a changed tokens.css or case.css instead of keeping an old copy."""
+    def tag(m: re.Match) -> str:
+        target = ASSETS_DIR / m.group(1)
+        if not target.is_file():
+            return m.group(0)
+        return f'@import url("{m.group(1)}?v={hashlib.sha256(target.read_bytes()).hexdigest()[:10]}")'
+    for css in assets.glob("*.css"):
+        text = css.read_text(encoding="utf-8")
+        new = re.sub(r'@import url\("([^"?]+)"\)', tag, text)
+        if new != text:
+            css.write_text(new, encoding="utf-8")
+
+
 def page(title: str, body: str, prefix: str, styles: list[str], scripts: list[str]) -> str:
     links = "".join(f'<link rel="stylesheet" href="{asset_url(prefix, s)}">' for s in styles)
     js = "".join(f'<script src="{asset_url(prefix, s)}" defer></script>' for s in scripts)
@@ -455,6 +470,7 @@ def build(out_dir: Path = OUT_DIR, include_drafts: bool = False) -> None:
     clean_output(out_dir)
     if ASSETS_DIR.is_dir():
         shutil.copytree(ASSETS_DIR, out_dir / "assets")
+        version_imports(out_dir / "assets")
     (out_dir / ".nojekyll").touch()
     write(out_dir / "index.html", render_timeline(records, site))
     write(out_dir / "impressum" / "index.html", render_impressum(site))
