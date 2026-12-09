@@ -9,18 +9,19 @@
     "Research ethics"
   ],
   "summary": "Researchers posted AI-generated comments in r/ChangeMyView as an experiment without first obtaining the moderators' permission.",
-  "general": [
+  "lead": [
     {
-      "text": "Moderators of r/ChangeMyView, a Reddit community for debating views, told users that researchers had posted AI-generated comments there as part of an experiment, without first obtaining the moderators' permission.",
+      "text": "Researchers posted AI-generated comments in r/ChangeMyView, a Reddit community for debating views, as part of an undisclosed experiment, according to the community's moderators, who told users about it on 26 April 2025. This was a live intervention in a real community, not a lab study: the researchers had not first obtained the moderators' permission, and community members were not told they were replying to AI. The researchers described using semi-automated accounts and testing personalised arguments. Any lasting effect on individual users is unknown.",
       "sourceIds": [
-        "mod-disclosure"
-      ]
-    },
-    {
-      "text": "The researchers described using semi-automated accounts and testing personalised arguments.",
-      "sourceIds": [
+        "mod-disclosure",
         "researchers"
       ]
+    }
+  ],
+  "general": [
+    {
+      "text": "TODO: step-by-step account of what happened (when the comments were posted, how many, how the moderators found out, the researchers' response) from the checked sources.",
+      "sourceIds": []
     },
     {
       "text": "If you sit on a research ethics board, ask researchers to document community permission, consent, debriefing and a complaints route before any live experiment. See Advocacy & governance.",
@@ -67,6 +68,15 @@
       "text": "Action already taken: the moderators shared the researchers' apology with the community.",
       "sourceIds": [
         "apology"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2025-04-26",
+      "text": "r/ChangeMyView moderators disclose the experiment to the community.",
+      "sourceIds": [
+        "mod-disclosure"
       ]
     }
   ],
