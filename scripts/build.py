@@ -372,7 +372,7 @@ def render_about(site: dict) -> str:
     """About page: what the database is, who makes it and why. Team names come from site.json `team`."""
     sys.path.insert(0, str(ROOT / "scripts"))
     from case_page import LINKS, next_band, names  # type: ignore[import-not-found]
-    name = site.get("siteTitle", "AI Incident Database")
+    name = site.get("siteTitle", "Faultwake")
     team = site.get("team") or [{"name": n} for n in DEFAULT_TEAM]
     people = "".join(
         f'<li><span class="person-name">{e(m["name"])}</span>'
@@ -381,7 +381,7 @@ def render_about(site: dict) -> str:
     body = f"""<main id="main"><section class="about-hero"><div class="wrap">
 <p class="hero-kicker">About</p>
 <h1>Real AI incidents, documented for readers from all backgrounds</h1>
-<p class="intro">The {e(name)} is written for readers from all backgrounds, anywhere in the world:
+<p class="intro">{e(name)} is written for readers from all backgrounds, anywhere in the world:
 students, researchers, engineers, journalists, policymakers and anyone else who wants to understand
 what went wrong or work on the problems behind it. No technical knowledge is needed to start.</p>
 </div></section>

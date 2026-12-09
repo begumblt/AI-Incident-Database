@@ -51,7 +51,7 @@ def date_row(r: dict) -> str:
 
 def render_card(r: dict, published_status: str) -> str:
     case = f'cases/{escape(r["slug"])}/'
-    draft = "" if r["status"] == published_status else '<span class="draft-note">Draft</span>'
+    draft = "" if r["status"] == published_status else '<span class="draft-note">Soon to be human reviewed</span>'
     tags = "".join(f'<span class="tag">{text(f)}</span>' for f in r["fields"])
     views = "".join(f'<a href="{case}#{anchor}">{escape(label)}</a>'
                     for label, anchor in VIEWS if r.get(anchor))
@@ -72,7 +72,7 @@ def render_card(r: dict, published_status: str) -> str:
 
 
 def render_overview(records: list[dict], site: dict, page, published_status: str = "reviewed") -> str:
-    title = site.get("siteTitle", "AI Incident Database")
+    title = site.get("siteTitle", "Faultwake")
     hero_title = site.get("heroTitle", DEFAULT_TITLE)
     hero_intro = site.get("heroIntro", DEFAULT_INTRO)
     n = len(records)
@@ -87,7 +87,7 @@ def render_overview(records: list[dict], site: dict, page, published_status: str
         f'</div><div class="hero-art">{network_svg()}</div></div></section>')
 
     if not records:
-        body = hero + ('<main id="main" class="wrap band-tight"><p class="muted">No cases are published yet. They are waiting for human review: a person checks each case&#x27;s claims and links before it appears here.'
+        body = hero + ('<main id="main" class="wrap band-tight"><p class="muted">No cases are published yet. They are soon to be human reviewed: our team checks each case&#x27;s claims and links before it appears here.'
                        '</p></main>')
         return page(title, body, "", ["overview.css"], [])
 
@@ -103,7 +103,7 @@ def render_overview(records: list[dict], site: dict, page, published_status: str
              + "".join(f'<div><dt class="stat">{escape(str(v))}</dt><dd><b>{escape(k)}</b> {escape(note)}</dd></div>'
                        for k, v, note in figures)
              + "</dl>"
-             + (f'<p class="draft-line">{drafts} of {n} records are drafts and not yet reviewed.</p>' if drafts else "")
+             + (f'<p class="draft-line">{"All" if drafts == n else f"{drafts} of"} {n} cases are soon to be human reviewed.</p>' if drafts else "")
              + "</div></section>")
 
     counts: dict[str, int] = {}
@@ -168,10 +168,10 @@ def render_overview(records: list[dict], site: dict, page, published_status: str
         'in its verification notes.</p></div></div></section>')
 
     band = next_band()
-    notice = (review_notice((f"All {n} cases here are drafts." if drafts == n else
-                             f"{drafts} of the {n} cases here {'are drafts' if drafts != 1 else 'is a draft'}.")
-                            + " They were written from checked "
-                            "sources, but a person still has to review each one's claims and links before it is final.")
+    notice = (review_notice((f"All {n} cases here were" if drafts == n else
+                             f"{drafts} of the {n} cases here {'were' if drafts != 1 else 'was'}")
+                            + " written from checked sources. Our team will go over each one's "
+                            "claims and links soon.")
               .replace("#method-link", "#method") if drafts else "")
     body = f'<main id="main">{notice}{hero}{stats}{incidents}{method}{band}</main>'
     return page(title, body, "", ["overview.css"], ["overview.js"])

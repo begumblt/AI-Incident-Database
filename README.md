@@ -1,1 +1,3 @@
-# AI-Incident-Database
+# Faultwake
+
+The site lives in this repository (AI-Incident-Database).
