@@ -307,6 +307,11 @@ def load_site_config() -> dict:
     return {}
 
 
+def head_extras(prefix: str) -> str:
+    from case_page import head_extras as extras
+    return extras(prefix)
+
+
 def footer(prefix: str) -> str:
     from case_page import site_footer
     return site_footer(prefix)
@@ -333,6 +338,7 @@ def page(title: str, body: str, prefix: str, styles: list[str], scripts: list[st
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
+{head_extras(prefix)}
 {links}{js}
 </head>
 <body>

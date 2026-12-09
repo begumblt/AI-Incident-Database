@@ -23,7 +23,7 @@ from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from case_page import LABELS, network_svg, next_band, review_notice, text  # noqa: E402
+from case_page import LABELS, next_band, radar_svg, review_notice, text  # noqa: E402
 from incident_timeline import date_key  # noqa: E402
 
 # The five views of an entry: (label, anchor on the case page).
@@ -79,12 +79,12 @@ def render_overview(records: list[dict], site: dict, page, published_status: str
     drafts = sum(r["status"] != published_status for r in records)
 
     hero = (
-        '<section class="hero"><div class="wrap hero-grid"><div class="hero-copy">'
+        '<section class="hero" data-theme="dark"><div class="wrap hero-grid"><div class="hero-copy">'
         f'<p class="hero-kicker">{escape(title)} · <a href="about/index.html">about the project</a></p><h1>{escape(hero_title)}</h1>'
         f'<p class="intro">{escape(hero_intro)}</p>'
         '<p class="hero-actions"><a class="btn btn-primary" href="#incidents">Browse the incidents</a>'
         '<a class="btn btn-secondary" href="#method">How we check</a></p>'
-        f'</div><div class="hero-art">{network_svg()}</div></div></section>')
+        f'</div><div class="hero-art">{radar_svg()}</div></div></section>')
 
     if not records:
         body = hero + ('<main id="main" class="wrap band-tight"><p class="muted">No cases are published yet. They are soon to be human reviewed: our team checks each case&#x27;s claims and links before it appears here.'

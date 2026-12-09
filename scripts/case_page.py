@@ -51,27 +51,78 @@ def names(people: list[str]) -> str:
     return people[0] if len(people) == 1 else ", ".join(people[:-1]) + " and " + people[-1] if people else ""
 
 
-def network_svg(seed: int = 7, nodes: int = 34, w: int = 560, h: int = 440) -> str:
-    """A quiet node-and-link drawing, the motif of munichaisafety.com's hero."""
+_LOGO_COUNT = [0]
+
+
+def logo_svg(cls: str = "mh-logo", title: str = "") -> str:
+    """The Faultwake mark, redrawn from the logo: a navy radar dial with an amber sweep
+    and blip, two range rings and a fault line. Colours come from tokens.css
+    (--ink, --steel, --signal) with the logo's own values as fallbacks."""
+    _LOGO_COUNT[0] += 1
+    n = _LOGO_COUNT[0]
+    label = f'<title>{escape(title)}</title>' if title else ""
+    aria = 'role="img"' if title else 'aria-hidden="true" focusable="false"'
+    sig, ink, steel = "var(--signal, #f5a524)", "var(--ink, #13202e)", "var(--steel, #a9b1b6)"
+    return (f'<svg class="{cls}" viewBox="0 0 64 64" {aria}>{label}'
+            f'<defs><clipPath id="fw-dial-{n}"><circle cx="32" cy="32" r="31"/></clipPath>'
+            f'<linearGradient id="fw-sweep-{n}" x1="29" y1="2" x2="60" y2="17" gradientUnits="userSpaceOnUse">'
+            f'<stop offset="0" style="stop-color:{sig};stop-opacity:0"/>'
+            f'<stop offset="1" style="stop-color:{sig};stop-opacity:.95"/></linearGradient></defs>'
+            f'<circle cx="32" cy="32" r="31" style="fill:{ink}"/>'
+            f'<g clip-path="url(#fw-dial-{n})">'
+            f'<path d="M31.8 30.8 L29.1 0 A31 31 0 0 1 64 13.9 Z" fill="url(#fw-sweep-{n})"/>'
+            f'<g style="fill:none;stroke:{steel};stroke-width:.9;stroke-linecap:round">'
+            '<path d="M19.7 34.1 A12.6 12.6 0 1 1 42.1 23.5"/>'
+            '<path d="M10.2 36.6 A22.6 22.6 0 1 1 50.3 17.8"/></g>'
+            f'<path d="M31.8 30.8 L59.2 16.4" style="stroke:{sig};stroke-width:1.2"/>'
+            '<polyline points="8,52.6 27.3,45.4 34,46.2 39,37.9 45.7,37 64,31.4" '
+            f'style="fill:none;stroke:{steel};stroke-width:.9;stroke-linejoin:round"/></g>'
+            f'<circle cx="31.8" cy="30.8" r="2.6" style="fill:{sig}"/></svg>')
+
+
+def radar_svg(seed: int = 7, blips: int = 12, size: int = 520) -> str:
+    """Hero drawing: a radar screen with range rings, a slow sweep, incident blips and
+    a fault line, in the logo's style."""
     rnd = random.Random(seed)
-    pts: list[tuple[float, float]] = []
-    while len(pts) < nodes:
-        x, y = rnd.uniform(20, w - 20), rnd.uniform(20, h - 20)
-        if all(math.dist((x, y), p) > 46 for p in pts):
-            pts.append((x, y))
-    lines = []
-    for i, a in enumerate(pts):
-        near = sorted((math.dist(a, b), j) for j, b in enumerate(pts) if j != i)[:3]
-        for d, j in near:
-            if i < j and d < 140:
-                b = pts[j]
-                lines.append(f'<line x1="{a[0]:.0f}" y1="{a[1]:.0f}" x2="{b[0]:.0f}" y2="{b[1]:.0f}"/>')
-    dots = "".join(
-        f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{5 if i % 9 == 0 else 3}"'
-        + (f' class="pulse" style="animation-delay:-{i % 7 * 2.7:.1f}s"' if i % 9 == 0 else "") + "/>"
-        for i, (x, y) in enumerate(pts))
-    return (f'<svg class="net" viewBox="0 0 {w} {h}" aria-hidden="true" focusable="false">'
-            f'<g class="net-lines">{"".join(lines)}</g><g class="net-dots">{dots}</g></svg>')
+    c = size / 2
+    rings = "".join(f'<circle cx="{c}" cy="{c}" r="{c * k:.0f}"/>' for k in (.25, .5, .75, .98))
+    cross = (f'<line x1="{c}" y1="{c * .02:.0f}" x2="{c}" y2="{size - c * .02:.0f}"/>'
+             f'<line x1="{c * .02:.0f}" y1="{c}" x2="{size - c * .02:.0f}" y2="{c}"/>')
+    dots = []
+    for i in range(blips):
+        r = c * rnd.uniform(.18, .9)
+        a = rnd.uniform(0, 2 * math.pi)
+        x, y = c + r * math.cos(a), c + r * math.sin(a)
+        big = i % 4 == 0
+        dots.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{5 if big else 3.2}"'
+                    + (f' class="blip-on" style="animation-delay:-{i * 1.7 % 12:.1f}s"' if big else "") + "/>")
+    pts, x = [], 0.0
+    while x < size:
+        pts.append(f"{x:.0f},{c + c * .38 + rnd.uniform(-c * .16, c * .16):.0f}")
+        x += rnd.uniform(c * .12, c * .3)
+    pts.append(f"{size},{c + c * .1:.0f}")
+    sweep_end = (c + c * .98 * math.cos(-0.5), c + c * .98 * math.sin(-0.5))
+    sweep_start = (c + c * .98 * math.cos(-1.6), c + c * .98 * math.sin(-1.6))
+    return (f'<svg class="radar" viewBox="0 0 {size} {size}" aria-hidden="true" focusable="false">'
+            f'<defs><clipPath id="radar-clip"><circle cx="{c}" cy="{c}" r="{c * .98:.0f}"/></clipPath>'
+            f'<linearGradient id="radar-sweep" x1="{sweep_start[0]:.0f}" y1="{sweep_start[1]:.0f}" '
+            f'x2="{sweep_end[0]:.0f}" y2="{sweep_end[1]:.0f}" gradientUnits="userSpaceOnUse">'
+            '<stop offset="0" style="stop-color:var(--signal);stop-opacity:0"/>'
+            '<stop offset="1" style="stop-color:var(--signal);stop-opacity:.5"/></linearGradient></defs>'
+            f'<circle class="radar-face" cx="{c}" cy="{c}" r="{c * .98:.0f}"/>'
+            f'<g class="radar-grid">{rings}{cross}</g>'
+            f'<g clip-path="url(#radar-clip)"><g class="radar-sweep" style="transform-origin:{c}px {c}px">'
+            f'<path d="M{c} {c} L{sweep_start[0]:.0f} {sweep_start[1]:.0f} '
+            f'A{c * .98:.0f} {c * .98:.0f} 0 0 1 {sweep_end[0]:.0f} {sweep_end[1]:.0f} Z" fill="url(#radar-sweep)"/>'
+            f'<line x1="{c}" y1="{c}" x2="{sweep_end[0]:.0f}" y2="{sweep_end[1]:.0f}" class="radar-needle"/></g>'
+            f'<polyline class="radar-fault" points="{" ".join(pts)}"/></g>'
+            f'<g class="radar-blips">{"".join(dots)}</g>'
+            f'<circle cx="{c}" cy="{c}" r="5" class="radar-core"/></svg>')
+
+
+def head_extras(prefix: str = "") -> str:
+    """Favicon: the Faultwake mark."""
+    return f'<link rel="icon" href="{prefix}assets/faultwake-mark.svg" type="image/svg+xml">'
 
 
 def site_header(prefix: str = "") -> str:
@@ -79,7 +130,7 @@ def site_header(prefix: str = "") -> str:
     return (
         '<a class="skip" href="#main">Skip to content</a>'
         '<header class="mh"><div class="wrap">'
-        f'<a class="mh-brand" href="{prefix}index.html"><span class="mh-mark">{escape(SITE_NAME)}</span></a>'
+        f'<a class="mh-brand" href="{prefix}index.html">{logo_svg()}<span class="mh-mark">{escape(SITE_NAME)}</span></a>'
         f'<nav class="mh-nav" aria-label="Site"><a href="{prefix}index.html#incidents">Incidents</a>'
         f'<a href="{prefix}index.html#method">How we check</a>'
         f'<a href="{prefix}about/index.html">About</a></nav>'
@@ -98,7 +149,7 @@ def site_footer(prefix: str = "") -> str:
                f'{escape(names(TEAM))}.</p>' if TEAM else "")
     return (
         '<footer class="mf"><div class="wrap">'
-        f'<div class="mf-about"><p class="mf-name">{escape(SITE_NAME)}</p>'
+        f'<div class="mf-about"><p class="mf-name">{logo_svg("")}{escape(SITE_NAME)}</p>'
         '<p>Real AI incidents, documented with their sources, for readers from all backgrounds.</p>'
         f'{made_by}</div>'
         + col("Database", [("All incidents", f"{prefix}index.html#incidents"),
@@ -518,13 +569,13 @@ def render_case(record) -> str:
 
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} | {escape(SITE_NAME)}</title><link rel="stylesheet" href="../../assets/case.css">
+<title>{title} | {escape(SITE_NAME)}</title>{head_extras("../../")}<link rel="stylesheet" href="../../assets/case.css">
 <script defer src="../../assets/case.js"></script></head><body class="case-page">
 {site_header("../../")}
 <main id="main">
 {"" if reviewed else review_notice("This case was written from checked sources. Our team will go over "
                                    "its claims and links soon.").replace("#method-link", "../../index.html#method")}
-<section class="case-hero"><div class="case-hero-art" aria-hidden="true">{network_svg(seed=sum(map(ord, record["slug"])), nodes=26)}</div><div class="wrap">
+<section class="case-hero"><div class="case-hero-art" aria-hidden="true">{radar_svg(seed=sum(map(ord, record["slug"])), blips=8)}</div><div class="wrap">
 <p class="crumbs"><a href="../../index.html#incidents">Incidents</a> <span aria-hidden="true">/</span> {text(record["displayDate"])}</p>
 <div class="hero-tags">{draft_note}{tags}</div>
 <h1>{text(record["title"])}</h1>
