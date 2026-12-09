@@ -52,7 +52,7 @@ LABELS = {
 }
 KNOWN_FIELDS = {
     "slug", "title", "displayDate", "sortDate", "dateBasis", "eventDate", "disclosureDate",
-    "fields", "summary",
+    "fields", "severity", "summary",
     *PARAGRAPH_LISTS, "timeline", "sources", "reviewedOn", "evidenceUpdatedOn", "status",
 }
 PUBLISHED_STATUS = "reviewed"
@@ -174,6 +174,13 @@ def validate(record: dict, path: Path) -> tuple[list[str], list[str]]:
 
     if status not in STATUSES:
         p.errors.append(f"status: must be one of {STATUSES}")
+    severity = record.get("severity")
+    if severity is None:
+        p.warnings.append("severity: missing (rate how worrying the incident is, 1 to 4; see the rubric in SCHEMA.md)")
+    elif not (isinstance(severity, dict) and severity.get("level") in (1, 2, 3, 4)
+              and isinstance(severity.get("basis"), str) and severity["basis"].strip()
+              and not set(severity) - {"level", "basis"}):
+        p.errors.append("severity: must be {\"level\": 1-4, \"basis\": \"one or two sentences\"}")
     reviewed_on = record.get("reviewedOn")
     if reviewed_on is not None and not (isinstance(reviewed_on, str) and DAY_RE.match(reviewed_on)):
         p.errors.append("reviewedOn: must be null or YYYY-MM-DD")

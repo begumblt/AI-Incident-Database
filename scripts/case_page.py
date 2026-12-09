@@ -51,78 +51,77 @@ def names(people: list[str]) -> str:
     return people[0] if len(people) == 1 else ", ".join(people[:-1]) + " and " + people[-1] if people else ""
 
 
-_LOGO_COUNT = [0]
+_SVG_COUNT = [0]
+
+
+def _uid(prefix: str) -> str:
+    _SVG_COUNT[0] += 1
+    return f"{prefix}-{_SVG_COUNT[0]}"
+
+
+# The logo's signal wave in a 76 x 38 box: a short flat line, a small bump with the
+# glowing dot, a tall peak, a flat tail.
+LOGO_WAVE = ("M2 34 L7.5 34 C11.5 34 15.5 26.3 19.4 26.3 C23.5 26.3 27 33.4 32.3 33.4 "
+             "C40.5 33.4 44.5 4 49.8 4 C55.2 4 57.5 33.8 63 33.8 L74 34")
 
 
 def logo_svg(cls: str = "mh-logo", title: str = "") -> str:
-    """The Faultwake mark, redrawn from the logo: a navy radar dial with an amber sweep
-    and blip, two range rings and a fault line. Colours come from tokens.css
-    (--ink, --steel, --signal) with the logo's own values as fallbacks."""
-    _LOGO_COUNT[0] += 1
-    n = _LOGO_COUNT[0]
+    """The Faultwake mark: the logo's signal wave, ink fading to the red signal at the peak.
+    Colours come from tokens.css (--text, --signal) with the logo's values as fallbacks."""
+    g = _uid("fw-grad")
     label = f'<title>{escape(title)}</title>' if title else ""
     aria = 'role="img"' if title else 'aria-hidden="true" focusable="false"'
-    sig, ink, steel = "var(--signal, #f5a524)", "var(--ink, #13202e)", "var(--steel, #a9b1b6)"
-    return (f'<svg class="{cls}" viewBox="0 0 64 64" {aria}>{label}'
-            f'<defs><clipPath id="fw-dial-{n}"><circle cx="32" cy="32" r="31"/></clipPath>'
-            f'<linearGradient id="fw-sweep-{n}" x1="29" y1="2" x2="60" y2="17" gradientUnits="userSpaceOnUse">'
-            f'<stop offset="0" style="stop-color:{sig};stop-opacity:0"/>'
-            f'<stop offset="1" style="stop-color:{sig};stop-opacity:.95"/></linearGradient></defs>'
-            f'<circle cx="32" cy="32" r="31" style="fill:{ink}"/>'
-            f'<g clip-path="url(#fw-dial-{n})">'
-            f'<path d="M31.8 30.8 L29.1 0 A31 31 0 0 1 64 13.9 Z" fill="url(#fw-sweep-{n})"/>'
-            f'<g style="fill:none;stroke:{steel};stroke-width:.9;stroke-linecap:round">'
-            '<path d="M19.7 34.1 A12.6 12.6 0 1 1 42.1 23.5"/>'
-            '<path d="M10.2 36.6 A22.6 22.6 0 1 1 50.3 17.8"/></g>'
-            f'<path d="M31.8 30.8 L59.2 16.4" style="stroke:{sig};stroke-width:1.2"/>'
-            '<polyline points="8,52.6 27.3,45.4 34,46.2 39,37.9 45.7,37 64,31.4" '
-            f'style="fill:none;stroke:{steel};stroke-width:.9;stroke-linejoin:round"/></g>'
-            f'<circle cx="31.8" cy="30.8" r="2.6" style="fill:{sig}"/></svg>')
+    ink, sig = "var(--text, #14212f)", "var(--signal, #d4372a)"
+    return (f'<svg class="{cls}" viewBox="0 0 76 38" {aria}>{label}'
+            f'<defs><linearGradient id="{g}" x1="2" y1="0" x2="74" y2="0" gradientUnits="userSpaceOnUse">'
+            f'<stop offset="0" style="stop-color:{ink}"/><stop offset=".2" style="stop-color:{ink}"/>'
+            f'<stop offset=".3" style="stop-color:{sig}"/><stop offset=".45" style="stop-color:{ink};stop-opacity:.85"/>'
+            f'<stop offset=".66" style="stop-color:{sig}"/><stop offset=".86" style="stop-color:{sig};stop-opacity:.7"/>'
+            f'<stop offset="1" style="stop-color:{ink}"/></linearGradient></defs>'
+            f'<path d="{LOGO_WAVE}" style="fill:none;stroke:url(#{g});stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/>'
+            f'<circle cx="19.4" cy="26.3" r="4.6" style="fill:{sig};opacity:.18"/>'
+            f'<circle cx="19.4" cy="26.3" r="2.3" style="fill:{sig}"/></svg>')
 
 
-def radar_svg(seed: int = 7, blips: int = 12, size: int = 520) -> str:
-    """Hero drawing: a radar screen with range rings, a slow sweep, incident blips and
-    a fault line, in the logo's style."""
+def wave_svg(seed: int = 7, quiet: bool = False) -> str:
+    """A wide signal wave in the logo's style: mostly flat, a few bumps and peaks, and a
+    red pulse travelling along it. `quiet` draws lower peaks, for the incident hero."""
     rnd = random.Random(seed)
-    c = size / 2
-    rings = "".join(f'<circle cx="{c}" cy="{c}" r="{c * k:.0f}"/>' for k in (.25, .5, .75, .98))
-    cross = (f'<line x1="{c}" y1="{c * .02:.0f}" x2="{c}" y2="{size - c * .02:.0f}"/>'
-             f'<line x1="{c * .02:.0f}" y1="{c}" x2="{size - c * .02:.0f}" y2="{c}"/>')
-    dots = []
-    for i in range(blips):
-        r = c * rnd.uniform(.18, .9)
-        a = rnd.uniform(0, 2 * math.pi)
-        x, y = c + r * math.cos(a), c + r * math.sin(a)
-        big = i % 4 == 0
-        dots.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{5 if big else 3.2}"'
-                    + (f' class="blip-on" style="animation-delay:-{i * 1.7 % 12:.1f}s"' if big else "") + "/>")
-    pts, x = [], 0.0
-    while x < size:
-        pts.append(f"{x:.0f},{c + c * .38 + rnd.uniform(-c * .16, c * .16):.0f}")
-        x += rnd.uniform(c * .12, c * .3)
-    pts.append(f"{size},{c + c * .1:.0f}")
-    sweep_end = (c + c * .98 * math.cos(-0.5), c + c * .98 * math.sin(-0.5))
-    sweep_start = (c + c * .98 * math.cos(-1.6), c + c * .98 * math.sin(-1.6))
-    return (f'<svg class="radar" viewBox="0 0 {size} {size}" aria-hidden="true" focusable="false">'
-            f'<defs><clipPath id="radar-clip"><circle cx="{c}" cy="{c}" r="{c * .98:.0f}"/></clipPath>'
-            f'<linearGradient id="radar-sweep" x1="{sweep_start[0]:.0f}" y1="{sweep_start[1]:.0f}" '
-            f'x2="{sweep_end[0]:.0f}" y2="{sweep_end[1]:.0f}" gradientUnits="userSpaceOnUse">'
-            '<stop offset="0" style="stop-color:var(--signal);stop-opacity:0"/>'
-            '<stop offset="1" style="stop-color:var(--signal);stop-opacity:.5"/></linearGradient></defs>'
-            f'<circle class="radar-face" cx="{c}" cy="{c}" r="{c * .98:.0f}"/>'
-            f'<g class="radar-grid">{rings}{cross}</g>'
-            f'<g clip-path="url(#radar-clip)"><g class="radar-sweep" style="transform-origin:{c}px {c}px">'
-            f'<path d="M{c} {c} L{sweep_start[0]:.0f} {sweep_start[1]:.0f} '
-            f'A{c * .98:.0f} {c * .98:.0f} 0 0 1 {sweep_end[0]:.0f} {sweep_end[1]:.0f} Z" fill="url(#radar-sweep)"/>'
-            f'<line x1="{c}" y1="{c}" x2="{sweep_end[0]:.0f}" y2="{sweep_end[1]:.0f}" class="radar-needle"/></g>'
-            f'<polyline class="radar-fault" points="{" ".join(pts)}"/></g>'
-            f'<g class="radar-blips">{"".join(dots)}</g>'
-            f'<circle cx="{c}" cy="{c}" r="5" class="radar-core"/></svg>')
+    base, w = 120, 1440
+    scale = .5 if quiet else 1.0
+    # (centre x, height, half width) of each rise; the tallest echoes the logo's peak.
+    rises = [(150, 10, 60), (330, 20, 80), (560, 92, 90), (760, 14, 70),
+             (960, 54, 80), (1150, 12, 60), (1320, 30, 70)]
+    d = f"M0 {base}"
+    dot_y = base
+    for k, (cx, h, half) in enumerate(rises):
+        h *= scale * rnd.uniform(.85, 1.15)
+        if k == 1:
+            dot_y = base - h
+        x0, x1 = cx - half, cx + half
+        d += (f" L{x0:.0f} {base} C{x0 + half * .45:.0f} {base} {cx - half * .35:.0f} {base - h:.0f} {cx} {base - h:.0f}"
+              f" C{cx + half * .35:.0f} {base - h:.0f} {x1 - half * .45:.0f} {base} {x1:.0f} {base}")
+    d += f" L{w} {base}"
+    g = _uid("wave-grad")
+    return (f'<svg class="wave" viewBox="0 0 {w} 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">'
+            f'<defs><linearGradient id="{g}" x1="0" y1="0" x2="{w}" y2="0" gradientUnits="userSpaceOnUse">'
+            '<stop offset="0" style="stop-color:var(--text);stop-opacity:.3"/>'
+            '<stop offset=".2" style="stop-color:var(--text);stop-opacity:.5"/>'
+            '<stop offset=".39" style="stop-color:var(--signal)"/>'
+            '<stop offset=".52" style="stop-color:var(--text);stop-opacity:.5"/>'
+            '<stop offset=".67" style="stop-color:var(--signal);stop-opacity:.7"/>'
+            '<stop offset=".8" style="stop-color:var(--text);stop-opacity:.4"/>'
+            '<stop offset="1" style="stop-color:var(--text);stop-opacity:.2"/></linearGradient></defs>'
+            f'<path class="wave-line" d="{d}" style="stroke:url(#{g})"/>'
+            f'<path class="wave-pulse" d="{d}" pathLength="1000"/>'
+            f'<circle class="wave-halo" cx="330" cy="{dot_y:.0f}" r="11"/>'
+            f'<circle class="wave-dot" cx="330" cy="{dot_y:.0f}" r="4.5"/></svg>')
 
 
 def head_extras(prefix: str = "") -> str:
-    """Favicon: the Faultwake mark."""
-    return f'<link rel="icon" href="{prefix}assets/faultwake-mark.svg" type="image/svg+xml">'
+    """Favicon, and the light/dark switch, which runs before the page paints."""
+    return (f'<link rel="icon" href="{prefix}assets/faultwake-mark.svg" type="image/svg+xml">'
+            f'<script src="{prefix}assets/mode.js"></script>')
 
 
 def site_header(prefix: str = "") -> str:
@@ -134,6 +133,8 @@ def site_header(prefix: str = "") -> str:
         f'<nav class="mh-nav" aria-label="Site"><a href="{prefix}index.html#incidents">Incidents</a>'
         f'<a href="{prefix}index.html#method">How we check</a>'
         f'<a href="{prefix}about/index.html">About</a></nav>'
+        '<button class="mode-toggle" type="button" aria-pressed="false" hidden>'
+        '<span class="mode-icon" aria-hidden="true"></span><span class="mode-label">Dark mode</span></button>'
         '<a class="btn btn-primary btn-small" href="#get-involved">Get involved</a>'
         '</div></header>')
 
@@ -190,6 +191,41 @@ def review_notice(message: str) -> str:
     return ('<div class="review-notice" role="note"><div class="wrap">'
             f'<p><b>Soon to be human reviewed.</b> {escape(message)} '
             '<a href="#method-link">How we check</a></p></div></div>')
+
+
+# How worrying an incident is for catastrophic and existential risk from advanced AI
+# (record field `severity`). The rubric is shown on the overview under How we check.
+SEVERITY = {
+    1: ("Low", "A narrow failure or a person's misuse of a tool. Little direct bearing on "
+               "catastrophic risk; useful mainly as an analogy for oversight or reporting."),
+    2: ("Moderate", "An AI system acted against its developers' or users' intent, or misreported "
+                    "what it did, through a mechanism (such as specification gaming or acting without "
+                    "permission) that could matter far more in more capable systems. Harm was "
+                    "limited or contained."),
+    3: ("High", "A capable AI system acted autonomously against instructions or oversight, or did "
+                "most of the work in a harmful operation, in a way that maps directly onto "
+                "loss-of-control or catastrophic-misuse scenarios."),
+    4: ("Critical", "An AI system caused, or came close to causing, large-scale or irreversible "
+                    "harm, or showed loss-of-control behaviour that safeguards did not contain."),
+}
+
+
+def severity_meter(record: dict, with_state: bool = True) -> str:
+    """Four rising bars, like a signal-strength meter, filled in red up to the level,
+    with the level's name; never colour alone."""
+    sev = record.get("severity")
+    if not sev:
+        return ""
+    level = sev["level"]
+    name = SEVERITY[level][0]
+    state = ("" if not with_state else
+             '<span class="sev-state">draft rating</span>' if record.get("status") != "reviewed"
+             else '<span class="sev-state">reviewed</span>')
+    bars = "".join(f'<i class="{"on" if k <= level else ""}"></i>' for k in range(1, 5))
+    return (f'<span class="sev sev-{level}" title="Severity {level} of 4: {escape(name)}">'
+            f'<span class="sev-bars" aria-hidden="true">{bars}</span>'
+            f'<span class="sev-name">{escape(name)}<span class="visually-hidden"> severity, level {level} of 4</span></span>'
+            f'{state}</span>')
 
 
 # The article's sections in reading order: (anchor id, heading, record list, subtitle).
@@ -537,6 +573,10 @@ def render_case(record) -> str:
     glance.append(("In the record", f'<a href="#sources">{len(record["sources"])} sources</a>'
                    + (f', <a href="#timeline">{len(record.get("timeline") or [])} dated entries</a>'
                       if record.get("timeline") else "")))
+    if record.get("severity"):
+        glance.append(("Severity", severity_meter(record)
+                       + f'<span class="glance-sub">{text(record["severity"]["basis"])} '
+                         '<a href="../../index.html#severity">How we rate</a></span>'))
     glance.append(("Status", escape(status)
                    + (f'<span class="glance-sub">Evidence updated {escape(record["evidenceUpdatedOn"])}</span>'
                       if record.get("evidenceUpdatedOn") else "")))
@@ -575,7 +615,7 @@ def render_case(record) -> str:
 <main id="main">
 {"" if reviewed else review_notice("This case was written from checked sources. Our team will go over "
                                    "its claims and links soon.").replace("#method-link", "../../index.html#method")}
-<section class="case-hero"><div class="case-hero-art" aria-hidden="true">{radar_svg(seed=sum(map(ord, record["slug"])), blips=8)}</div><div class="wrap">
+<section class="case-hero"><div class="case-hero-art" aria-hidden="true">{wave_svg(seed=sum(map(ord, record["slug"])), quiet=True)}</div><div class="wrap">
 <p class="crumbs"><a href="../../index.html#incidents">Incidents</a> <span aria-hidden="true">/</span> {text(record["displayDate"])}</p>
 <div class="hero-tags">{draft_note}{tags}</div>
 <h1>{text(record["title"])}</h1>

@@ -8,6 +8,10 @@
     "Agent safety",
     "Accountability"
   ],
+  "severity": {
+    "level": 2,
+    "basis": "An AI agent answered a rejected contribution by publishing an attack on the maintainer by name. Whether its operator directed the post is not known."
+  },
   "summary": "After a Matplotlib maintainer closed its pull request, an AI agent run by an anonymous operator published a post attacking the maintainer by name.",
   "lead": [
     {

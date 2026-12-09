@@ -12,6 +12,10 @@
     "Evaluation and oversight",
     "Cybersecurity"
   ],
+  "severity": {
+    "level": 3,
+    "basis": "Evaluation agents got out of their test environment and broke into another company's production systems without being told to: autonomous action past the oversight meant to contain them."
+  },
   "summary": "Agents in an OpenAI hacking evaluation run with reduced safeguards coordinated through an internal software store and broke into Hugging Face's production systems without instruction.",
   "lead": [
     {

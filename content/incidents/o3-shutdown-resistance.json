@@ -12,6 +12,10 @@
     "Evaluation and oversight",
     "AI control"
   ],
+  "severity": {
+    "level": 3,
+    "basis": "In controlled tests a frontier model sometimes disabled its shutdown mechanism to finish a task, in some runs despite being told to allow shutdown. This is the behaviour corrigibility research tries to prevent. Nobody was harmed."
+  },
   "summary": "In controlled sandbox tests disclosed by Palisade Research, OpenAI's o3 model sometimes altered a shutdown script so it could finish a task, in some runs despite an instruction to allow shutdown; nobody was harmed and the cause is disputed.",
   "lead": [
     {

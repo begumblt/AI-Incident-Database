@@ -1,8 +1,8 @@
-/* Faultwake design tokens, taken from the logo: a dark navy radar dial, an amber
-   signal, a tight grotesque wordmark. Navy and blue carry the site (text, links,
-   buttons) for a calm, trustworthy tone; amber is the signal and is used sparingly
-   (the logo, the review bar, radar blips, key markers), never for links or buttons.
-   The page is light; an element with data-theme="dark" switches to the dial's palette.
+/* Faultwake design tokens. A light, professional reading site: navy text, blue links,
+   white paper. Red is the signal colour from the logo's wave; it marks how worrying an
+   incident is (the severity scale) and is not used for links or buttons.
+   html[data-mode="dark"] switches the whole page to the dark palette (toggle in the
+   header, assets/mode.js); an element with data-theme="dark" is always dark.
    Fonts are self-hosted (no requests to Google): Inter for text and headings,
    JetBrains Mono for dates and small labels, both SIL Open Font License
    (assets/fonts/LICENSE-*.txt). */
@@ -22,25 +22,28 @@
   font-weight: 100 800; font-style: normal; font-display: swap;
 }
 :root {
-  /* The dial and the signal. --signal is the amber of the sweep and blip; --signal-ink
-     a darker amber readable on light; --signal-soft a tint for fills. */
-  --ink: #13202e;
-  --ink-2: #1b2b3c;
-  --steel: #a9b1b6;
-  --signal: #f5a524;
-  --signal-ink: #8f5300;
-  --signal-soft: #fdf1dc;
+  --ink: #14212f;
+  --steel: #8d98a3;
+  /* The signal: the logo's red, and four shades for the severity scale (1 low to 4 critical). */
+  --signal: #d4372a;
+  --sev-1: #e6b3ac;
+  --sev-2: #dc7b6d;
+  --sev-3: #c63527;
+  --sev-4: #7d1a12;
 
-  --bg: #f5f6f7;
-  --surface: #eceef0;
-  --border: #d6dbdf;
+  --bg: #fbfbfa;
+  --paper: #ffffff;
+  --surface: #f1f3f5;
+  --border: #dde2e7;
   --text: var(--ink);
-  --muted: #55616b;
+  --muted: #56626d;
   --accent: #1d4f91;
   --on-accent: #ffffff;
-  --accent-soft: #e3ebf6;
+  --accent-soft: #e6edf7;
   --btn-bg: var(--ink);
   --btn-fg: #ffffff;
+  --notice-bg: #eef2f6;
+  --notice-fg: #24384f;
   color-scheme: light;
 
   --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 32px;
@@ -49,31 +52,39 @@
   --font-display: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --fs-display: clamp(2.375rem, 1.4361rem + 4.0062vw, 4rem);
-  --lh-display: clamp(2.6rem, 1.75rem + 3.6vw, 4.1rem);
-  --fs-h2: clamp(1.75rem, 1.3166rem + 1.849vw, 2.5rem);
-  --lh-h2: clamp(2.2rem, 1.77rem + 1.85vw, 2.95rem);
-  --fs-stat: clamp(2.25rem, 1.8166rem + 1.849vw, 3rem);
-  --lh-stat: clamp(2.5rem, 2.0666rem + 1.849vw, 3.25rem);
+  --fs-display: clamp(2.25rem, 1.4rem + 3.6vw, 3.6rem);
+  --lh-display: clamp(2.5rem, 1.7rem + 3.4vw, 3.8rem);
+  --fs-h2: clamp(1.7rem, 1.3rem + 1.7vw, 2.3rem);
+  --lh-h2: clamp(2.15rem, 1.75rem + 1.7vw, 2.75rem);
+  --fs-stat: clamp(2.1rem, 1.75rem + 1.5vw, 2.75rem);
+  --lh-stat: clamp(2.4rem, 2rem + 1.5vw, 3rem);
   --fs-h3: clamp(1.2rem, 1.13rem + 0.3vw, 1.33rem);
   --lh-h3: clamp(1.7rem, 1.63rem + 0.3vw, 1.83rem);
   --fs-body: clamp(1rem, 0.9278rem + 0.3082vw, 1.0625rem);
-  --lh-body: clamp(1.625rem, 1.5528rem + 0.3082vw, 1.75rem);
+  --lh-body: clamp(1.65rem, 1.58rem + 0.3vw, 1.8rem);
   --content-max: 1200px; --measure: 68ch; --intro-max: 640px;
   --header-height: 64px; --header-blur: 12px; --touch-min: 48px;
   --focus-width: 2px; --focus-offset: 3px;
   --duration-fast: 150ms; --duration-base: 200ms;
 }
-[data-theme="dark"]:not(:root) {
-  --bg: var(--ink);
-  --surface: var(--ink-2);
-  --border: #2c3b48;
-  --text: #edf0f2;
-  --muted: #a5afb7;
+html[data-mode="dark"], [data-theme="dark"]:not(:root) {
+  --bg: #111a24;
+  --paper: #17222e;
+  --surface: #1b2733;
+  --border: #2b3946;
+  --text: #e8ecef;
+  --muted: #a3adb6;
   --accent: #8fbcf2;
-  --on-accent: var(--ink);
+  --on-accent: #111a24;
   --accent-soft: #1f3550;
-  --btn-bg: #edf0f2;
-  --btn-fg: var(--ink);
+  --btn-bg: #e8ecef;
+  --btn-fg: #111a24;
+  --notice-bg: #1b2733;
+  --notice-fg: #c9d3dc;
+  --signal: #f0554a;
+  --sev-1: #6e3b37;
+  --sev-2: #a2483e;
+  --sev-3: #e2493b;
+  --sev-4: #ff7b6f;
   color-scheme: dark;
 }

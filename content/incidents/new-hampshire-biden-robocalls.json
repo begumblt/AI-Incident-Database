@@ -8,6 +8,10 @@
     "Speech authenticity",
     "Election integrity"
   ],
+  "severity": {
+    "level": 1,
+    "basis": "A person misused a voice-cloning tool to mislead voters. A narrow tool did what it was asked; there was no loss of control."
+  },
   "summary": "Robocalls paired an imitation of President Biden with misleading caller ID two days before the primary.",
   "general": [
     {

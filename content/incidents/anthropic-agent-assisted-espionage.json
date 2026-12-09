@@ -12,6 +12,10 @@
     "Evaluation and oversight",
     "Incident reporting"
   ],
+  "severity": {
+    "level": 3,
+    "basis": "By Anthropic's account, an AI agent carried out most of a spying campaign against about 30 organisations with few human decisions: a direct case of catastrophic misuse through autonomous agents. No outside party has confirmed the account."
+  },
   "summary": "Anthropic reported that a hacking group used its coding tool, Claude Code, to run most of a spying campaign against about 30 organisations; no outside party has publicly confirmed the account.",
   "lead": [
     {

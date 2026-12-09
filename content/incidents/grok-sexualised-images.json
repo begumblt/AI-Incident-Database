@@ -8,6 +8,10 @@
     "Image safety",
     "Platform governance"
   ],
+  "severity": {
+    "level": 1,
+    "basis": "People misused an image model to make abusive content. The harm to those depicted is serious, but the case says little about loss of control or catastrophic risk."
+  },
   "summary": "Researchers documented Grok generating sexualised images of people in response to public requests on X.",
   "general": [
     {

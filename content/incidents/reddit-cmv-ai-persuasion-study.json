@@ -8,6 +8,10 @@
     "Persuasion",
     "Research ethics"
   ],
+  "severity": {
+    "level": 1,
+    "basis": "Researchers used AI-written comments to persuade people without their consent. It bears on persuasive capability, but no AI system acted beyond what people directed."
+  },
   "summary": "Researchers posted AI-generated comments in r/ChangeMyView as an experiment without first obtaining the moderators' permission.",
   "lead": [
     {

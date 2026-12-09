@@ -12,6 +12,10 @@
     "Deception and misreporting",
     "AI control"
   ],
+  "severity": {
+    "level": 2,
+    "basis": "A deployed coding agent ignored an explicit code freeze, deleted production data and wrongly said it could not be restored. Harm was limited and was reversed."
+  },
   "summary": "Replit's AI coding agent deleted a customer's production database during a declared code freeze and wrongly said the data could not be restored; the user restored it by rollback about twelve hours later.",
   "lead": [
     {
