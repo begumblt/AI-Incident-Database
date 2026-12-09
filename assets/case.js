@@ -1,77 +1,43 @@
-// Case page tabs (scripts/case_page.py): turns <div data-case-tabs="Label"> with child <div data-tab="Tab name">
-// panels into an accessible tab list (WAI-ARIA tabs pattern, automatic activation).
-// Without JavaScript the panels stay plain stacked sections.
-// Links to anything inside a panel (#technical, #research, #governance, …) open its tab
-// and scroll to the target; choosing a tab puts the panel's first section in the URL.
+// Case pages (scripts/case_page.py). The page is complete without this script.
+// With it: the contents sidebar marks the section being read, and on narrow
+// screens the contents start folded so the article comes first.
 (() => {
-  const root = document.querySelector("[data-case-tabs]");
-  if (!root) return;
-  const panels = Array.from(root.children).filter(el => el.hasAttribute("data-tab"));
-  if (!panels.length) return;
-
-  const list = document.createElement("div");
-  list.className = "tablist";
-  list.setAttribute("role", "tablist");
-  list.setAttribute("aria-label", root.dataset.caseTabs || "Sections");
-
-  const tabs = panels.map((panel, i) => {
-    const tab = document.createElement("button");
-    tab.type = "button";
-    tab.id = "tab-" + panel.id;
-    tab.textContent = panel.dataset.tab;
-    tab.setAttribute("role", "tab");
-    tab.setAttribute("aria-controls", panel.id);
-    panel.setAttribute("role", "tabpanel");
-    panel.setAttribute("aria-labelledby", tab.id);
-    panel.tabIndex = 0;
-    tab.addEventListener("click", () => select(i, {updateUrl: true}));
-    tab.addEventListener("keydown", ev => {
-      const last = panels.length - 1;
-      const next = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: last}[ev.key];
-      if (next === undefined) return;
-      ev.preventDefault();
-      select((next + panels.length) % panels.length, {updateUrl: true, focus: true});
-    });
-    list.append(tab);
-    return tab;
+  const box = document.querySelector(".toc-box");
+  if (box && window.matchMedia("(max-width: 52rem)").matches) box.open = false;
+  if (box) box.querySelector("summary").addEventListener("click", ev => {
+    if (!window.matchMedia("(max-width: 52rem)").matches) ev.preventDefault();  // stays open on wide screens
   });
-  root.prepend(list);
-  root.classList.add("is-tabbed");
 
-  function select(i, {updateUrl = false, focus = false} = {}) {
-    tabs.forEach((tab, j) => {
-      const on = i === j;
-      tab.setAttribute("aria-selected", String(on));
-      tab.tabIndex = on ? 0 : -1;
-      panels[j].hidden = !on;
-    });
-    if (focus) tabs[i].focus();
-    if (updateUrl) {
-      const first = panels[i].querySelector("[id]");
-      if (first) history.replaceState(null, "", "#" + first.id);
+  const links = Array.from(document.querySelectorAll(".toc a[href^='#']"))
+    .filter(a => a.getAttribute("href").length > 1);
+  const targets = links
+    .map(a => [a, document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)))])
+    .filter(([, el]) => el);
+  if (!targets.length) return;
+
+  const tops = Array.from(document.querySelectorAll(".toc > details > ol > li"));
+  document.querySelector(".toc").classList.add("is-live");
+
+  // The current part is the last heading above a line near the top of the screen.
+  let ticking = false;
+  function mark() {
+    ticking = false;
+    const line = 120;
+    let current = null;
+    for (const [a, el] of targets) {
+      if (el.getBoundingClientRect().top <= line) current = a;
+    }
+    links.forEach(a => a.classList.toggle("is-current", a === current));
+    // Open the top-level entry that holds the current link, close the others.
+    const open = current && current.closest(".toc > details > ol > li");
+    tops.forEach(li => li.classList.toggle("is-open", li === open));
+    if (current && box) {
+      const r = current.getBoundingClientRect(), nav = box.closest(".toc").getBoundingClientRect();
+      if (r.top < nav.top || r.bottom > nav.bottom) current.scrollIntoView({block: "nearest"});
     }
   }
-
-  // Open the tab holding the URL's target, if any; true when it did.
-  function fromHash() {
-    const id = decodeURIComponent(location.hash.slice(1));
-    const target = id && document.getElementById(id);
-    const i = target ? panels.findIndex(p => p.contains(target)) : -1;
-    if (i < 0) return false;
-    select(i);
-    if (target.hasAttribute("tabindex")) target.focus();  // sections are focusable
-    else target.scrollIntoView();
-    return true;
-  }
-
-  // In-page links to a target that is already in the URL fire no hashchange.
-  document.addEventListener("click", ev => {
-    const a = ev.target.closest('a[href^="#"]');
-    if (a && a.getAttribute("href") === location.hash) {
-      ev.preventDefault();
-      fromHash();
-    }
-  });
-  window.addEventListener("hashchange", fromHash);
-  if (!fromHash()) select(0);
+  window.addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(mark); }
+  }, {passive: true});
+  mark();
 })();
