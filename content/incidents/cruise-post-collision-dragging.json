@@ -1,0 +1,85 @@
+{
+  "slug": "cruise-post-collision-dragging",
+  "title": "Cruise vehicle drags a pedestrian after a collision",
+  "displayDate": "2 October 2023",
+  "sortDate": "2023-10-02",
+  "dateBasis": "Crash date in San Francisco. NHTSA closed its technical investigation on 14 January 2025.",
+  "fields": [
+    "Autonomous vehicles",
+    "Post-collision safety"
+  ],
+  "summary": "A human-driven vehicle struck a pedestrian first. A Cruise vehicle then struck her and dragged her during a subsequent manoeuvre.",
+  "general": [
+    {
+      "text": "NHTSA found that Cruise’s initial reports omitted details of the vehicle’s movement after impact. Its later consent order addressed reporting obligations.",
+      "sourceIds": [
+        "s16"
+      ]
+    },
+    {
+      "text": "Ask to see what the vehicle did after it first stopped.",
+      "sourceIds": []
+    }
+  ],
+  "technical": [
+    {
+      "text": "The automated vehicle attempted to pull over while the pedestrian was beneath it. The safety question extends past initial braking to the decision to move again.",
+      "sourceIds": [
+        "s17"
+      ]
+    }
+  ],
+  "uncertainty": [
+    {
+      "text": "The investigation identifies a specific failure mode. Its account does not establish the frequency of comparable failures across other operators.",
+      "sourceIds": [
+        "s17"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "text": "NHTSA examined the post-impact response and the software recall addressing it. Its closure record connects a particular vehicle behaviour to a corrective action. How reliably revised systems handle other pedestrian positions remains a separate question.",
+      "sourceIds": [
+        "s17"
+      ],
+      "relation": "direct"
+    },
+    {
+      "text": "In 2022 Waymo described testing its own driving system against hazardous scenarios and a human-driver reference model. Researchers could extend a scenario past first contact to score subsequent movement. The published method predates the Cruise crash.",
+      "sourceIds": [
+        "s18"
+      ],
+      "relation": "related"
+    }
+  ],
+  "governance": [
+    {
+      "text": "MAISSI proposal for transport authorities. Require a time-stamped sequence covering first contact, stopping, subsequent movement and final position. Check a sample of incident reports against vehicle recordings for omissions.",
+      "sourceIds": [
+        "s16",
+        "s17"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s16",
+      "title": "NHTSA consent-order account",
+      "url": "https://www.nhtsa.gov/press-releases/consent-order-cruise-crash-reporting"
+    },
+    {
+      "id": "s17",
+      "title": "NHTSA technical investigation closure",
+      "url": "https://static.nhtsa.gov/odi/inv/2023/INCLA-PE23018-11022.pdf"
+    },
+    {
+      "id": "s18",
+      "title": "Scenario-testing method",
+      "url": "https://waymo.com/blog/2022/12/waymos-collision-avoidance-testing/"
+    }
+  ],
+  "reviewedOn": null,
+  "evidenceUpdatedOn": "2026-12-09",
+  "status": "draft"
+}

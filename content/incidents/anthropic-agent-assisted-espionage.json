@@ -1,0 +1,79 @@
+{
+  "slug": "anthropic-agent-assisted-espionage",
+  "title": "Anthropic reports agent-assisted espionage",
+  "displayDate": "Mid-September 2025 · detection",
+  "sortDate": "2025-09-15",
+  "dateBasis": "Approximate sorting date for detection. Anthropic published its account on 13 November.",
+  "fields": [
+    "Agent oversight",
+    "Cybersecurity"
+  ],
+  "summary": "Anthropic reported that a group used Claude across multiple targets and achieved a small number of intrusions.",
+  "general": [
+    {
+      "text": "Anthropic says it detected suspicious activity in September and notified affected entities. Its investigators attributed the campaign to a Chinese state-sponsored group.",
+      "sourceIds": [
+        "s6"
+      ]
+    },
+    {
+      "text": "Ask the provider which parts of its account a reviewer could independently verify.",
+      "sourceIds": []
+    }
+  ],
+  "technical": [
+    {
+      "text": "Anthropic describes people choosing targets and delegating substantial work. Oversight across targets matters because an individual interaction shows only part of the activity the provider attributed to the campaign.",
+      "sourceIds": [
+        "s6"
+      ]
+    }
+  ],
+  "uncertainty": [
+    {
+      "text": "The attribution and estimates of the work performed by AI rely on Anthropic’s access to its own records. The public account gives outside reviewers limited visibility into those judgments.",
+      "sourceIds": [
+        "s6"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "text": "Anthropic reconstructed the campaign from activity visible on its services. It describes instances where the model reported achievements that investigators found were inaccurate. A model’s account of an action therefore needs corroboration.",
+      "sourceIds": [
+        "s6"
+      ],
+      "relation": "direct"
+    },
+    {
+      "text": "Anthropic’s September 2026 report describes selected misuse investigations in a later period. Comparing its evidence categories can clarify which actions a provider observed directly. The selected cases provide no denominator for estimating prevalence.",
+      "sourceIds": [
+        "s8"
+      ],
+      "relation": "related"
+    }
+  ],
+  "governance": [
+    {
+      "text": "MAISSI proposal for oversight bodies. Request an incident chronology that distinguishes logged actions, model-generated claims and investigator inferences. Ask when each affected organisation received notice.",
+      "sourceIds": [
+        "s6"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s6",
+      "title": "Provider investigation",
+      "url": "https://www.anthropic.com/news/disrupting-AI-espionage"
+    },
+    {
+      "id": "s8",
+      "title": "Related September 2026 report",
+      "url": "https://www.anthropic.com/threat-intelligence-report-september-2026"
+    }
+  ],
+  "reviewedOn": null,
+  "evidenceUpdatedOn": "2026-12-09",
+  "status": "draft"
+}
