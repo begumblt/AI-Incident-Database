@@ -12,3 +12,39 @@ a[aria-current] { background: #074c45; color: white; }
 :focus-visible { outline: 3px solid #a34a15; outline-offset: 3px; }
 small { display: block; margin-top: .5em; }
 section { max-width: 70ch; overflow-wrap: anywhere; }
+
+.subtitle { margin: -.4em 0 1em; font-size: 1.1rem; font-weight: 600; color: #4f6764; }
+
+/* Tabs below What happened (assets/case.js). Without JavaScript the panels stay stacked. */
+.case-tabs { margin-top: 3rem; }
+.tablist { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 1px solid #adbfba; }
+.tablist [role="tab"] {
+  margin-bottom: -1px; padding: .6rem 1.1rem;
+  border: 1px solid transparent; border-bottom: 0; border-radius: 10px 10px 0 0;
+  background: none; color: #4f6764; font: inherit; font-weight: 600; cursor: pointer;
+}
+.tablist [role="tab"]:hover { color: #005e57; background: #eef3f1; }
+.tablist [role="tab"][aria-selected="true"] {
+  color: #172f32; background: #fbfaf6; border-color: #adbfba; box-shadow: inset 0 3px 0 #005e57;
+}
+.case-tabs [hidden] { display: none; }
+
+/* Unfinished work in drafts. Reviewed records cannot contain TODO. */
+.todo {
+  padding: .05em .3em; border: 1px dashed #a36a00; border-radius: 4px;
+  background: #fff1c7; color: #4d3500; font-style: italic;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.todo-tag {
+  margin-right: .15em; padding: 0 .3em; border-radius: 3px;
+  background: #a36a00; color: #fff; font: 700 .72em/1.5 system-ui, sans-serif;
+  font-style: normal; letter-spacing: .04em; vertical-align: .1em;
+}
+.draft-note {
+  display: inline-block; padding: .2rem .6rem;
+  border: 1px dashed #4f6764; border-radius: 6px; font-size: .9rem; color: #4f6764;
+}
+@media (forced-colors: active) {
+  .tablist [role="tab"][aria-selected="true"] { border-color: Highlight; }
+  .todo { border-color: CanvasText; }
+}

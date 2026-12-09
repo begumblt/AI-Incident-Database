@@ -1,55 +1,105 @@
 """Render a case for docs/cases/<slug>/index.html."""
+import re
 from html import escape
 from urllib.parse import urlsplit
 
 
-VIEWS = (
-    ("general", "General overview"),
-    ("technical", "Technical impact"),
-    ("research", "Current technical research"),
-    ("governance", "Advocacy & governance"),
+# (anchor id, heading, subtitle)
+GENERAL = ("general", "What happened", None)
+# Below What happened, the other sections sit in tabs (assets/case.js):
+# (panel id, tab label, sections in the panel). Without JavaScript they stay stacked.
+TABS = (
+    ("panel-technical", "Technical", (
+        ("technical", "Technical analysis", "Why it happened"),
+        ("research", "Current technical research", "What research has found"),
+    )),
+    ("panel-governance", "Advocacy & governance", (
+        ("governance", "Advocacy & governance", "What can be done"),
+    )),
 )
+SECTIONS = (GENERAL,) + tuple(sec for _, _, secs in TABS for sec in secs)
+
+# Unfinished work in drafts: a mark runs from "TODO" to the end of its sentence.
+# Reviewed records cannot contain TODO (the build fails), so marks only appear in drafts.
+PLACEHOLDER = "TODO"
+TODO_RE = re.compile(r"\bTODO\b:?\s*((?:[^.]|\.(?!\s|$))*\.?)")
+
+
+def todo_mark(note: str = "") -> str:
+    return ('<mark class="todo"><span class="todo-tag">TODO</span>'
+            + (f" {note}" if note else "") + "</mark>")
+
+
+def text(value) -> str:
+    """Escape record text and mark each TODO note. Element content only, not attributes."""
+    escaped = escape(str(value))
+    if PLACEHOLDER not in escaped:
+        return escaped
+    return TODO_RE.sub(lambda m: todo_mark(m.group(1).strip()), escaped)
+
+
+def count_todos(value) -> int:
+    if isinstance(value, str):
+        return len(re.findall(r"\bTODO\b", value))
+    if isinstance(value, dict):
+        return sum(count_todos(v) for v in value.values())
+    if isinstance(value, list):
+        return sum(count_todos(v) for v in value)
+    return 0
 
 
 def render_case(record) -> str:
     sources = {source["id"]: source for source in record["sources"]}
 
+    def citation(source_id):
+        source = sources[source_id]
+        if source["url"] == PLACEHOLDER:
+            return f'{text(source["title"])} {todo_mark("link not checked yet")}'
+        url = urlsplit(source["url"])
+        if url.scheme not in {"https", "http"} or not url.netloc:
+            raise ValueError(f"Invalid source URL for {source_id}")
+        return f'<a href="{escape(source["url"])}">{text(source["title"])}</a>'
+
     def paragraph(item):
-        links = []
-        for source_id in item["sourceIds"]:
-            source = sources[source_id]
-            url = urlsplit(source["url"])
-            if url.scheme not in {"https", "http"} or not url.netloc:
-                raise ValueError(f"Invalid source URL for {source_id}")
-            links.append(f'<a href="{escape(source["url"])}">{escape(source["title"])}</a>')
+        links = [citation(source_id) for source_id in item["sourceIds"]]
         relation = {"direct": "Direct follow-up", "related": "Related research"}
         label = f'<strong>{relation[item["relation"]]}</strong>' if "relation" in item else ""
         citations = '<small>' + ' · '.join(links) + '</small>' if links else ""
-        return f'{label}<p>{escape(item["text"])}{citations}</p>'
+        return f'{label}<p>{text(item["text"])}{citations}</p>'
 
-    nav = []
-    sections = []
-    for key, title in VIEWS:
-        nav.append(f'<a href="#{key}">{escape(title)}</a>')
+    def section(key, title, subtitle):
         body = "".join(paragraph(item) for item in record[key])
-        if key == "general":
-            body += '<a href="#governance">See the proposal and its evidence →</a>'
-            if record["uncertainty"]:
-                body += "<h3>What remains uncertain</h3>"
-                body += "".join(paragraph(item) for item in record["uncertainty"])
+        if key == "general" and record["uncertainty"]:
+            body += "<h3>What remains uncertain</h3>"
+            body += "".join(paragraph(item) for item in record["uncertainty"])
         if key == "research":
             date = record.get("evidenceUpdatedOn") or record.get("reviewedOn")
             if date:
                 body += f'<small>Evidence updated {escape(date)}</small>'
-        sections.append(f'<section id="{key}" tabindex="-1"><h2>{escape(title)}</h2>{body}</section>')
+        sub = f'<p class="subtitle">{escape(subtitle)}</p>' if subtitle else ""
+        return f'<section id="{key}" tabindex="-1"><h2>{escape(title)}</h2>{sub}{body}</section>'
+
+    nav = "".join(f'<a href="#{key}">{escape(title)}</a>' for key, title, _ in SECTIONS)
+    tabs = "".join(
+        f'<div class="tab-panel" id="{panel_id}" data-tab="{escape(label)}">'
+        + "".join(section(*sec) for sec in secs) + "</div>"
+        for panel_id, label, secs in TABS)
+
+    draft_note = ""
+    if record.get("status") != "reviewed":
+        todos = count_todos(record)
+        draft_note = '<p class="draft-note">Draft' + (
+            f' · {todos} open TODO{"s" if todos != 1 else ""} {todo_mark("unfinished")}'
+            if todos else "") + "</p>"
 
     title = escape(record["title"])
-    fields = " · ".join(map(escape, record["fields"]))
+    fields = " · ".join(map(text, record["fields"]))
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | MAISSI Incident Database</title><link rel="stylesheet" href="../../assets/case.css">
 <script defer src="../../assets/case.js"></script></head><body><main>
-<a href="../../index.html">← Incident timeline</a><header><p>{escape(record["displayDate"])}</p>
-<h1>{title}</h1><p class="summary">{escape(record["summary"])}</p>
-<p>{fields}</p><small>{escape(record["dateBasis"])}</small></header>
-<nav aria-label="Case sections">{''.join(nav)}</nav>{''.join(sections)}</main></body></html>"""
+<a href="../../index.html">← Incident timeline</a><header>{draft_note}<p>{text(record["displayDate"])}</p>
+<h1>{text(record["title"])}</h1><p class="summary">{text(record["summary"])}</p>
+<p>{fields}</p><small>{text(record["dateBasis"])}</small></header>
+<nav aria-label="Case sections">{nav}</nav>{section(*GENERAL)}
+<div class="case-tabs" data-case-tabs="Case details">{tabs}</div></main></body></html>"""
