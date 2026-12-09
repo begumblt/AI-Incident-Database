@@ -135,8 +135,9 @@ a.tle-domain:hover { color: var(--accent); text-decoration: underline; }
 .wave-dot { fill: var(--signal); }
 .wave-label { fill: var(--muted); font-family: var(--font-mono); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }
 .wave-leader { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
-.wave-here-narrow { display: none; }
-@media (max-width: 860px) { .wave-here-wide { display: none; } .wave-here-narrow { display: inline; } }
+.wave-narrow { display: none; }
+@media (max-width: 860px) { .wave-wide .wave-label { font-size: 23px !important; } }
+@media (max-width: 520px) { .wave-wide { display: none; } .wave-narrow { display: block; } }
 .wave-halo { fill: var(--signal); opacity: .16; transform-box: fill-box; transform-origin: center; animation: halo 4.5s ease-in-out infinite; }
 @keyframes wave-run { to { stroke-dashoffset: -1000; } }
 @keyframes halo { 0%, 100% { transform: scale(1); opacity: .16; } 50% { transform: scale(1.6); opacity: .06; } }

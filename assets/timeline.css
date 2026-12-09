@@ -52,6 +52,7 @@ h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: -.015em
 .mode-icon { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
 @media (max-width: 860px) { .mh-nav { display: none; } .mode-toggle { margin-left: auto; } .mode-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
 @media (max-width: 420px) { .mh .wrap { gap: 10px; } .mh-brand { gap: 7px; } .mh-mark { font-size: 1.3rem; } .mh-logo { width: 44px; height: 22px; } .mh .btn-small { padding-inline: 14px; } }
+@media (max-width: 360px) { .mh .wrap { gap: 8px; } .mh-mark { font-size: 1.15rem; } .mh-logo { width: 36px; height: 18px; } .mh .btn-small { padding-inline: 11px; font-size: .85rem; } .mode-toggle { padding-inline: 8px; } }
 
 /* Buttons */
 .btn {

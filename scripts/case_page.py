@@ -83,41 +83,19 @@ def logo_svg(cls: str = "mh-logo", title: str = "") -> str:
             f'<circle cx="19.4" cy="26.3" r="2.3" style="fill:{sig}"/></svg>')
 
 
-def wave_svg(seed: int = 7, quiet: bool = False, tall: bool = False) -> str:
-    """A wide signal wave in the logo's style: mostly flat, a few bumps and peaks, and a
-    red pulse travelling along it. `quiet` draws lower peaks, for the incident hero.
-    `tall` (the overview hero) lets the last peak rise high into the space beside the
-    hero text; the drawing is pinned to the right and bottom of its box."""
-    rnd = random.Random(seed)
-    vh = 420 if tall else 150
-    base, w = vh - 30, 1440
-    scale = .5 if quiet else 1.0
-    # (centre x, height, half width) of each rise. Like the logo, the tallest peak comes
-    # last: the catastrophic case.
-    rises = [(150, 8, 60), (330, 18, 80), (530, 30, 80), (720, 20, 70),
-             (900, 48, 80), (1080, 36, 70), (1355, 100, 75)]
+def _wave_path(rises, base: float, w: float) -> str:
+    """A flat line with smooth rises; each rise is (centre x, height, half width)."""
     d = f"M0 {base}"
-    dot_y = narrow_y = base
-    for k, (cx, h, half) in enumerate(rises):
-        h *= scale * rnd.uniform(.85, 1.15)
-        # No steady build-up: one larger warning, then a tiny blip just before the peak,
-        # because the worst case need not announce itself.
-        if tall and k == len(rises) - 3:
-            h, half = 150, 85
-        if tall and k == len(rises) - 2:
-            h, half = 10, 60
-        if tall and k == len(rises) - 1:
-            h, cx, half = base - 28, 1322, 112   # wider, so the tall peak keeps the logo's shape
-        if k == 1:
-            dot_y = base - h
-        if tall and k == len(rises) - 2:
-            narrow_y = base - h
+    for cx, h, half in rises:
         x0, x1 = cx - half, cx + half
         d += (f" L{x0:.0f} {base} C{x0 + half * .45:.0f} {base} {cx - half * .35:.0f} {base - h:.0f} {cx} {base - h:.0f}"
               f" C{cx + half * .35:.0f} {base - h:.0f} {x1 - half * .45:.0f} {base} {x1:.0f} {base}")
-    d += f" L{w} {base}"
+    return d + f" L{w} {base}"
+
+
+def _wave(cls: str, w: int, vh: int, d: str, dots: str) -> str:
     g = _uid("wave-grad")
-    return (f'<svg class="wave" viewBox="0 0 {w} {vh}" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">'
+    return (f'<svg class="{cls}" viewBox="0 0 {w} {vh}" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">'
             f'<defs><linearGradient id="{g}" x1="0" y1="0" x2="{w}" y2="0" gradientUnits="userSpaceOnUse">'
             '<stop offset="0" style="stop-color:var(--text);stop-opacity:.25"/>'
             '<stop offset=".3" style="stop-color:var(--text);stop-opacity:.45"/>'
@@ -126,17 +104,44 @@ def wave_svg(seed: int = 7, quiet: bool = False, tall: bool = False) -> str:
             '<stop offset=".985" style="stop-color:var(--signal);stop-opacity:.7"/>'
             '<stop offset="1" style="stop-color:var(--text);stop-opacity:.25"/></linearGradient></defs>'
             f'<path class="wave-line" d="{d}" style="stroke:url(#{g})"/>'
-            f'<path class="wave-pulse" d="{d}" pathLength="1000"/>'
-            + (here_marker(330, dot_y, 14, "wave-here wave-here-wide", label_dx=-24) +
-               here_marker(1080, narrow_y, 21, "wave-here wave-here-narrow", label_dx=-100) if tall else
-               f'<circle class="wave-halo" cx="330" cy="{dot_y:.0f}" r="11"/>'
-               f'<circle class="wave-dot" cx="330" cy="{dot_y:.0f}" r="4.5"/>')
-            + '</svg>')
+            f'<path class="wave-pulse" d="{d}" pathLength="1000"/>{dots}</svg>')
+
+
+def wave_svg(seed: int = 7, quiet: bool = False, tall: bool = False) -> str:
+    """A wide signal wave in the logo's style: mostly flat, a few bumps and peaks, and a
+    red pulse travelling along it. The tallest peak comes last: the catastrophic case.
+    `quiet` draws lower peaks, for the incident hero.
+
+    `tall` is the overview hero: the last peak rises high into the space beside the
+    text, and a dot early on the wave is labelled "We might be here". The peaks are not
+    in size order (a larger warning, then a tiny blip, then the peak), because the worst
+    case need not announce itself. It draws two versions, pinned to the right and bottom
+    of the box: a wide one, and a compact one for phones that keeps the labelled dot in
+    view; the CSS shows one."""
+    if tall:
+        base = 390
+        wide = [(150, 8, 60), (330, 18, 80), (530, 30, 80), (720, 20, 70),
+                (900, 150, 85), (1080, 26, 62), (1322, 362, 112)]
+        narrow = [(150, 8, 40), (385, 18, 55), (600, 130, 60), (700, 22, 28), (818, 362, 80)]
+        return (_wave("wave wave-wide", 1440, 420, _wave_path(wide, base, 1440),
+                      here_marker(330, base - 18, 14, "wave-here", label_dx=-24))
+                + _wave("wave wave-narrow", 900, 420, _wave_path(narrow, base, 900),
+                        here_marker(385, base - 18, 21, "wave-here", label_dx=-62)))
+    rnd = random.Random(seed)
+    base = 120
+    scale = .5 if quiet else 1.0
+    rises = [(150, 8, 60), (330, 18, 80), (530, 30, 80), (720, 20, 70),
+             (900, 48, 80), (1080, 36, 70), (1355, 100, 75)]
+    rises = [(cx, h * scale * rnd.uniform(.85, 1.15), half) for cx, h, half in rises]
+    dot_y = base - rises[1][1]
+    return _wave("wave", 1440, 150, _wave_path(rises, base, 1440),
+                 f'<circle class="wave-halo" cx="330" cy="{dot_y:.0f}" r="11"/>'
+                 f'<circle class="wave-dot" cx="330" cy="{dot_y:.0f}" r="4.5"/>')
 
 
 def here_marker(x: float, y: float, size: float, cls: str, label_dx: float = 0) -> str:
     """The glowing dot on the wave, labelled "We might be here": today sits early on the
-    signal, ahead of the catastrophic peak. The overview shows one marker per screen size."""
+    signal, ahead of the catastrophic peak."""
     k = size / 14
     return (f'<g class="{cls}"><line class="wave-leader" x1="{x}" y1="{y - 9 * k:.0f}" x2="{x}" y2="{y - 34 * k:.0f}"/>'
             f'<text class="wave-label" x="{x + label_dx}" y="{y - 42 * k:.0f}" text-anchor="{"start" if label_dx else "middle"}" style="font-size:{size}px">We might be here</text>'
