@@ -1,4 +1,4 @@
-"""Render the overview (index.html) in the Munich AI Safety style.
+"""Render the overview (index.html) in the Munich AI Safety Student Initiative (MAISSI) style.
 
     def render_overview(records: list[dict], site: dict, page, published_status) -> str
 
@@ -11,7 +11,7 @@ shared header and footer. Parts, top to bottom:
   grouped by year, each card naming the event and its disclosure separately and
   linking to the five views of the full record;
 - how we check: the four verification labels and the event/disclosure rule;
-- a dark band pointing readers to Munich AI Safety.
+- a dark band pointing readers to the Student Initiative.
 
 Everything is plain HTML; assets/overview.js adds filtering and the sort order,
 and keeps the chosen themes in the URL (`?tags=…`).
@@ -23,7 +23,7 @@ from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from case_page import LABELS, mais_band, network_svg, text  # noqa: E402
+from case_page import LABELS, initiative_band, network_svg, text  # noqa: E402
 from incident_timeline import date_key  # noqa: E402
 
 # The five views of an entry: (label, anchor on the case page).
@@ -80,7 +80,7 @@ def render_overview(records: list[dict], site: dict, page, published_status: str
 
     hero = (
         '<section class="hero"><div class="wrap hero-grid"><div class="hero-copy">'
-        f'<p class="hero-kicker">{escape(title)}</p><h1>{escape(hero_title)}</h1>'
+        f'<p class="hero-kicker">{escape(title)} · <a href="about/index.html">a MAISSI project</a></p><h1>{escape(hero_title)}</h1>'
         f'<p class="intro">{escape(hero_intro)}</p>'
         '<p class="hero-actions"><a class="btn btn-primary" href="#incidents">Browse the incidents</a>'
         '<a class="btn btn-secondary" href="#method">How we check</a></p>'
@@ -167,7 +167,8 @@ def render_overview(records: list[dict], site: dict, page, published_status: str
         'only after a person has checked its claims and links. What could not be verified is listed '
         'in its verification notes.</p></div></div></section>')
 
-    band = mais_band("Every incident here points to open technical and governance problems. "
-                     "Munich AI Safety has starting paths, regular events in Munich and ways to help.")
+    band = initiative_band("Every incident here points to open technical and governance problems. "
+                           "The Munich AI Safety Student Initiative runs reading groups, a fellowship "
+                           "and projects like this one.")
     body = f'<main id="main">{hero}{stats}{incidents}{method}{band}</main>'
     return page(title, body, "", ["overview.css"], ["overview.js"])

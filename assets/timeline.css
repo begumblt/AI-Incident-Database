@@ -59,11 +59,14 @@ h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: -.01em;
 
 /* Footer */
 .mf { padding: var(--space-6) 0 var(--space-8); border-top: 1px solid var(--border); font-size: .9rem; color: var(--muted); }
-.mf .wrap { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); justify-content: space-between; }
-.mf-name { color: var(--text); font-weight: 600; }
-.mf nav { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-.mf a { color: var(--muted); }
+.mf .wrap { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+.mf-name { margin: 0 0 8px; color: var(--text); font: 600 1.05rem var(--font-display); }
+.mf-about p { margin: 0 0 8px; max-width: 30ch; line-height: 1.55; }
+.mf-h { margin: 0 0 10px; color: var(--text); font-weight: 600; }
+.mf ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.mf a { color: var(--muted); overflow-wrap: anywhere; }
 .mf a:hover { color: var(--accent); }
+@media (max-width: 960px) { .mf .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mf-about { grid-column: 1 / -1; } }
 
 /* Impressum and other plain pages */
 .plain { max-width: var(--measure); padding: var(--space-8) 0; }

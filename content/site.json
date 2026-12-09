@@ -1,5 +1,16 @@
 {
   "siteTitle": "AI Incident Database",
   "tagline": "Documented AI incidents with sources, research context and governance questions. Newest first.",
-  "publisher": null
+  "publisher": null,
+  "team": [
+    {
+      "name": "Begüm"
+    },
+    {
+      "name": "Nikola"
+    },
+    {
+      "name": "Julius"
+    }
+  ]
 }

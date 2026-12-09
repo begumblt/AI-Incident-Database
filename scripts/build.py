@@ -363,6 +363,52 @@ def render_impressum(site: dict) -> str:
                 "../", ["timeline.css"], [])
 
 
+DEFAULT_TEAM = ["Begüm", "Nikola", "Julius"]
+
+
+def render_about(site: dict) -> str:
+    """About page: who runs the database and why. Team names come from site.json `team`."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from case_page import MAISSI  # type: ignore[import-not-found]
+    team = site.get("team") or [{"name": n} for n in DEFAULT_TEAM]
+    people = "".join(
+        f'<li><span class="person-name">{e(m["name"])}</span>'
+        + (f'<span class="person-role">{e(m["role"])}</span>' if m.get("role") else "") + "</li>"
+        for m in team)
+    body = f"""<main id="main"><section class="about-hero"><div class="wrap">
+<p class="hero-kicker">About this project</p>
+<h1>Run by the Munich AI Safety Student Initiative</h1>
+<p class="intro">The {e(site.get("siteTitle", "AI Incident Database"))} is a project of the
+<a href="{MAISSI["home"]}">Munich AI Safety Student Initiative (MAISSI)</a>, a group of students at
+Munich's universities who learn and work on the risks that come with advanced AI.</p>
+</div></section>
+<div class="wrap about-body">
+<section aria-labelledby="team-h"><h2 id="team-h">Who works on it</h2>
+<ul class="people">{people}</ul>
+<p>The team researches each incident, checks the sources and writes the records. A person
+reviews every record before it is published.</p></section>
+<section aria-labelledby="why-h"><h2 id="why-h">Why it exists</h2>
+<p>Real incidents are one of the clearest ways into AI safety. Each record follows one incident
+from what happened to what it shows about keeping advanced AI systems under control: where
+oversight failed, which safety problems are still open, who is researching them, and which
+governance decisions are at stake. It is written for people who may want to work on these
+problems, and every record ends with places to start.</p>
+<p>Credibility comes first. Every claim links to its source, the event and its disclosure are
+dated separately, and claims are marked as established, reported, our own reading or not
+verified. <a href="../index.html#method">How we check</a> explains the marks.</p></section>
+<section aria-labelledby="rel-h"><h2 id="rel-h">MAISSI and Munich AI Safety</h2>
+<p>MAISSI is the student initiative of the Munich AI Safety community. This database is run by
+the Student Initiative as its own project. For the wider community, its events and resources,
+see <a href="{MAISSI["mais"]}">munichaisafety.com</a>.</p></section>
+<section aria-labelledby="contact-h"><h2 id="contact-h">Corrections and contact</h2>
+<p>Found an error, or know an incident we should cover? Write to
+<a href="mailto:{MAISSI["email"]}">{MAISSI["email"]}</a> or open an issue on
+<a href="{MAISSI["repo"]}">GitHub</a>, where the records and the code are public. To take part,
+<a href="{MAISSI["register"]}">join the Student Initiative</a>.</p></section>
+</div></main>"""
+    return page("About | MAISSI Incident Database", body, "../", ["overview.css"], [])
+
+
 def get_case_renderer():
     """Case pages are rendered by scripts/case_page.py (see the contract in SCHEMA.md)."""
     sys.path.insert(0, str(ROOT / "scripts"))
@@ -403,6 +449,7 @@ def build(out_dir: Path = OUT_DIR, include_drafts: bool = False) -> None:
     (out_dir / ".nojekyll").touch()
     write(out_dir / "index.html", render_timeline(records, site))
     write(out_dir / "impressum" / "index.html", render_impressum(site))
+    write(out_dir / "about" / "index.html", render_about(site))
     for r in records:
         write(out_dir / "cases" / r["slug"] / "index.html", render_case(r))
 

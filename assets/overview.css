@@ -123,3 +123,18 @@ html:not(.js) .filters { display: none; }
 .method-notes b { display: block; margin-bottom: 4px; color: var(--text); font-family: var(--font-display); font-size: 1.1rem; }
 @media (max-width: 960px) { .method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .method-notes { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .method-grid { grid-template-columns: 1fr; } }
+
+/* About page */
+.hero-kicker a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.about-hero { padding: var(--space-8) 0 var(--space-6); background: var(--surface); border-bottom: 1px solid var(--border); }
+.about-hero h1 { max-width: 20ch; }
+.about-hero .intro { margin-top: var(--space-3); font-size: var(--fs-body); }
+.about-body { padding-block: var(--space-6) var(--space-8); }
+.about-body > section { max-width: var(--measure); }
+.about-body section + section { margin-top: var(--space-6); }
+.about-body h2 { margin-bottom: var(--space-2); }
+.about-body p { line-height: 1.7; }
+.people { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 var(--space-3); padding: 0; list-style: none; }
+.people li { display: grid; padding: 14px 22px; background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius-md); }
+.person-name { font: 600 1.15rem var(--font-display); color: var(--text); }
+.person-role { font-size: .88rem; color: var(--muted); }

@@ -1,11 +1,11 @@
 """Render a case for docs/cases/<slug>/index.html.
 
-Layout, in the Munich AI Safety style: the site header; a hero band with the
+Layout, in the Munich AI Safety Student Initiative (MAISSI) style: the site header; a hero band with the
 title, the lead and an at-a-glance row (event, disclosure, sources, status); a
 sticky bar with the sections; the dated timeline; the five views as sections
 (General overview, Technical overview, Technical gaps in safety, Current
 technical research, Advocacy & governance); verification notes; numbered
-references; and a dark band that points readers to Munich AI Safety.
+references; and a dark band that points readers to the Student Initiative.
 Claims cite sources as footnote numbers; timeline entries link straight to
 their source and show its domain.
 
@@ -24,13 +24,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from incident_timeline import (KINDS, MONTHS, date_key, date_label,  # noqa: E402
                                day_number, sorted_entries)
 
-# Munich AI Safety: the database feeds people into its paths, events and volunteering.
-MAIS = {
-    "home": "https://munichaisafety.com/",
-    "start": "https://munichaisafety.com/#paths",
-    "events": "https://munichaisafety.com/#events",
-    "join": "https://munichaisafety.com/join",
-    "resources": "https://munichaisafety.com/resources",
+# The Munich AI Safety Student Initiative (MAISSI) runs this database; it sends readers
+# on to the initiative's reading groups, fellowship and registration.
+MAISSI = {
+    "home": "https://munichaisafety.com/student-initiative/",
+    "about": "https://munichaisafety.com/student-initiative/#about",
+    "branches": "https://munichaisafety.com/student-initiative/#branches",
+    "fellowship": "https://munichaisafety.com/student-initiative/#fellowship",
+    "events": "https://munichaisafety.com/student-initiative/#events",
+    "reading": "https://munichaisafety.com/student-initiative/#reading",
+    "get_involved": "https://munichaisafety.com/student-initiative/#get-involved",
+    "register": "https://munichaisafety.com/student-initiative/#register",
+    "luma": "https://luma.com/maissi",
+    "email": "hello@safeaimunich.org",
+    "mais": "https://munichaisafety.com/",
+    "repo": "https://github.com/begumblt/AI-Incident-Database",
 }
 
 
@@ -62,31 +70,48 @@ def site_header(prefix: str = "") -> str:
     return (
         '<a class="skip" href="#main">Skip to content</a>'
         '<header class="mh"><div class="wrap">'
-        f'<a class="mh-brand" href="{prefix}index.html"><span class="mh-mark">MAIS</span>'
+        f'<a class="mh-brand" href="{prefix}index.html"><span class="mh-mark">MAISSI</span>'
         '<span class="mh-sub">Incident Database</span></a>'
         f'<nav class="mh-nav" aria-label="Site"><a href="{prefix}index.html#incidents">Incidents</a>'
         f'<a href="{prefix}index.html#method">How we check</a>'
-        f'<a href="{MAIS["start"]}">Start here ↗</a><a href="{MAIS["events"]}">Events ↗</a></nav>'
-        f'<a class="btn btn-primary btn-small" href="{MAIS["join"]}">Get involved</a>'
+        f'<a href="{prefix}about/index.html">About</a>'
+        f'<a href="{MAISSI["home"]}">Student Initiative ↗</a></nav>'
+        f'<a class="btn btn-primary btn-small" href="{MAISSI["register"]}">Join MAISSI</a>'
         '</div></header>')
 
 
 def site_footer(prefix: str = "") -> str:
+    """Footer: the project, the Student Initiative that runs it, contact and legal."""
+    def col(title, links):
+        items = "".join(f'<li><a href="{url}">{escape(name)}</a></li>' for name, url in links)
+        return f'<div class="mf-col"><p class="mf-h">{escape(title)}</p><ul>{items}</ul></div>'
     return (
         '<footer class="mf"><div class="wrap">'
-        '<p class="mf-name">Munich AI Safety · Incident Database</p>'
-        f'<nav aria-label="Footer"><a href="{prefix}index.html">All incidents</a>'
-        f'<a href="{MAIS["home"]}">munichaisafety.com ↗</a>'
-        f'<a href="{prefix}impressum/index.html">Impressum</a></nav>'
-        '</div></footer>')
+        '<div class="mf-about"><p class="mf-name">MAISSI Incident Database</p>'
+        '<p>A project of the Munich AI Safety Student Initiative. Every claim links to its source.</p></div>'
+        + col("Incident Database", [("All incidents", f"{prefix}index.html#incidents"),
+                                    ("How we check", f"{prefix}index.html#method"),
+                                    ("About this project", f"{prefix}about/index.html")])
+        + col("Student Initiative", [("About MAISSI ↗", MAISSI["about"]),
+                                     ("Events ↗", MAISSI["events"]),
+                                     ("AI Safety Fellowship ↗", MAISSI["fellowship"]),
+                                     ("Register ↗", MAISSI["register"])])
+        + col("Contact", [(MAISSI["email"], f'mailto:{MAISSI["email"]}'),
+                          ("Events on Luma ↗", MAISSI["luma"]),
+                          ("Source on GitHub ↗", MAISSI["repo"])])
+        + col("Legal", [("Impressum", f"{prefix}impressum/index.html")])
+        + '</div></footer>')
 
 
-def mais_band(intro: str) -> str:
-    """Dark band that sends a reader on to Munich AI Safety."""
+def initiative_band(intro: str) -> str:
+    """Dark band that sends a reader on to the Student Initiative."""
     cards = (
-        ("Start here", "Fundamentals, compute verification and AI governance paths.", MAIS["start"]),
-        ("Come to an event", "Meet people in Munich who work on these problems.", MAIS["events"]),
-        ("Get involved", "Join the community or help run it.", MAIS["join"]),
+        ("Join a reading group", "Reading groups every two weeks, plus workshops and socials.",
+         MAISSI["events"]),
+        ("Apply to the fellowship", "The AI Safety Fellowship is a six-week programme for students.",
+         MAISSI["fellowship"]),
+        ("Join the Student Initiative", "Register to hear about projects, events and ways to help, this database included.",
+         MAISSI["register"]),
     )
     items = "".join(
         f'<a class="next-card" href="{url}"><span class="next-title">{escape(title)} <span aria-hidden="true">→</span></span>'
@@ -473,7 +498,7 @@ def render_case(record) -> str:
 
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} | MAIS Incident Database</title><link rel="stylesheet" href="../../assets/case.css">
+<title>{title} | MAISSI Incident Database</title><link rel="stylesheet" href="../../assets/case.css">
 <script defer src="../../assets/case.js"></script></head><body class="case-page">
 {site_header("../../")}
 <main id="main">
@@ -485,8 +510,8 @@ def render_case(record) -> str:
 </div></section>
 <nav class="viewbar" aria-label="Sections"><div class="wrap">{nav}</div></nav>
 <div class="wrap case-body">{timeline}{"".join(sections)}{references}</div>
-{mais_band("This record links each problem to the research and governance work on it. "
-           "Munich AI Safety has starting paths, regular events in Munich and ways to help.")}
+{initiative_band("This record links each problem to the research and governance work on it. "
+                 "The Munich AI Safety Student Initiative runs reading groups, a fellowship and projects like this one.")}
 </main>
 {site_footer("../../")}
 </body></html>"""
