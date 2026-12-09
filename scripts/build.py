@@ -308,8 +308,13 @@ def load_site_config() -> dict:
 
 
 def footer(prefix: str) -> str:
-    return (f'<footer class="site-footer"><a href="{prefix}impressum/">Impressum</a>'
-            f' · <a href="{prefix}">All incidents</a></footer>')
+    from case_page import site_footer
+    return site_footer(prefix)
+
+
+def header(prefix: str) -> str:
+    from case_page import site_header
+    return site_header(prefix)
 
 
 def asset_url(prefix: str, name: str) -> str:
@@ -331,6 +336,7 @@ def page(title: str, body: str, prefix: str, styles: list[str], scripts: list[st
 {links}{js}
 </head>
 <body>
+{header(prefix)}
 {body}
 {footer(prefix)}
 </body>
@@ -353,7 +359,7 @@ def render_impressum(site: dict) -> str:
             body += f'<br><a href="mailto:{e(pub["email"])}">{e(pub["email"])}</a>'
     else:
         body = "Publisher details are pending team sign-off."
-    return page("Impressum", f'<main class="impressum"><h1>Impressum</h1><p>{body}</p></main>',
+    return page("Impressum", f'<main id="main" class="wrap"><div class="plain"><h1>Impressum</h1><p>{body}</p></div></main>',
                 "../", ["timeline.css"], [])
 
 

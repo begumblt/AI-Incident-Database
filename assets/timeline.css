@@ -1,88 +1,84 @@
+/* Site base in the Munich AI Safety style: page, type, header, footer, buttons,
+   bands. Every page loads it (case.css and overview.css import it). */
 @import url("tokens.css");
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-height) + 56px); }
 body {
-  margin: 0 auto;
-  max-width: 46rem;
-  padding: 0 16px 3rem;
-  background: var(--bg);
-  color: var(--text);
-  font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
-  overflow-wrap: anywhere;
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font-text); font-size: var(--fs-body); line-height: var(--lh-body);
+  overflow-wrap: anywhere; overflow-x: clip;
 }
-a { color: var(--accent); }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: var(--focus-width) solid var(--accent); outline-offset: var(--focus-offset); }
+h1, h2, h3, .display { font-family: var(--font-display); font-weight: 600; color: var(--text); }
+h1 { font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: -.025em; margin: 0; text-wrap: balance; }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: -.01em; margin: 0; }
+.wrap { width: 100%; max-width: calc(var(--content-max) + 2 * var(--space-3)); margin: 0 auto; padding: 0 var(--space-3); }
+.band { padding: var(--space-12) 0; }
+.band-tight { padding: var(--space-8) 0; }
+.band-dark { background: var(--bg); color: var(--text); }
+.intro { max-width: var(--intro-max); color: var(--muted); margin: var(--space-2) 0 0; }
+.muted { color: var(--muted); }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 50; padding: 8px 16px; background: var(--accent); color: var(--on-accent); border-radius: var(--radius-sm); }
+.skip:focus { left: 8px; }
 
-.site-header {
-  padding: 2.5rem 0 2rem;
-  background: var(--bg);
-  color: var(--text);
-  /* full-bleed band without horizontal scroll */
-  box-shadow: 0 0 0 100vmax var(--bg);
-  clip-path: inset(0 -100vmax);
+/* Header: sticky, translucent, blurred, like munichaisafety.com */
+.mh {
+  position: sticky; top: 0; z-index: 20; height: var(--header-height);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(var(--header-blur)); -webkit-backdrop-filter: blur(var(--header-blur));
+  border-bottom: 1px solid var(--border);
 }
-.site-header h1 { margin: 0; font-size: 1.9rem; line-height: 1.2; }
-.lede { margin: .4rem 0 0; color: var(--muted); }
+.mh .wrap { height: 100%; display: flex; align-items: center; gap: var(--space-3); }
+.mh-brand { display: flex; align-items: baseline; gap: 10px; color: var(--text); text-decoration: none; white-space: nowrap; }
+.mh-mark { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; letter-spacing: -.02em; }
+.mh-sub { font-size: .95rem; color: var(--muted); }
+.mh-nav { display: flex; gap: var(--space-3); margin-left: auto; font-size: .95rem; }
+.mh-nav a { color: var(--text); text-decoration: none; }
+.mh-nav a:hover { color: var(--accent); }
+@media (max-width: 860px) { .mh-nav { display: none; } .mh .btn { margin-left: auto; } }
+@media (max-width: 420px) { .mh-sub { display: none; } }
 
-.year h2 {
-  position: sticky; top: 0;
-  margin: 2rem 0 .75rem; padding: .35rem 0;
-  background: var(--bg);
-  font-size: 1.15rem; border-bottom: 1px solid var(--border);
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 10px 20px; border-radius: var(--radius-full);
+  font: 600 1rem/1.5 var(--font-text); text-decoration: none; white-space: nowrap;
+  border: 1.5px solid var(--accent); transition: background var(--duration-fast), color var(--duration-fast);
 }
-.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: color-mix(in srgb, var(--accent) 86%, black); border-color: transparent; }
+.btn-secondary { background: transparent; color: var(--accent); }
+.btn-secondary:hover { background: var(--accent-soft); }
+.btn-small { min-height: 38px; padding: 6px 16px; font-size: .92rem; }
+.arrow-link { font-weight: 600; text-decoration: none; }
+.arrow-link:hover { text-decoration: underline; }
 
-.card {
-  display: grid; gap: .2rem;
-  padding: .9rem 1rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  color: inherit; text-decoration: none;
-}
-.card:hover { border-color: var(--accent); background: var(--accent-soft); }
-.card:hover .card-title { text-decoration: underline; }
-.card-date { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.card-title { font-weight: 650; font-size: 1.05rem; color: var(--accent); }
-.card-summary { }
-.card-field { font-size: .85rem; color: var(--muted); }
-.card-status {
-  justify-self: start; margin-top: .25rem; padding: 0 .4rem;
-  font-size: .75rem; border: 1px dashed var(--muted); border-radius: 4px; color: var(--muted);
-}
-.empty { color: var(--muted); }
+/* Footer */
+.mf { padding: var(--space-6) 0 var(--space-8); border-top: 1px solid var(--border); font-size: .9rem; color: var(--muted); }
+.mf .wrap { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); justify-content: space-between; }
+.mf-name { color: var(--text); font-weight: 600; }
+.mf nav { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.mf a { color: var(--muted); }
+.mf a:hover { color: var(--accent); }
 
-.site-footer {
-  margin-top: 3rem; padding-top: 1rem;
-  border-top: 1px solid var(--border);
-  font-size: .9rem; color: var(--muted);
-}
+/* Impressum and other plain pages */
+.plain { max-width: var(--measure); padding: var(--space-8) 0; }
+.plain h1 { font-size: var(--fs-h2); line-height: var(--lh-h2); margin-bottom: var(--space-2); }
 
-/* Unfinished work in drafts on the timeline cards (scripts/text_marks.py).
-   Reviewed records cannot contain TODO. Case pages style their own marks in case.css. */
+/* Unfinished work in drafts (scripts/text_marks.py, case_page.py). Reviewed records cannot contain TODO. */
 .todo {
-  padding: .05em .3em;
-  border: 1px dashed #a36a00;
-  border-radius: 4px;
-  background: #fff1c7;
-  color: #4d3500;
-  font-style: italic;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  padding: .05em .3em; border: 1px dashed #a36a00; border-radius: 4px;
+  background: #fff1c7; color: #4d3500; font-style: italic;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 .todo-tag {
-  margin-right: .15em;
-  padding: 0 .3em;
-  border-radius: 3px;
-  background: #a36a00;
-  color: #fff;
-  font: 700 .72em/1.5 system-ui, sans-serif;
-  font-style: normal;
-  letter-spacing: .04em;
-  vertical-align: .1em;
+  margin-right: .15em; padding: 0 .3em; border-radius: 3px;
+  background: #a36a00; color: #fff; font: 700 .72em/1.5 var(--font-text);
+  font-style: normal; letter-spacing: .04em; vertical-align: .1em;
 }
-@media (forced-colors: active) {
-  .todo { border-color: CanvasText; }
-  .todo-tag { border: 1px solid CanvasText; }
-}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .todo { border-color: CanvasText; } }
