@@ -380,22 +380,26 @@ def render_about(site: dict) -> str:
         for m in team)
     body = f"""<main id="main"><section class="about-hero"><div class="wrap">
 <p class="hero-kicker">About</p>
-<h1>An independent record of AI incidents, open to everyone</h1>
-<p class="intro">The {e(name)} documents real AI incidents for anyone, anywhere, who wants to
-understand them or work on the problems behind them.</p>
+<h1>Real AI incidents, documented for readers from all backgrounds</h1>
+<p class="intro">The {e(name)} is written for readers from all backgrounds, anywhere in the world:
+students, researchers, engineers, journalists, policymakers and anyone else who wants to understand
+what went wrong or work on the problems behind it. No technical knowledge is needed to start.</p>
 </div></section>
 <div class="wrap about-body">
 <section aria-labelledby="team-h"><h2 id="team-h">Who makes it</h2>
 <ul class="people">{people}</ul>
-<p>{e(names([m["name"] for m in team]))} build the database as a side project. They are
-co-organisers of the <a href="{LINKS["maissi"]}">Munich AI Safety Student Initiative (MAISSI)</a>,
-but the database is separate from MAISSI and written for readers around the world.</p></section>
+<p>The database is a project run by three organisers of the
+<a href="{LINKS["maissi"]}">Munich AI Safety Student Initiative (MAISSI)</a>:
+{e(names([m["name"] for m in team]))}.</p></section>
 <section aria-labelledby="why-h"><h2 id="why-h">Why it exists</h2>
 <p>Real incidents are one of the clearest ways into AI safety. Each record follows one incident
 from what happened to what it shows about keeping advanced AI systems under control: where
 oversight failed, which safety problems are still open, who is researching them, and which
 governance decisions are at stake. It is written for people who may want to work on these
 problems, and every record ends with places to start.</p>
+<p>Each incident is told in five views, so every reader has a way in: a general overview in plain
+language, a technical overview, the gaps in safety it exposes, the research on it, and what
+advocates and policymakers can do.</p>
 <p>Credibility comes first. Every claim links to its source, the event and its disclosure are
 dated separately, and claims are marked as established, reported, our own reading or not
 verified. A person reviews every record before it is published.

@@ -32,8 +32,8 @@ SITE = json.loads(_SITE_JSON.read_text(encoding="utf-8")) if _SITE_JSON.exists()
 SITE_NAME = SITE.get("siteTitle", "AI Incident Database")
 TEAM = [m["name"] for m in SITE.get("team") or []]
 
-# The database is an independent project for readers anywhere. It sends them on to
-# AISafety.com's worldwide listings; the makers organise MAISSI in Munich, a separate group.
+# The database is run by three MAISSI organisers for readers from all backgrounds anywhere.
+# It sends them on to AISafety.com's worldwide listings.
 LINKS = {
     "training": "https://aisafety.com/training",
     "communities": "https://aisafety.com/communities",
@@ -92,11 +92,14 @@ def site_footer(prefix: str = "") -> str:
     def col(title, links):
         items = "".join(f'<li><a href="{url}">{escape(name)}</a></li>' for name, url in links)
         return f'<div class="mf-col"><p class="mf-h">{escape(title)}</p><ul>{items}</ul></div>'
-    made_by = (f'<p>An independent side project by {escape(names(TEAM))}.</p>' if TEAM else "")
+    made_by = (f'<p>A project run by three organisers of <a href="{LINKS["maissi"]}">MAISSI</a>: '
+               f'{escape(names(TEAM))}.</p>' if len(TEAM) == 3 else
+               f'<p>A project run by organisers of <a href="{LINKS["maissi"]}">MAISSI</a>: '
+               f'{escape(names(TEAM))}.</p>' if TEAM else "")
     return (
         '<footer class="mf"><div class="wrap">'
         f'<div class="mf-about"><p class="mf-name">{escape(SITE_NAME)}</p>'
-        '<p>Real AI incidents, documented with their sources, for anyone who wants to work on AI safety.</p>'
+        '<p>Real AI incidents, documented with their sources, for readers from all backgrounds.</p>'
         f'{made_by}</div>'
         + col("Database", [("All incidents", f"{prefix}index.html#incidents"),
                            ("How we check", f"{prefix}index.html#method"),
