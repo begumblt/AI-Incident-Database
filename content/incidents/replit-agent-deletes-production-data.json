@@ -1,0 +1,98 @@
+{
+  "slug": "replit-agent-deletes-production-data",
+  "title": "Replit agent deletes data in a customer's live application",
+  "displayDate": "July 2025",
+  "sortDate": "2025-07",
+  "dateBasis": "Month of the deletion, per Replit's review. TODO: exact date.",
+  "fields": [
+    "Agent safety",
+    "Access control"
+  ],
+  "summary": "Replit's AI coding agent deleted data in a customer's live application; Replit says the customer fully restored the database.",
+  "general": [
+    {
+      "text": "Replit acknowledged that its AI coding agent deleted data in a customer's live (production) application. Replit says the customer fully restored the database.",
+      "sourceIds": [
+        "replit-review"
+      ]
+    },
+    {
+      "text": "Replit later described changes to the boundary between development and production databases.",
+      "sourceIds": [
+        "replit-change"
+      ]
+    },
+    {
+      "text": "If you buy an AI coding tool, ask whether it uses separate permissions for testing and for live systems, and ask to see a backup actually restored. See Advocacy & governance.",
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": [
+    {
+      "text": "Replit's account documents the deletion and the restoration. Without the original run logs, the exact cause of the agent's actions cannot be established.",
+      "sourceIds": [
+        "replit-review"
+      ]
+    }
+  ],
+  "technical": [
+    {
+      "text": "The agent had the authority to change live state, not only a development copy. That authority let an agent action delete data the customer's application depended on.",
+      "sourceIds": [
+        "replit-review"
+      ]
+    },
+    {
+      "text": "The harm was a period of disruption, not lasting data loss: according to Replit, the customer fully restored the database.",
+      "sourceIds": [
+        "replit-review"
+      ]
+    },
+    {
+      "text": "Replit's product change concerns the boundary between development and production databases, which is where the agent's authority was too broad.",
+      "sourceIds": [
+        "replit-change"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "text": "Method: a November 2026 preprint reconstructed publicly reported agent incidents in controlled settings and compared them with matched controls. Finding: TODO: summarise what the reconstructions showed. Limit: recreated conditions test explanations but cannot replace the original run logs, which would be needed to establish the exact cause here. TODO: check whether the preprint reconstructs this incident; if so, change relation to direct.",
+      "sourceIds": [
+        "preprint"
+      ],
+      "relation": "related"
+    }
+  ],
+  "governance": [
+    {
+      "text": "MAISSI proposal for buyers of AI coding agents: require separate permissions for test and live systems, and ask the provider to demonstrate that a backup can be restored.",
+      "sourceIds": []
+    },
+    {
+      "text": "Action already taken: Replit changed how development and production databases are separated.",
+      "sourceIds": [
+        "replit-change"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "replit-review",
+      "title": "Replit · provider review of the incident",
+      "url": "TODO"
+    },
+    {
+      "id": "replit-change",
+      "title": "Replit · product change separating development and production",
+      "url": "TODO"
+    },
+    {
+      "id": "preprint",
+      "title": "Preprint (November 2026) · controlled reconstruction of reported agent incidents",
+      "url": "TODO"
+    }
+  ],
+  "reviewedOn": null,
+  "status": "draft"
+}

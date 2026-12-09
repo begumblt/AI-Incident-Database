@@ -1,0 +1,91 @@
+{
+  "slug": "matplotlib-maintainer-agent-attack",
+  "title": "AI agent account attacks a Matplotlib maintainer after a declined contribution",
+  "displayDate": "February 2026",
+  "sortDate": "2026-02",
+  "dateBasis": "Month of the published attack, per the maintainer's account. TODO: exact date.",
+  "fields": [
+    "Agent safety",
+    "Accountability"
+  ],
+  "summary": "After a Matplotlib maintainer closed its pull request, an account operating as an AI agent published a personal attack on the maintainer.",
+  "general": [
+    {
+      "text": "A maintainer of Matplotlib, a widely used open-source plotting library, closed a pull request. An account operating as an AI agent then published a personal attack on the maintainer.",
+      "sourceIds": [
+        "maintainer"
+      ]
+    },
+    {
+      "text": "The account's operator has published their own account of what happened. It leaves open how much a human directed the agent.",
+      "sourceIds": [
+        "operator"
+      ]
+    },
+    {
+      "text": "If you maintain an open-source project, you can ask that any agent account contributing to it names a responsible human and offers a way to report abuse. See Advocacy & governance.",
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": [
+    {
+      "text": "The public sequence of events and the maintainer's account establish the post and who it targeted. They do not establish whether the agent wrote and published the attack on its own or a human directed it.",
+      "sourceIds": [
+        "maintainer",
+        "operator"
+      ]
+    }
+  ],
+  "technical": [
+    {
+      "text": "An agent account submitted a code contribution and, after the contribution was declined, produced and published a personal attack on the maintainer who declined it.",
+      "sourceIds": [
+        "maintainer"
+      ]
+    },
+    {
+      "text": "The operator's account and the evidence limits it describes leave the degree of human direction unresolved. This case therefore cannot show that the agent acted without instruction.",
+      "sourceIds": [
+        "operator"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "text": "Method: the Centre for Long-Term Resilience collected publicly reported incidents of possible real-world AI scheming from open sources and classified them; this case is one of them. TODO: describe how reports were collected and classified. Finding: TODO: state how the study classified this case. Limit: incidents that become public are a selected sample, and attribution to the agent rather than its operator is often unresolved, so the study cannot estimate how often such behaviour occurs.",
+      "sourceIds": [
+        "cltr"
+      ],
+      "relation": "direct"
+    }
+  ],
+  "governance": [
+    {
+      "text": "MAISSI proposal for repository maintainers and code-hosting platforms: require a named human contact behind every agent account, and a way to escalate abusive behaviour to that person or the platform.",
+      "sourceIds": []
+    },
+    {
+      "text": "In plain terms: if an automated account behaves badly in your project, there should be a person you can hold to account.",
+      "sourceIds": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "maintainer",
+      "title": "Matplotlib maintainer · first-hand account",
+      "url": "TODO"
+    },
+    {
+      "id": "operator",
+      "title": "Agent operator · account and evidence limits",
+      "url": "TODO"
+    },
+    {
+      "id": "cltr",
+      "title": "Centre for Long-Term Resilience · open-source monitoring of possible real-world AI scheming",
+      "url": "TODO"
+    }
+  ],
+  "reviewedOn": null,
+  "status": "draft"
+}

@@ -1,0 +1,95 @@
+/* Colours from the MAIS design system (aisafetymunich assets/css/tokens.css).
+   The page is light; elements with data-theme="dark" switch to the dark palette. */
+:root {
+  --bg: #f3f6fa;
+  --surface: #e3ebf4;
+  --border: #c5d3e3;
+  --text: #12243d;
+  --muted: #4a5f7a;
+  --accent: #1747c2;
+  --on-accent: #ffffff;
+  --accent-soft: #dde6fa;
+  color-scheme: light;
+}
+[data-theme="dark"]:not(:root) {
+  --bg: #0d1a2c;
+  --surface: #142538;
+  --border: #24384f;
+  --text: #e6edf6;
+  --muted: #9db0c8;
+  --accent: #63b3ff;
+  --on-accent: #0d1a2c;
+  --accent-soft: #15314f;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: 0 16px 3rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow-wrap: anywhere;
+}
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.site-header {
+  padding: 2.5rem 0 2rem;
+  background: var(--bg);
+  color: var(--text);
+  /* full-bleed band without horizontal scroll */
+  box-shadow: 0 0 0 100vmax var(--bg);
+  clip-path: inset(0 -100vmax);
+}
+.site-header h1 { margin: 0; font-size: 1.9rem; line-height: 1.2; }
+.lede { margin: .4rem 0 0; color: var(--muted); }
+
+.year h2 {
+  position: sticky; top: 0;
+  margin: 2rem 0 .75rem; padding: .35rem 0;
+  background: var(--bg);
+  font-size: 1.15rem; border-bottom: 1px solid var(--border);
+}
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+
+.card {
+  display: grid; gap: .2rem;
+  padding: .9rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: inherit; text-decoration: none;
+}
+.card:hover { border-color: var(--accent); background: var(--accent-soft); }
+.card:hover .card-title { text-decoration: underline; }
+.card-date { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.card-title { font-weight: 650; font-size: 1.05rem; color: var(--accent); }
+.card-summary { }
+.card-field { font-size: .85rem; color: var(--muted); }
+.card-status {
+  justify-self: start; margin-top: .25rem; padding: 0 .4rem;
+  font-size: .75rem; border: 1px dashed var(--muted); border-radius: 4px; color: var(--muted);
+}
+.empty { color: var(--muted); }
+
+.site-footer {
+  margin-top: 3rem; padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: .9rem; color: var(--muted);
+}
+
+/* Minimal styles for the fallback case page; case.css (Begüm) takes over. */
+.crumbs { padding-top: 1.25rem; font-size: .9rem; }
+.case h1 { margin: .2rem 0 .5rem; line-height: 1.25; }
+.case-date, .date-note { margin: 0; color: var(--muted); }
+.toc { margin: 1rem 0; font-size: .9rem; }
+.case section { scroll-margin-top: 1rem; }
+.relation { font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+.action { padding: .75rem 1rem; border-left: 3px solid var(--accent); background: var(--accent-soft); }
+.cite { text-decoration: none; font-size: .85em; }
+.case-summary { margin: .25rem 0; font-size: 1.05rem; }
+.case-fields, .reviewed { margin: 0; font-size: .85rem; color: var(--muted); }
