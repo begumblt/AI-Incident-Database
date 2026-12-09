@@ -308,8 +308,13 @@ def load_site_config() -> dict:
 
 
 def footer(prefix: str) -> str:
-    return (f'<footer class="site-footer"><a href="{prefix}impressum/">Impressum</a>'
-            f' · <a href="{prefix}">All incidents</a></footer>')
+    from case_page import site_footer
+    return site_footer(prefix)
+
+
+def header(prefix: str) -> str:
+    from case_page import site_header
+    return site_header(prefix)
 
 
 def asset_url(prefix: str, name: str) -> str:
@@ -331,6 +336,7 @@ def page(title: str, body: str, prefix: str, styles: list[str], scripts: list[st
 {links}{js}
 </head>
 <body>
+{header(prefix)}
 {body}
 {footer(prefix)}
 </body>
@@ -353,8 +359,57 @@ def render_impressum(site: dict) -> str:
             body += f'<br><a href="mailto:{e(pub["email"])}">{e(pub["email"])}</a>'
     else:
         body = "Publisher details are pending team sign-off."
-    return page("Impressum", f'<main class="impressum"><h1>Impressum</h1><p>{body}</p></main>',
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from case_page import next_band  # type: ignore[import-not-found]
+    return page("Impressum", f'<main id="main"><div class="wrap"><div class="plain"><h1>Impressum</h1><p>{body}</p></div></div>{next_band()}</main>',
                 "../", ["timeline.css"], [])
+
+
+DEFAULT_TEAM = ["Begüm", "Nikola", "Julius"]
+
+
+def render_about(site: dict) -> str:
+    """About page: what the database is, who makes it and why. Team names come from site.json `team`."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from case_page import LINKS, next_band, names  # type: ignore[import-not-found]
+    name = site.get("siteTitle", "AI Incident Database")
+    team = site.get("team") or [{"name": n} for n in DEFAULT_TEAM]
+    people = "".join(
+        f'<li><span class="person-name">{e(m["name"])}</span>'
+        + (f'<span class="person-role">{e(m["role"])}</span>' if m.get("role") else "") + "</li>"
+        for m in team)
+    body = f"""<main id="main"><section class="about-hero"><div class="wrap">
+<p class="hero-kicker">About</p>
+<h1>Real AI incidents, documented for readers from all backgrounds</h1>
+<p class="intro">The {e(name)} is written for readers from all backgrounds, anywhere in the world:
+students, researchers, engineers, journalists, policymakers and anyone else who wants to understand
+what went wrong or work on the problems behind it. No technical knowledge is needed to start.</p>
+</div></section>
+<div class="wrap about-body">
+<section aria-labelledby="team-h"><h2 id="team-h">Who makes it</h2>
+<ul class="people">{people}</ul>
+<p>The database is a project run by three organisers of the
+<a href="{LINKS["maissi"]}">Munich AI Safety Student Initiative (MAISSI)</a>:
+{e(names([m["name"] for m in team]))}.</p></section>
+<section aria-labelledby="why-h"><h2 id="why-h">Why it exists</h2>
+<p>Real incidents are one of the clearest ways into AI safety. Each record follows one incident
+from what happened to what it shows about keeping advanced AI systems under control: where
+oversight failed, which safety problems are still open, who is researching them, and which
+governance decisions are at stake. It is written for people who may want to work on these
+problems, and every record ends with places to start.</p>
+<p>Each incident is told in five views, so every reader has a way in: a general overview in plain
+language, a technical overview, the gaps in safety it exposes, the research on it, and what
+advocates and policymakers can do.</p>
+<p>Credibility comes first. Every claim links to its source, the event and its disclosure are
+dated separately, and claims are marked as established, reported, our own reading or not
+verified. A person reviews every record before it is published.
+<a href="../index.html#method">How we check</a> explains the marks.</p></section>
+<section aria-labelledby="contact-h"><h2 id="contact-h">Corrections and contributions</h2>
+<p>Found an error, or know an incident we should cover?
+<a href="{LINKS["issue"]}">Open an issue on GitHub</a>. The records and the code are
+<a href="{LINKS["repo"]}">public</a>, so every change can be traced.</p></section>
+</div>{next_band()}</main>"""
+    return page(f"About | {name}", body, "../", ["overview.css"], [])
 
 
 def get_case_renderer():
@@ -397,6 +452,7 @@ def build(out_dir: Path = OUT_DIR, include_drafts: bool = False) -> None:
     (out_dir / ".nojekyll").touch()
     write(out_dir / "index.html", render_timeline(records, site))
     write(out_dir / "impressum" / "index.html", render_impressum(site))
+    write(out_dir / "about" / "index.html", render_about(site))
     for r in records:
         write(out_dir / "cases" / r["slug"] / "index.html", render_case(r))
 

@@ -1,15 +1,19 @@
 """Render a case for docs/cases/<slug>/index.html.
 
-Layout: a contents sidebar on the left; the article in the middle, with the lead,
-a Key facts box beside it, the dated timeline, then the five views as sections
+Layout: the site header; a hero band with the
+title, the lead and an at-a-glance row (event, disclosure, sources, status); a
+sticky bar with the sections; the dated timeline; the five views as sections
 (General overview, Technical overview, Technical gaps in safety, Current
-technical research, Advocacy & governance), the verification notes and the
-numbered references. Claims cite sources as footnote numbers; timeline entries
-link straight to their source and show its domain.
+technical research, Advocacy & governance); verification notes; numbered
+references; and a dark band that points readers to places to start in AI safety.
+Claims cite sources as footnote numbers; timeline entries link straight to
+their source and show its domain.
 
 The paragraph, label and timeline helpers here are also used by the overview
 (scripts/overview_page.py), so both pages mark claims the same way.
 """
+import math
+import random
 import re
 import sys
 from html import escape
@@ -19,6 +23,123 @@ from urllib.parse import urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from incident_timeline import (KINDS, MONTHS, date_key, date_label,  # noqa: E402
                                day_number, sorted_entries)
+
+import json  # noqa: E402
+
+# The site's own name and team come from content/site.json, so they are set in one place.
+_SITE_JSON = Path(__file__).resolve().parent.parent / "content" / "site.json"
+SITE = json.loads(_SITE_JSON.read_text(encoding="utf-8")) if _SITE_JSON.exists() else {}
+SITE_NAME = SITE.get("siteTitle", "AI Incident Database")
+TEAM = [m["name"] for m in SITE.get("team") or []]
+
+# The database is run by three MAISSI organisers for readers from all backgrounds anywhere.
+# It sends them on to AISafety.com's worldwide listings.
+LINKS = {
+    "training": "https://aisafety.com/training",
+    "communities": "https://aisafety.com/communities",
+    "advisors": "https://aisafety.com/advisors",
+    "jobs": "https://aisafety.com/jobs",
+    "aisafety": "https://aisafety.com/",
+    "maissi": "https://munichaisafety.com/student-initiative/",
+    "repo": "https://github.com/begumblt/AI-Incident-Database",
+    "issue": "https://github.com/begumblt/AI-Incident-Database/issues/new",
+}
+
+
+def names(people: list[str]) -> str:
+    """'A', 'A and B', 'A, B and C'."""
+    return people[0] if len(people) == 1 else ", ".join(people[:-1]) + " and " + people[-1] if people else ""
+
+
+def network_svg(seed: int = 7, nodes: int = 34, w: int = 560, h: int = 440) -> str:
+    """A quiet node-and-link drawing, the motif of munichaisafety.com's hero."""
+    rnd = random.Random(seed)
+    pts: list[tuple[float, float]] = []
+    while len(pts) < nodes:
+        x, y = rnd.uniform(20, w - 20), rnd.uniform(20, h - 20)
+        if all(math.dist((x, y), p) > 46 for p in pts):
+            pts.append((x, y))
+    lines = []
+    for i, a in enumerate(pts):
+        near = sorted((math.dist(a, b), j) for j, b in enumerate(pts) if j != i)[:3]
+        for d, j in near:
+            if i < j and d < 140:
+                b = pts[j]
+                lines.append(f'<line x1="{a[0]:.0f}" y1="{a[1]:.0f}" x2="{b[0]:.0f}" y2="{b[1]:.0f}"/>')
+    dots = "".join(
+        f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{5 if i % 9 == 0 else 3}"'
+        + (f' class="pulse" style="animation-delay:-{i % 7 * 2.7:.1f}s"' if i % 9 == 0 else "") + "/>"
+        for i, (x, y) in enumerate(pts))
+    return (f'<svg class="net" viewBox="0 0 {w} {h}" aria-hidden="true" focusable="false">'
+            f'<g class="net-lines">{"".join(lines)}</g><g class="net-dots">{dots}</g></svg>')
+
+
+def site_header(prefix: str = "") -> str:
+    """The header shared by every page; `prefix` leads back to the site root."""
+    return (
+        '<a class="skip" href="#main">Skip to content</a>'
+        '<header class="mh"><div class="wrap">'
+        f'<a class="mh-brand" href="{prefix}index.html"><span class="mh-mark">{escape(SITE_NAME)}</span></a>'
+        f'<nav class="mh-nav" aria-label="Site"><a href="{prefix}index.html#incidents">Incidents</a>'
+        f'<a href="{prefix}index.html#method">How we check</a>'
+        f'<a href="{prefix}about/index.html">About</a></nav>'
+        '<a class="btn btn-primary btn-small" href="#get-involved">Get involved</a>'
+        '</div></header>')
+
+
+def site_footer(prefix: str = "") -> str:
+    """Footer: the database's pages, places to start in AI safety, contributing, legal."""
+    def col(title, links):
+        items = "".join(f'<li><a href="{url}">{escape(name)}</a></li>' for name, url in links)
+        return f'<div class="mf-col"><p class="mf-h">{escape(title)}</p><ul>{items}</ul></div>'
+    made_by = (f'<p>A project run by three organisers of <a href="{LINKS["maissi"]}">MAISSI</a>: '
+               f'{escape(names(TEAM))}.</p>' if len(TEAM) == 3 else
+               f'<p>A project run by organisers of <a href="{LINKS["maissi"]}">MAISSI</a>: '
+               f'{escape(names(TEAM))}.</p>' if TEAM else "")
+    return (
+        '<footer class="mf"><div class="wrap">'
+        f'<div class="mf-about"><p class="mf-name">{escape(SITE_NAME)}</p>'
+        '<p>Real AI incidents, documented with their sources, for readers from all backgrounds.</p>'
+        f'{made_by}</div>'
+        + col("Database", [("All incidents", f"{prefix}index.html#incidents"),
+                           ("How we check", f"{prefix}index.html#method"),
+                           ("About", f"{prefix}about/index.html")])
+        + col("Start in AI safety", [("Courses and fellowships ↗", LINKS["training"]),
+                                     ("Communities ↗", LINKS["communities"]),
+                                     ("Free advising ↗", LINKS["advisors"]),
+                                     ("Jobs ↗", LINKS["jobs"])])
+        + col("Contribute", [("Report an error ↗", LINKS["issue"]),
+                             ("Source on GitHub ↗", LINKS["repo"])])
+        + col("Legal", [("Impressum", f"{prefix}impressum/index.html")])
+        + '</div></footer>')
+
+
+def next_band(intro: str = "Every incident here points to open technical and governance problems. "
+                           "Wherever you are, these are good places to start.") -> str:
+    """Dark band that sends a reader on to AI safety work, anywhere in the world."""
+    cards = (
+        ("Take a course or fellowship", "Fellowships, bootcamps and courses, online and in person.",
+         LINKS["training"]),
+        ("Find a group near you", "Groups that discuss and work on AI safety, online and in person.",
+         LINKS["communities"]),
+        ("Talk to an advisor", "Free one-to-one calls on how you could contribute.", LINKS["advisors"]),
+    )
+    items = "".join(
+        f'<a class="next-card" href="{url}"><span class="next-title">{escape(title)} <span aria-hidden="true">→</span></span>'
+        f'<span class="next-text">{escape(body)}</span></a>' for title, body, url in cards)
+    return ('<section class="band next" id="get-involved" data-theme="dark" aria-labelledby="next-h"><div class="wrap">'
+            '<h2 id="next-h">Work on problems like this</h2>'
+            f'<p class="intro">{intro}</p><div class="next-grid">{items}</div>'
+            f'<p class="next-credit">Listings from <a href="{LINKS["aisafety"]}">AISafety.com</a>, '
+            'which collects AI safety programmes, groups and advisors worldwide.</p></div></section>')
+
+
+def review_notice(message: str) -> str:
+    """Bar under the header that says the cases are still waiting for human review."""
+    return ('<div class="review-notice" role="note"><div class="wrap">'
+            f'<p><b>Waiting for human review.</b> {escape(message)} '
+            '<a href="#method-link">How we check</a></p></div></div>')
+
 
 # The article's sections in reading order: (anchor id, heading, record list, subtitle).
 # The five views are the user's standard; `relevance` and `verification` frame them.
@@ -297,21 +418,17 @@ class Notes:
 
 def render_case(record) -> str:
     notes = Notes(record)
-    toc: list[tuple[str, str, list[tuple[str, str]]]] = []  # (id, title, [(sub id, sub title)])
     used_ids: set[str] = set()
 
-    def paragraphs(key, subs, prefix):
+    def paragraphs(key, prefix):
         out, last_heading = [], None
         for item in record.get(key) or []:
             heading = item.get("heading")
             if heading and heading != last_heading:
                 hid = f"{prefix}-{slugify(heading)}"
-                if hid in used_ids:
-                    out.append(f'<h3>{text(heading)}</h3>')
-                else:
-                    used_ids.add(hid)
-                    subs.append((hid, heading))
-                    out.append(f'<h3 id="{hid}" tabindex="-1">{text(heading)}</h3>')
+                attr = "" if hid in used_ids else f' id="{hid}" tabindex="-1"'
+                used_ids.add(hid)
+                out.append(f'<h3{attr}>{text(heading)}</h3>')
             last_heading = heading or last_heading
             relation = (f'<span class="relation">{RELATION[item["relation"]]}</span>'
                         if "relation" in item else "")
@@ -321,7 +438,7 @@ def render_case(record) -> str:
 
     # Reading order decides the footnote numbers: lead, timeline, sections, references.
     if record.get("lead"):
-        lead = '<div class="lead">' + paragraphs("lead", [], "lead") + "</div>"
+        lead = '<div class="lead">' + paragraphs("lead", "lead") + "</div>"
     else:
         lead = f'<div class="lead"><p>{text(record["summary"])}</p></div>'
 
@@ -329,87 +446,63 @@ def render_case(record) -> str:
     for entry in record.get("timeline") or []:
         for source_id in entry["sourceIds"]:
             notes.number(source_id)
-    if timeline:
-        toc.append(("timeline", "Timeline", []))
 
+    bar = [("timeline", "Timeline")] if timeline else []
     sections = []
     for sid, title, key, subtitle in SECTIONS:
         if not record.get(key):
             continue
-        subs: list[tuple[str, str]] = []
-        body = paragraphs(key, subs, sid)
+        body = paragraphs(key, sid)
         if key == "general" and record.get("uncertainty"):
-            subs.append(("uncertainty", "What remains uncertain"))
             body += ('<h3 id="uncertainty" tabindex="-1">What remains uncertain</h3>'
-                     + paragraphs("uncertainty", [], "uncertainty"))
+                     + paragraphs("uncertainty", "uncertainty"))
         if key == "research":
             if record.get("pathways"):
-                subs.append(("pathways", "Where to start"))
-                body += ('<h3 id="pathways" class="pathways-h" tabindex="-1">Where to start if you '
-                         'want to work on this</h3>' + paragraphs("pathways", [], "pathways"))
+                body += ('<div class="pathways" id="pathways" tabindex="-1"><h3>Where to start if you '
+                         'want to work on this</h3>' + paragraphs("pathways", "pathways") + "</div>")
             date = record.get("evidenceUpdatedOn") or record.get("reviewedOn")
             if date:
                 body += f'<p class="updated">Evidence updated {escape(date)}</p>'
-        toc.append((sid, title, subs))
+        short = {"relevance": "Why it matters", "verification": "Verification"}.get(sid, title)
+        bar.append((sid, short))
         sections.append(f'<section id="{sid}" class="sec" tabindex="-1"><h2>{escape(title)}</h2>'
                         f'<p class="subtitle">{escape(subtitle)}</p>{body}</section>')
-
-    references = ('<section id="sources" class="sec" tabindex="-1"><h2>References</h2>'
+    bar.append(("sources", "Sources"))
+    references = ('<section id="sources" class="sec" tabindex="-1"><h2>Sources</h2>'
+                  '<p class="subtitle">Every source cited above, numbered in reading order</p>'
                   f'{notes.reference_list()}</section>')
-    toc.append(("sources", "References", []))
 
-    # Contents sidebar
-    toc_items = ['<li><a href="#top">(Top)</a></li>']
-    for sid, title, subs in toc:
-        sub = ("<ol>" + "".join(f'<li><a href="#{hid}">{text(name)}</a></li>' for hid, name in subs)
-               + "</ol>") if subs else ""
-        toc_items.append(f'<li><a href="#{sid}">{escape(title)}</a>{sub}</li>')
-    contents = ('<nav class="toc" aria-label="Contents"><a class="toc-back" href="../../index.html">'
-                '← All incidents</a><details class="toc-box" open><summary>Contents</summary>'
-                f'<ol>{"".join(toc_items)}</ol></details></nav>')
-
-    # Key facts box: only what the record itself states.
-    def row(name, value_html):
-        return f'<div class="kf-row"><dt>{escape(name)}</dt><dd>{value_html}</dd></div>'
-
-    def band(name):
-        return f'<div class="kf-band">{escape(name)}</div>'
-
+    # At a glance: only what the record itself states.
     reviewed = record.get("status") == "reviewed"
     status = (f'Reviewed {escape(record["reviewedOn"])}' if reviewed and record.get("reviewedOn")
               else "Draft, not yet reviewed")
-    facts = [band("Incident"), row("Filed under", text(record["displayDate"]))]
+    glance = []
     if record.get("eventDate"):
-        facts.append(row("Event", text(record["eventDate"])))
+        glance.append(("Event", text(record["eventDate"])))
     if record.get("disclosureDate"):
-        facts.append(row("Disclosed", text(record["disclosureDate"])))
-    facts.append(row("Fields", ", ".join(text(f) for f in record["fields"])))
-    entries = record.get("timeline") or []
-    counts = [(len(record["sources"]), "sources", "#sources")]
-    if entries:
-        counts.append((len(entries), "dated entries", "#timeline"))
-    if record.get("verification"):
-        counts.append((len(record["verification"]), "verification notes", "#verification"))
-    facts.append(band("In the record"))
-    facts += [f'<div class="kf-num"><span>{n}</span><a href="{href}">{escape(what)}</a></div>'
-              for n, what, href in counts]
+        glance.append(("Disclosed", text(record["disclosureDate"])))
+    if not glance:
+        glance.append(("Filed under", text(record["displayDate"])))
+    glance.append(("In the record", f'<a href="#sources">{len(record["sources"])} sources</a>'
+                   + (f', <a href="#timeline">{len(record.get("timeline") or [])} dated entries</a>'
+                      if record.get("timeline") else "")))
+    glance.append(("Status", escape(status)
+                   + (f'<span class="glance-sub">Evidence updated {escape(record["evidenceUpdatedOn"])}</span>'
+                      if record.get("evidenceUpdatedOn") else "")))
     marked = {}
     for value in record.values():
         if isinstance(value, list):
             for item in value:
                 if isinstance(item, dict) and item.get("label") in LABELS:
                     marked[item["label"]] = marked.get(item["label"], 0) + 1
+    marks = ""
     if marked:
-        facts.append(band("Claims marked"))
-        facts += [f'<div class="kf-num"><span>{marked[k]}</span>{label_pill(k)}</div>'
-                  for k in LABELS if k in marked]
-        facts.append(f'<div class="kf-legend">{label_legend()}</div>')
-    facts.append(band("Status"))
-    facts.append(row("Record", escape(status)))
-    if record.get("evidenceUpdatedOn"):
-        facts.append(row("Evidence", f'updated {escape(record["evidenceUpdatedOn"])}'))
-    key_facts = ('<aside class="facts" aria-labelledby="kf-h"><h2 id="kf-h">Key facts</h2>'
-                 f'<dl>{"".join(facts)}</dl></aside>')
+        marks = ('<div class="marks"><span class="marks-h">Claims marked</span>'
+                 + "".join(f'<span class="mark-count">{label_pill(k)}<b>{marked[k]}</b></span>'
+                           for k in LABELS if k in marked)
+                 + label_legend() + "</div>")
+    glance_html = ('<dl class="glance">' + "".join(
+        f'<div><dt>{escape(name)}</dt><dd>{value}</dd></div>' for name, value in glance) + "</dl>")
 
     draft_note = ""
     if not reviewed:
@@ -418,18 +511,29 @@ def render_case(record) -> str:
             f' · {todos} open TODO{"s" if todos != 1 else ""} {todo_mark("unfinished")}'
             if todos else "") + "</span>"
     tags = "".join(f'<span class="tag">{text(f)}</span>' for f in record["fields"])
-    basis = f'<p class="basis">{text(record["dateBasis"])}</p>' if record.get("dateBasis") else ""
+    basis = (f'<details class="basis"><summary>Why this date</summary>'
+             f'<p>{text(record["dateBasis"])}</p></details>' if record.get("dateBasis") else "")
+    nav = "".join(f'<a href="#{sid}">{escape(name)}</a>' for sid, name in bar)
     title = escape(record["title"])
 
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} | MAISSI Incident Database</title><link rel="stylesheet" href="../../assets/case.css">
+<title>{title} | {escape(SITE_NAME)}</title><link rel="stylesheet" href="../../assets/case.css">
 <script defer src="../../assets/case.js"></script></head><body class="case-page">
-<header class="topbar"><a class="brand" href="../../index.html">AI Incident Database <span>/ incidents</span></a></header>
-<div class="case-layout">{contents}
-<main class="article" id="top" tabindex="-1">
-<header class="article-head"><p class="head-meta">{draft_note}<span class="tags">{tags}</span></p>
-<h1>{text(record["title"])}</h1><p class="head-date">{text(record["displayDate"])}</p></header>
-{lead}{key_facts}<div class="article-basis">{basis}</div>{timeline}{"".join(sections)}{references}</main></div>
-<footer class="page-foot"><a href="../../impressum/">Impressum</a> · <a href="../../index.html">All incidents</a></footer>
+{site_header("../../")}
+<main id="main">
+{"" if reviewed else review_notice("This case is a draft. It was written from checked sources, but a person "
+                                   "still has to review its claims and links before it is final.").replace("#method-link", "../../index.html#method")}
+<section class="case-hero"><div class="case-hero-art" aria-hidden="true">{network_svg(seed=sum(map(ord, record["slug"])), nodes=26)}</div><div class="wrap">
+<p class="crumbs"><a href="../../index.html#incidents">Incidents</a> <span aria-hidden="true">/</span> {text(record["displayDate"])}</p>
+<div class="hero-tags">{draft_note}{tags}</div>
+<h1>{text(record["title"])}</h1>
+{lead}{glance_html}{marks}{basis}
+</div></section>
+<nav class="viewbar" aria-label="Sections"><div class="wrap">{nav}</div></nav>
+<div class="wrap case-body">{timeline}{"".join(sections)}{references}</div>
+{next_band("This record links each problem to the research and governance work on it. "
+           "Wherever you are, these are good places to start.")}
+</main>
+{site_footer("../../")}
 </body></html>"""
