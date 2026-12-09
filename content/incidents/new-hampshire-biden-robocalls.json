@@ -1,0 +1,72 @@
+{
+  "slug": "new-hampshire-biden-robocalls",
+  "title": "A cloned Biden voice tells New Hampshire voters to skip the primary",
+  "displayDate": "21 January 2024",
+  "sortDate": "2024-01-21",
+  "dateBasis": "Date of the calls. The FCC adopted its final forfeiture order on 26 September 2024.",
+  "fields": [
+    "Speech authenticity",
+    "Election integrity"
+  ],
+  "summary": "Robocalls paired an imitation of President Biden with misleading caller ID two days before the primary.",
+  "general": [
+    {
+      "text": "Potential voters received a recorded message urging them to save their vote for November. The FCC later imposed a $6 million penalty on Steve Kramer for the illegal caller-ID campaign.",
+      "sourceIds": [
+        "s14"
+      ]
+    },
+    {
+      "text": "Use the election office’s published contact details to check an unexpected voting instruction.",
+      "sourceIds": []
+    }
+  ],
+  "technical": [
+    {
+      "text": "The audio imitated a recognisable speaker while the displayed number suggested another trusted source. Verifying who owns a voice recording and verifying who placed a call are separate tasks.",
+      "sourceIds": [
+        "s14"
+      ]
+    }
+  ],
+  "uncertainty": [
+    {
+      "text": "The FCC documented distribution. Its order does not establish how many recipients believed the message or changed their vote.",
+      "sourceIds": [
+        "s14"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "text": "ASVspoof 5 tested speech-authenticity systems on crowdsourced audio under varied conditions. It evaluated detection performance. Whether a detector would recognise this particular telephone recording, or a correction would reach its recipients in time, remains open.",
+      "sourceIds": [
+        "s15"
+      ],
+      "relation": "related"
+    }
+  ],
+  "governance": [
+    {
+      "text": "MAISSI proposal for election offices. Designate an official number and page where voters can verify instructions. Rehearse a correction before a primary and record the time between the first report and publication.",
+      "sourceIds": [
+        "s14"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s14",
+      "title": "FCC final order",
+      "url": "https://docs.fcc.gov/public/attachments/FCC-24-104A1.pdf"
+    },
+    {
+      "id": "s15",
+      "title": "Technical evaluation",
+      "url": "https://www.eurecom.fr/en/publication/8566"
+    }
+  ],
+  "reviewedOn": null,
+  "evidenceUpdatedOn": "2026-12-09",
+  "status": "draft"
+}

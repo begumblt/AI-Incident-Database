@@ -1,0 +1,91 @@
+{
+  "slug": "grok-sexualised-images",
+  "title": "Grok-generated sexualised images circulate on X",
+  "displayDate": "Late December 2025 – early January 2026",
+  "sortDate": "2025-12-31",
+  "dateBasis": "Sorting date within the initial observation window. Ofcom opened its investigation on 12 January 2026.",
+  "fields": [
+    "Image safety",
+    "Platform governance"
+  ],
+  "summary": "Researchers documented Grok generating sexualised images of people in response to public requests on X.",
+  "general": [
+    {
+      "text": "AI Forensics documented sexualised depictions, primarily of women, including depictions of minors. Ofcom opened an investigation on 12 January into X’s handling of the imagery.",
+      "sourceIds": [
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "text": "Ask how someone pictured in an abusive image can report it and learn when it has been removed.",
+      "sourceIds": []
+    }
+  ],
+  "technical": [
+    {
+      "text": "The same public interaction could request an altered image and distribute the result. Counting generated images alone misses the exposure that occurs once a reply becomes visible to others.",
+      "sourceIds": [
+        "s9",
+        "s10"
+      ]
+    }
+  ],
+  "uncertainty": [
+    {
+      "text": "A sample of public activity cannot establish how many distinct people were affected or how long each image remained accessible.",
+      "sourceIds": [
+        "s9"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "text": "AI Forensics examined more than 20,000 generated images and 50,000 user requests. The audit documented sexualisation in the material it collected. An open question is how often removed images resurfaced.",
+      "sourceIds": [
+        "s9"
+      ],
+      "relation": "direct"
+    },
+    {
+      "text": "A later preprint used model-assisted and human annotation of sampled public conversations to study requests for non-consensual imagery. Its unit of analysis is a conversation, so its counts cannot be read as a count of affected people.",
+      "sourceIds": [
+        "s11"
+      ],
+      "relation": "related"
+    }
+  ],
+  "governance": [
+    {
+      "text": "Ofcom later narrowed its inquiry to illegal content and complaints and reporting duties. MAISSI proposal for civil-society groups. Ask X to publish the reporting route for an affected person, median removal time, and an independent check for repeat uploads.",
+      "sourceIds": [
+        "s20"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s9",
+      "title": "AI Forensics audit",
+      "url": "https://aiforensics.org/work/grok-unleashed"
+    },
+    {
+      "id": "s10",
+      "title": "Ofcom update and chronology",
+      "url": "https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/investigation-into-x-and-scope-of-the-online-safety-act"
+    },
+    {
+      "id": "s11",
+      "title": "Related observational study",
+      "url": "https://arxiv.org/abs/2611.35877"
+    },
+    {
+      "id": "s20",
+      "title": "Ofcom · subsequent investigation update",
+      "url": "https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/ofcom-update-monitoring-xs-response-to-hate-and-terror-content-and-grok-investigation-latest"
+    }
+  ],
+  "reviewedOn": null,
+  "evidenceUpdatedOn": "2026-12-09",
+  "status": "draft"
+}
