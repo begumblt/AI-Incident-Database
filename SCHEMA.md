@@ -7,7 +7,7 @@ One JSON file per incident: `content/incidents/<slug>.json`. The file name must 
 ```
 slug, title, displayDate, sortDate, dateBasis, fields[], summary, lead[],
 general[], uncertainty[], technical[], research[], governance[],
-timeline[], sources[], reviewedOn, status
+timeline[], sources[], reviewedOn, evidenceUpdatedOn, status
 ```
 
 ## Fields
@@ -30,6 +30,7 @@ timeline[], sources[], reviewedOn, status
 | `timeline` | timeline entry[] | Optional. The incident's key dates, drawn as a vertical line on the case page. Include an entry on `sortDate`; it is highlighted. Missing or empty gives a warning. |
 | `sources` | source[] | |
 | `reviewedOn` | `null` or `YYYY-MM-DD` | Required once `status` is `reviewed`. |
+| `evidenceUpdatedOn` | `null` or `YYYY-MM-DD` | Optional. When the research evidence was last checked; shown as "Evidence updated" under Current technical research. Without it, `reviewedOn` is shown. |
 | `status` | `"draft"` or `"reviewed"` | Only `reviewed` records are published. A reviewer sets it after checking claims and links. |
 
 ### Shapes
@@ -74,9 +75,12 @@ def render_case(record: dict) -> str:  # complete HTML document
 
 ## Branches
 
-- `case-pages` and `timeline-build` are merged into `main`; both carry the same generator and case-page renderer.
-- Case-page work (`case_page.py`, `case.css`, `case.js`) belongs on `case-pages`; generator, timeline page, checks and previews on `timeline-build`.
-- Only regenerate and commit `docs/` on `main` at integration, to avoid conflicts in generated files.
+- `main`: the release. `content` and `timeline-build` are merged into it; it is checked out only temporarily, for a merge or a release build.
+- `content`: records, research notes and reports (content session).
+- `timeline-build`: generator, record format, case-page renderer and styles, timeline page, checks and previews (site session). Case pages use the site style.
+- `theme`: `main` with Begüm's case-page theme in `case.css` (teal palette, Georgia headings, her layout), for previewing the whole site in it.
+- `case-pages`: Begüm's original branch, merged into `main`; kept on GitHub as history.
+- Only regenerate and commit `docs/` on `main`, to avoid conflicts in generated files.
 
 ## Commands
 
