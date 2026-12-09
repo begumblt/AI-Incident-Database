@@ -48,3 +48,17 @@ section { max-width: 70ch; overflow-wrap: anywhere; }
   .tablist [role="tab"][aria-selected="true"] { border-color: Highlight; }
   .todo { border-color: CanvasText; }
 }
+
+/* Cited opening under the title (record field `lead`). */
+.lead p { margin: .5em 0; font-size: 1.25rem; }
+.lead small { font-size: .8rem; }
+
+/* Incident timeline (incident-timeline.css from timeline-build), in this page's palette. */
+.incident-timeline {
+  --bg: #fbfaf6; --border: #adbfba; --accent: #005e57; --muted: #4f6764;
+  margin: 2rem 0 1rem;
+}
+.itl-cite { display: inline; margin: 0; font-size: .8rem; }
+
+footer { max-width: 52rem; margin: 0 auto; padding: 1rem clamp(1rem, 5vw, 4rem) 3rem;
+  border-top: 1px solid #adbfba; font-size: .9rem; color: #4f6764; }

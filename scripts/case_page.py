@@ -3,6 +3,11 @@ import re
 from html import escape
 from urllib.parse import urlsplit
 
+try:  # scripts/incident_timeline.py comes from timeline-build; without it, no timeline
+    from incident_timeline import render_incident_timeline
+except ImportError:
+    render_incident_timeline = None
+
 
 # (anchor id, heading, subtitle)
 GENERAL = ("general", "What happened", None)
@@ -79,7 +84,25 @@ def render_case(record) -> str:
         sub = f'<p class="subtitle">{escape(subtitle)}</p>' if subtitle else ""
         return f'<section id="{key}" tabindex="-1"><h2>{escape(title)}</h2>{sub}{body}</section>'
 
-    nav = "".join(f'<a href="#{key}">{escape(title)}</a>' for key, title, _ in SECTIONS)
+    # The incident's key dates on a vertical line (record field `timeline`).
+    timeline = ""
+    if render_incident_timeline and record.get("timeline"):
+        timeline = render_incident_timeline(
+            record, cite=lambda ids: (' <small class="itl-cite">'
+                                      + " · ".join(citation(i) for i in ids) + "</small>")
+            if ids else "")
+    timeline_css = ('<link rel="stylesheet" href="../../assets/incident-timeline.css">'
+                    if timeline else "")
+
+    # The opening under the title: the cited `lead` if present, otherwise `summary`.
+    if record.get("lead"):
+        opening = '<div class="lead">' + "".join(paragraph(item) for item in record["lead"]) + "</div>"
+    else:
+        opening = f'<p class="summary">{text(record["summary"])}</p>'
+
+    nav = "".join(f'<a href="#{key}">{escape(title)}</a>'
+                  for key, title in ((("timeline", "Timeline"),) if timeline else ())
+                  + tuple((key, title) for key, title, _ in SECTIONS))
     tabs = "".join(
         f'<div class="tab-panel" id="{panel_id}" data-tab="{escape(label)}">'
         + "".join(section(*sec) for sec in secs) + "</div>"
@@ -96,10 +119,12 @@ def render_case(record) -> str:
     fields = " · ".join(map(text, record["fields"]))
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} | MAISSI Incident Database</title><link rel="stylesheet" href="../../assets/case.css">
+<title>{title} | MAISSI Incident Database</title>{timeline_css}<link rel="stylesheet" href="../../assets/case.css">
 <script defer src="../../assets/case.js"></script></head><body><main>
 <a href="../../index.html">← Incident timeline</a><header>{draft_note}<p>{text(record["displayDate"])}</p>
-<h1>{text(record["title"])}</h1><p class="summary">{text(record["summary"])}</p>
+<h1>{text(record["title"])}</h1>{opening}
 <p>{fields}</p><small>{text(record["dateBasis"])}</small></header>
-<nav aria-label="Case sections">{nav}</nav>{section(*GENERAL)}
-<div class="case-tabs" data-case-tabs="Case details">{tabs}</div></main></body></html>"""
+<nav aria-label="Case sections">{nav}</nav>{timeline}{section(*GENERAL)}
+<div class="case-tabs" data-case-tabs="Case details">{tabs}</div></main>
+<footer><a href="../../impressum/">Impressum</a> · <a href="../../index.html">All incidents</a></footer>
+</body></html>"""
