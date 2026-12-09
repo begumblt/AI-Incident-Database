@@ -23,7 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from incident_timeline import (  # noqa: E402
     STYLESHEET as TIMELINE_CSS, render_incident_timeline, validate_timeline)
-from text_marks import count_todos, text as tx  # noqa: E402  (escape + mark TODO)
+from text_marks import text as tx  # noqa: E402  (escape + mark TODO)
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT_DIR = ROOT / "content" / "incidents"
@@ -364,24 +364,12 @@ def render_impressum(site: dict) -> str:
                 "../", ["timeline.css"], [])
 
 
-SECTION_SUBTITLES = {
-    "technical": "Why it happened",
-    "research": "What research has found",
-    "governance": "What can be done",
-}
 SECTION_TITLES = {
     "general": "What happened",
-    "technical": "Technical analysis",
+    "technical": "Technical impact",
     "research": "Current technical research",
     "governance": "Advocacy & governance",
 }
-
-
-# Tabs under What happened: (panel id, tab label, sections in the panel).
-CASE_TABS = (
-    ("panel-technical", "Technical", ("technical", "research")),
-    ("panel-governance", "Advocacy & governance", ("governance",)),
-)
 
 
 def _fallback_render_case(record: dict) -> str:
@@ -394,63 +382,45 @@ def _fallback_render_case(record: dict) -> str:
     def para(p: dict) -> str:
         rel = (f'<span class="relation">{e(RELATIONS[p["relation"]])}</span> '
                if "relation" in p else "")
-        return f'<p>{rel}{tx(p["text"])}{cites(p["sourceIds"])}</p>'
+        return f'<p>{rel}{e(p["text"])}{cites(p["sourceIds"])}</p>'
 
-    todos = count_todos(record) if record.get("status") != PUBLISHED_STATUS else 0
-    draft_note = (f'<p class="draft-note">Draft · {todos} open TODO{"s" if todos != 1 else ""}'
-                  ' <span class="todo-key"><mark class="todo"><span class="todo-tag">TODO</span>'
-                  ' unfinished</mark></span></p>' if todos else
-                  '<p class="draft-note">Draft</p>' if record.get("status") != PUBLISHED_STATUS else "")
     out = ['<nav class="crumbs"><a href="../../">← All incidents</a></nav>',
-           '<main class="case"><header>', draft_note,
-           f'<p class="case-date">{tx(record["displayDate"])}</p>',
-           f'<h1>{tx(record["title"])}</h1>',
+           '<main class="case"><header>',
+           f'<p class="case-date">{e(record["displayDate"])}</p>',
+           f'<h1>{e(record["title"])}</h1>',
            *([f'<div class="case-lead">{"".join(para(x) for x in record["lead"])}</div>']
-             if record.get("lead") else [f'<p class="case-summary">{tx(record["summary"])}</p>']),
-           f'<p class="case-fields">{tx(" · ".join(record["fields"]))}</p>']
+             if record.get("lead") else [f'<p class="case-summary">{e(record["summary"])}</p>']),
+           f'<p class="case-fields">{e(" · ".join(record["fields"]))}</p>']
     if record.get("dateBasis"):
-        out.append(f'<p class="date-note">{tx(record["dateBasis"])}</p>')
+        out.append(f'<p class="date-note">{e(record["dateBasis"])}</p>')
     timeline = render_incident_timeline(record)
     toc = ([("timeline", "Timeline")] if timeline else []) + \
         [(s, SECTION_TITLES[s]) for s in SECTION_IDS]
     out.append('<nav class="toc">' + " · ".join(
         f'<a href="#{s}">{e(t)}</a>' for s, t in toc) + "</nav></header>")
     out.append(timeline)
-
-    def section(sec: str) -> str:
-        body = [f'<section id="{sec}"><h2>{e(SECTION_TITLES[sec])}</h2>']
-        if sec in SECTION_SUBTITLES:
-            body.append(f'<p class="section-subtitle">{e(SECTION_SUBTITLES[sec])}</p>')
-        body.extend(para(p) for p in record[sec])
+    for sec in SECTION_IDS:
+        out.append(f'<section id="{sec}"><h2>{e(SECTION_TITLES[sec])}</h2>')
+        out.extend(para(p) for p in record[sec])
         if sec == "general":
             if record.get("uncertainty"):
-                body.append('<h3>What is still uncertain</h3>')
-                body.extend(para(p) for p in record["uncertainty"])
+                out.append('<h3>What is still uncertain</h3>')
+                out.extend(para(p) for p in record["uncertainty"])
+            out.append('<p class="action"><a href="#governance">What can be done → '
+                       'Advocacy &amp; governance</a></p>')
         if sec == "research" and record.get("reviewedOn"):
-            body.append(f'<p class="reviewed">Last reviewed {e(record["reviewedOn"])}</p>')
-        body.append("</section>")
-        return "".join(body)
-
-    out.append(section("general"))
-    # Below What happened, the other sections sit in tabs (assets/case-tabs.js).
-    # Without JavaScript they stay stacked sections.
-    out.append(f'<div class="case-tabs" data-case-tabs="Case details">')
-    for panel_id, label, secs in CASE_TABS:
-        out.append(f'<div class="case-tab-panel" id="{panel_id}" data-tab="{e(label)}">'
-                   + "".join(section(sec) for sec in secs) + "</div>")
-    out.append("</div>")
+            out.append(f'<p class="reviewed">Last reviewed {e(record["reviewedOn"])}</p>')
+        out.append("</section>")
     out.append('<section id="sources"><h2>Sources</h2><ol>')
     for s in record["sources"]:
         url = s["url"]
-        link = (f'<a href="{e(url)}" rel="noopener">{tx(s["title"])}</a>'
-                if url != PLACEHOLDER else
-                f'{tx(s["title"])} <mark class="todo"><span class="todo-tag">TODO</span>'
-                ' link not checked yet</mark>')
+        link = (f'<a href="{e(url)}" rel="noopener">{e(s["title"])}</a>'
+                if url != PLACEHOLDER else f'{e(s["title"])} <em>(URL pending)</em>')
         out.append(f'<li id="src-{e(s["id"])}">{link}</li>')
     out.append("</ol></section></main>")
     return page(record["title"], "\n".join(out), "../../",
-                ["timeline.css", TIMELINE_CSS, "case-tabs.css"] + optional_assets("case.css"),
-                ["case-tabs.js"] + optional_assets("case.js"))
+                ["timeline.css", TIMELINE_CSS] + optional_assets("case.css"),
+                optional_assets("case.js"))
 
 
 def get_case_renderer():
