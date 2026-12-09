@@ -1,27 +1,27 @@
-/* Overview in the Munich AI Safety style: hero with the network drawing, figures,
-   filters, incidents on a vertical year timeline, how we check, and the dark band.
+/* Faultwake overview: a dark hero with the radar drawing, figures, filters, incidents
+   on a vertical year timeline, how we check, and the dark band.
    case.css brings the base, the labels, tags and the band. */
 @import url("case.css");
 
 /* Hero */
 .hero { padding: var(--space-8) 0 var(--space-8); overflow: hidden; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-6); align-items: center; }
-.hero-kicker { margin: 0 0 var(--space-2); font-weight: 600; color: var(--accent); }
+.hero-kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 var(--space-3); font: 500 .8rem/1.6 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.hero-kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal) 25%, transparent); }
 .hero h1 { max-width: 18ch; }
 .hero .intro { font-size: var(--fs-body); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: var(--space-4) 0 0; }
-.hero-art { position: relative; aspect-ratio: 56 / 44; }
+.hero-art { position: relative; aspect-ratio: 1; max-width: 460px; width: 100%; justify-self: end; }
 @media (max-width: 860px) {
   .hero { padding: var(--space-6) 0 var(--space-4); }
   .hero-grid { grid-template-columns: 1fr; gap: var(--space-3); }
-  .hero-art { order: -1; aspect-ratio: auto; height: 150px; }
-  .net { opacity: .6; }
+  .hero-art { order: -1; height: 170px; width: 170px; justify-self: start; }
 }
 
 /* Figures */
 .figures { padding: var(--space-6) 0; background: var(--surface); border-block: 1px solid var(--border); }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin: 0; }
-.stat { font: 600 var(--fs-stat)/var(--lh-stat) var(--font-display); letter-spacing: -.02em; color: var(--text); font-variant-numeric: tabular-nums; }
+.stat { font: 700 var(--fs-stat)/var(--lh-stat) var(--font-display); letter-spacing: -.04em; color: var(--text); font-variant-numeric: tabular-nums; }
 .stats dd { margin: 4px 0 0; color: var(--muted); font-size: .95rem; line-height: 1.5; }
 .stats dd b { display: block; color: var(--text); }
 .draft-line { margin: var(--space-3) 0 0; font-size: .9rem; color: var(--muted); }
@@ -70,16 +70,16 @@ html:not(.js) .filters { display: none; }
 .year-h {
   position: sticky; top: calc(var(--header-height) + 8px); z-index: 2;
   margin: 0 0 var(--space-3) -11rem; width: 8rem; text-align: right;
-  font: 600 var(--fs-stat)/1 var(--font-display); letter-spacing: -.02em; color: var(--accent);
+  font: 700 var(--fs-stat)/1 var(--font-display); letter-spacing: -.04em; color: var(--text);
 }
 .incs { list-style: none; margin: -3.4rem 0 var(--space-6); padding: 0; display: grid; gap: var(--space-3); }
 .inc { position: relative; }
 .inc[hidden] { display: none; }
 .inc::before {
   content: ""; position: absolute; left: calc(-2rem - 7px); top: 1.6rem;
-  width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 4px solid var(--accent); box-sizing: border-box;
+  width: 16px; height: 16px; border-radius: 50%; background: var(--signal); border: 4px solid var(--ink); box-sizing: border-box;
 }
-.inc-when { margin: 0 0 6px; font-weight: 600; color: var(--muted); font-size: .95rem; }
+.inc-when { margin: 0 0 6px; font: 500 .85rem/1.6 var(--font-mono); color: var(--muted); }
 .inc-card {
   padding: var(--space-3) var(--space-4); background: var(--paper);
   border: 1px solid var(--border); border-radius: var(--radius-md);
@@ -125,7 +125,7 @@ html:not(.js) .filters { display: none; }
 @media (max-width: 520px) { .method-grid { grid-template-columns: 1fr; } }
 
 /* About page */
-.hero-kicker a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.hero-kicker a { color: var(--text); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .about-hero { padding: var(--space-8) 0 var(--space-6); background: var(--surface); border-bottom: 1px solid var(--border); }
 .about-hero h1 { max-width: 20ch; }
 .about-hero .intro { margin-top: var(--space-3); font-size: var(--fs-body); }

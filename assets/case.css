@@ -1,12 +1,12 @@
-/* Incident pages, and the marks they share with the overview, in the Munich AI Safety
-   style (tokens.css, timeline.css). Shared marks: verification labels, kind labels,
+/* Faultwake incident pages, and the marks they share with the overview
+   (tokens.css, timeline.css). Shared marks: verification labels, kind labels,
    the dated timeline, tags, TODO marks, the "work on this" band. Page layout is
    scoped to body.case-page. */
 @import url("timeline.css");
 
 :root {
   /* One colour per kind of dated entry: its label and its dot. */
-  --k-event: #1747c2;
+  --k-event: #1d4f91;
   --k-disclosure: #a2570f;
   --k-response: #17703c;
   --k-research: #6a3fc8;
@@ -36,7 +36,7 @@
 }
 .vlabel-established { background: #def2e4; color: #145a2e; }
 .vlabel-reported    { background: #fbecc9; color: #6b4300; }
-.vlabel-inferred    { background: var(--accent-soft); color: #12379a; }
+.vlabel-inferred    { background: var(--accent-soft); color: #173f75; }
 .vlabel-unverified  { background: var(--paper); color: #8a1f1f; border: 1px dashed #c98f8f; }
 .legend { font-size: .88rem; color: var(--muted); }
 .legend summary { cursor: pointer; color: var(--accent); font-weight: 600; width: fit-content; }
@@ -74,9 +74,9 @@
   width: 12px; height: 12px; border-radius: 50%; transform: translate(-50%, -50%);
   background: var(--paper); border: 3px solid var(--dot); box-sizing: border-box;
 }
-.tle-anchor::after { width: 18px; height: 18px; background: var(--dot); border: 4px solid var(--paper); box-shadow: 0 0 0 2px var(--dot); }
+.tle-anchor::after { width: 18px; height: 18px; background: var(--signal); border: 4px solid var(--paper); box-shadow: 0 0 0 2px var(--ink); }
 .tle-plain::after { border-color: var(--muted); border-width: 2px; }
-.tle-date { justify-self: end; text-align: right; font: 600 .9rem/1.6 var(--font-text); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tle-date { justify-self: end; text-align: right; font: 500 .82rem/1.75 var(--font-mono); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .tle-date span { display: block; font-weight: 400; font-size: .8rem; }
 .tle-anchor .tle-date { color: var(--text); }
 .tle-body { font-size: 1rem; line-height: 1.6; }
@@ -113,18 +113,24 @@ a.tle-domain:hover { color: var(--accent); text-decoration: underline; }
 
 /* ---------------------------------------------------------------- incident page */
 
-/* Network drawing: the motif of munichaisafety.com's hero; faint behind the incident hero. */
-.net { position: absolute; inset: 0; width: 100%; height: 100%; }
-.net-lines line { stroke: var(--accent); stroke-width: 1.2; opacity: .28; }
-.net-dots circle { fill: var(--accent); opacity: .55; }
-.net-dots .pulse { opacity: .9; transform-box: fill-box; transform-origin: center; animation: pulse 20s ease-in-out infinite; }
-@keyframes pulse { 0%, 100% { transform: scale(1); } 8% { transform: scale(1.9); } 16% { transform: scale(1); } }
+/* Radar drawing (radar_svg in case_page.py): range rings, a slow sweep, blips, a fault line. */
+.radar { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.radar-face { fill: var(--surface); }
+.radar-grid { fill: none; stroke: var(--steel); stroke-width: 1; opacity: .35; }
+.radar-sweep { animation: radar-turn 14s linear infinite; }
+.radar-needle { stroke: var(--signal); stroke-width: 1.5; opacity: .8; }
+.radar-fault { fill: none; stroke: var(--steel); stroke-width: 1.5; stroke-linejoin: round; opacity: .7; }
+.radar-blips circle { fill: var(--signal); opacity: .8; }
+.radar-blips .blip-on { opacity: 1; transform-box: fill-box; transform-origin: center; animation: blip 12s ease-in-out infinite; }
+.radar-core { fill: var(--signal); }
+@keyframes radar-turn { to { transform: rotate(360deg); } }
+@keyframes blip { 0%, 100% { transform: scale(1); } 6% { transform: scale(2); } 12% { transform: scale(1); } }
 .case-hero { position: relative; overflow: hidden; padding: var(--space-8) 0 var(--space-6); background: var(--surface); border-bottom: 1px solid var(--border); }
 .case-hero > .wrap { position: relative; }
-.case-hero-art { position: absolute; top: 0; right: max(0px, calc((100vw - 1200px) / 2 - 40px)); width: min(42vw, 560px); aspect-ratio: 56 / 44; opacity: .45; pointer-events: none;
+.case-hero-art { position: absolute; top: 24px; right: max(-60px, calc((100vw - 1200px) / 2 - 60px)); width: min(38vw, 440px); aspect-ratio: 1; opacity: .5; pointer-events: none;
   -webkit-mask-image: linear-gradient(to left, #000 40%, transparent); mask-image: linear-gradient(to left, #000 40%, transparent); }
 @media (max-width: 960px) { .case-hero-art { display: none; } }
-.crumbs { margin: 0 0 var(--space-3); font-size: .92rem; color: var(--muted); }
+.crumbs { margin: 0 0 var(--space-3); font: 500 .82rem/1.6 var(--font-mono); color: var(--muted); }
 .crumbs a { font-weight: 600; text-decoration: none; }
 .crumbs a:hover { text-decoration: underline; }
 .hero-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--space-2); }
@@ -207,7 +213,8 @@ a.tle-domain:hover { color: var(--accent); text-decoration: underline; }
 .next-credit a { color: inherit; }
 
 /* "Waiting for human review" bar under the header, on drafts only. */
-.review-notice { background: #fdf3e1; border-bottom: 1px solid #ecd3a3; color: #5a3a06; }
-.review-notice p { margin: 0; padding: 12px 0; font-size: .95rem; line-height: 1.5; }
+.review-notice { background: var(--signal-soft); border-bottom: 1px solid color-mix(in srgb, var(--signal) 45%, transparent); color: #4a2f00; }
+.review-notice p { position: relative; margin: 0; padding: 12px 0 12px 22px; font-size: .95rem; line-height: 1.5; }
+.review-notice p::before { content: ""; position: absolute; left: 2px; top: 1.15em; width: 9px; height: 9px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 3px color-mix(in srgb, var(--signal) 30%, transparent); }
 .review-notice a { color: inherit; font-weight: 600; }
 [data-theme="dark"] .review-notice { background: #3a2a0c; border-color: #6b4c14; color: #f6dfb0; }

@@ -1,3 +1,3 @@
 # Faultwake: temporary preview site
 
-Built files only, for GitHub Pages. Generated with `python3 scripts/draft_build.py` from commit 4fbdc82 of `claude/project-thread-3xjxs3`. It includes all 12 draft cases, each labelled "Soon to be human reviewed". Don't edit by hand: rebuild from the source branch and replace the files.
+Built files only, for GitHub Pages. Generated with `python3 scripts/draft_build.py` from commit 4690db3 of `claude/project-thread-3xjxs3`. It includes all 12 draft cases, each labelled "Soon to be human reviewed". Don't edit by hand: rebuild from the source branch and replace the files.
