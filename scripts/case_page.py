@@ -89,9 +89,10 @@ def wave_svg(seed: int = 7, quiet: bool = False) -> str:
     rnd = random.Random(seed)
     base, w = 120, 1440
     scale = .5 if quiet else 1.0
-    # (centre x, height, half width) of each rise; the tallest echoes the logo's peak.
-    rises = [(150, 10, 60), (330, 20, 80), (560, 92, 90), (760, 14, 70),
-             (960, 54, 80), (1150, 12, 60), (1320, 30, 70)]
+    # (centre x, height, half width) of each rise. Like the logo, the signal builds from
+    # small bumps to its tallest peak at the end: the catastrophic case.
+    rises = [(150, 8, 60), (330, 18, 80), (530, 30, 80), (720, 20, 70),
+             (900, 48, 80), (1080, 36, 70), (1355, 100, 75)]
     d = f"M0 {base}"
     dot_y = base
     for k, (cx, h, half) in enumerate(rises):
@@ -103,15 +104,14 @@ def wave_svg(seed: int = 7, quiet: bool = False) -> str:
               f" C{cx + half * .35:.0f} {base - h:.0f} {x1 - half * .45:.0f} {base} {x1:.0f} {base}")
     d += f" L{w} {base}"
     g = _uid("wave-grad")
-    return (f'<svg class="wave" viewBox="0 0 {w} 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">'
+    return (f'<svg class="wave" viewBox="0 0 {w} 150" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">'
             f'<defs><linearGradient id="{g}" x1="0" y1="0" x2="{w}" y2="0" gradientUnits="userSpaceOnUse">'
-            '<stop offset="0" style="stop-color:var(--text);stop-opacity:.3"/>'
-            '<stop offset=".2" style="stop-color:var(--text);stop-opacity:.5"/>'
-            '<stop offset=".39" style="stop-color:var(--signal)"/>'
-            '<stop offset=".52" style="stop-color:var(--text);stop-opacity:.5"/>'
-            '<stop offset=".67" style="stop-color:var(--signal);stop-opacity:.7"/>'
-            '<stop offset=".8" style="stop-color:var(--text);stop-opacity:.4"/>'
-            '<stop offset="1" style="stop-color:var(--text);stop-opacity:.2"/></linearGradient></defs>'
+            '<stop offset="0" style="stop-color:var(--text);stop-opacity:.25"/>'
+            '<stop offset=".3" style="stop-color:var(--text);stop-opacity:.45"/>'
+            '<stop offset=".6" style="stop-color:var(--signal);stop-opacity:.55"/>'
+            '<stop offset=".94" style="stop-color:var(--signal)"/>'
+            '<stop offset=".985" style="stop-color:var(--signal);stop-opacity:.7"/>'
+            '<stop offset="1" style="stop-color:var(--text);stop-opacity:.25"/></linearGradient></defs>'
             f'<path class="wave-line" d="{d}" style="stroke:url(#{g})"/>'
             f'<path class="wave-pulse" d="{d}" pathLength="1000"/>'
             f'<circle class="wave-halo" cx="330" cy="{dot_y:.0f}" r="11"/>'
