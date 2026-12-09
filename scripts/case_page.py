@@ -97,7 +97,7 @@ def wave_svg(seed: int = 7, quiet: bool = False, tall: bool = False) -> str:
     rises = [(150, 8, 60), (330, 18, 80), (530, 30, 80), (720, 20, 70),
              (900, 48, 80), (1080, 36, 70), (1355, 100, 75)]
     d = f"M0 {base}"
-    dot_y = base
+    dot_y = narrow_y = base
     for k, (cx, h, half) in enumerate(rises):
         h *= scale * rnd.uniform(.85, 1.15)
         if tall and k == len(rises) - 2:
@@ -108,6 +108,8 @@ def wave_svg(seed: int = 7, quiet: bool = False, tall: bool = False) -> str:
             h, cx, half = base - 28, 1322, 112   # wider, so the tall peak keeps the logo's shape
         if k == 1:
             dot_y = base - h
+        if tall and k == len(rises) - 3:
+            narrow_y = base - h
         x0, x1 = cx - half, cx + half
         d += (f" L{x0:.0f} {base} C{x0 + half * .45:.0f} {base} {cx - half * .35:.0f} {base - h:.0f} {cx} {base - h:.0f}"
               f" C{cx + half * .35:.0f} {base - h:.0f} {x1 - half * .45:.0f} {base} {x1:.0f} {base}")
@@ -123,8 +125,21 @@ def wave_svg(seed: int = 7, quiet: bool = False, tall: bool = False) -> str:
             '<stop offset="1" style="stop-color:var(--text);stop-opacity:.25"/></linearGradient></defs>'
             f'<path class="wave-line" d="{d}" style="stroke:url(#{g})"/>'
             f'<path class="wave-pulse" d="{d}" pathLength="1000"/>'
-            f'<circle class="wave-halo" cx="330" cy="{dot_y:.0f}" r="11"/>'
-            f'<circle class="wave-dot" cx="330" cy="{dot_y:.0f}" r="4.5"/></svg>')
+            + (here_marker(330, dot_y, 14, "wave-here wave-here-wide", label_dx=-24) +
+               here_marker(900, narrow_y, 21, "wave-here wave-here-narrow", label_dx=-100) if tall else
+               f'<circle class="wave-halo" cx="330" cy="{dot_y:.0f}" r="11"/>'
+               f'<circle class="wave-dot" cx="330" cy="{dot_y:.0f}" r="4.5"/>')
+            + '</svg>')
+
+
+def here_marker(x: float, y: float, size: float, cls: str, label_dx: float = 0) -> str:
+    """The glowing dot on the wave, labelled "We might be here": today sits early on the
+    signal, ahead of the catastrophic peak. The overview shows one marker per screen size."""
+    k = size / 14
+    return (f'<g class="{cls}"><line class="wave-leader" x1="{x}" y1="{y - 9 * k:.0f}" x2="{x}" y2="{y - 34 * k:.0f}"/>'
+            f'<text class="wave-label" x="{x + label_dx}" y="{y - 42 * k:.0f}" text-anchor="{"start" if label_dx else "middle"}" style="font-size:{size}px">We might be here</text>'
+            f'<circle class="wave-halo" cx="{x}" cy="{y:.0f}" r="{11 * k:.1f}"/>'
+            f'<circle class="wave-dot" cx="{x}" cy="{y:.0f}" r="{4.5 * k:.1f}"/></g>')
 
 
 def head_extras(prefix: str = "") -> str:
