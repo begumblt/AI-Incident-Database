@@ -3,7 +3,9 @@
 
 Usage:
     python3 scripts/build.py           # release build: reviewed records only -> docs/
-    python3 scripts/draft_preview.py   # preview incl. drafts -> preview/ (not committed)
+    python3 scripts/preview.py         # local preview, reviewed only -> preview/published/
+    python3 scripts/draft_preview.py   # local preview incl. drafts -> preview/drafts/
+    python3 scripts/draft_build.py     # build incl. drafts -> preview/drafts/, no server
 
 See SCHEMA.md for the record format and the render_case contract.
 """

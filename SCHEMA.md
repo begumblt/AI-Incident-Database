@@ -80,7 +80,10 @@ def render_case(record: dict) -> str:  # complete HTML document
 ## Commands
 
 ```sh
-python3 scripts/draft_preview.py          # preview: drafts too -> preview/ (git-ignored), check, serve on :8000
+python3 scripts/preview.py                # local preview, reviewed only -> preview/published/; serve, watch, live reload
+python3 scripts/draft_preview.py          # local preview with drafts -> preview/drafts/; serve, watch, live reload
+python3 scripts/draft_build.py            # build with drafts -> preview/drafts/ and check, once (no server)
+                                          # previews: --no-watch, --no-serve, --port N (default: first free from 8000)
 python3 scripts/build.py                  # release: reviewed records only -> docs/
 python3 scripts/check_site.py --expect 10 # links, anchors, count (docs/)
 python3 scripts/serve.py                  # serve docs/ at http://localhost:8000/AI-Incident-Database/

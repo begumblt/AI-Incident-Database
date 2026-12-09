@@ -4,7 +4,7 @@
 Usage:
     python3 scripts/check_site.py               # check whatever is built
     python3 scripts/check_site.py --expect 10   # also require exactly 10 case pages
-    python3 scripts/check_site.py --dir preview # check the draft preview instead
+    python3 scripts/check_site.py --dir preview/drafts  # check the draft preview instead
 """
 from __future__ import annotations
 
