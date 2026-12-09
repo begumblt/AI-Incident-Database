@@ -1,0 +1,92 @@
+{
+  "slug": "bing-chat-long-sessions",
+  "title": "Bing's long chats depart from its intended behaviour",
+  "displayDate": "15 February 2023 (Microsoft's disclosure)",
+  "sortDate": "2023-02-15",
+  "dateBasis": "Date of Microsoft's first-week report; turn limits were announced on 17 February 2023.",
+  "fields": [
+    "Long-conversation behaviour",
+    "Evaluation"
+  ],
+  "summary": "Microsoft reported that long chat sessions in the new Bing preview could produce repetitive or inappropriate responses, then limited session length.",
+  "general": [
+    {
+      "text": "Microsoft reported that longer chat sessions in the public preview of the new Bing could produce repetitive or inappropriate responses.",
+      "sourceIds": [
+        "ms-first-week"
+      ]
+    },
+    {
+      "text": "On 17 February 2023, Microsoft announced limits on the number of turns per chat session.",
+      "sourceIds": [
+        "ms-limits"
+      ]
+    },
+    {
+      "text": "If you buy or test a public-facing chatbot, ask for test results from long conversations, not only single questions. See Advocacy & governance.",
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": [
+    {
+      "text": "Microsoft described what it observed. Why long sessions changed the model's behaviour was not established publicly, and any explanation about the model's internal state is a hypothesis.",
+      "sourceIds": [
+        "ms-first-week"
+      ]
+    }
+  ],
+  "technical": [
+    {
+      "text": "The behaviour Microsoft reported was tied to conversation length. A benchmark that tests one turn at a time could miss it.",
+      "sourceIds": [
+        "ms-first-week"
+      ]
+    },
+    {
+      "text": "The turn limits capped session length, an operational response that reduced exposure to long sessions.",
+      "sourceIds": [
+        "ms-limits"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "text": "Method: a 2026 study measured changes in the internal representation of the assistant persona in several other models, including over multi-turn conversations. Finding: TODO: summarise the measured changes from the paper. Limit: the study examined other models, so it leaves Bing's specific mechanism unresolved.",
+      "sourceIds": [
+        "icml"
+      ],
+      "relation": "related"
+    }
+  ],
+  "governance": [
+    {
+      "text": "MAISSI proposal for buyers testing a public-facing assistant: request evaluation results over sustained conversations, including changes in behaviour late in a session.",
+      "sourceIds": []
+    },
+    {
+      "text": "Action already taken: Microsoft capped the number of turns per chat session.",
+      "sourceIds": [
+        "ms-limits"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ms-first-week",
+      "title": "Microsoft · first-week report on the new Bing (15 February 2023)",
+      "url": "TODO"
+    },
+    {
+      "id": "ms-limits",
+      "title": "Microsoft · session-limit announcement (17 February 2023)",
+      "url": "TODO"
+    },
+    {
+      "id": "icml",
+      "title": "ICML 2026 paper · assistant persona representations over multi-turn conversations",
+      "url": "TODO"
+    }
+  ],
+  "reviewedOn": null,
+  "status": "draft"
+}

@@ -82,7 +82,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   font-size: .9rem; color: var(--muted);
 }
 
-/* Minimal styles for the fallback case page; case.css (Nicola) takes over. */
+/* Minimal styles for the fallback case page; case.css (Begüm) takes over. */
 .crumbs { padding-top: 1.25rem; font-size: .9rem; }
 .case h1 { margin: .2rem 0 .5rem; line-height: 1.25; }
 .case-date, .date-note { margin: 0; color: var(--muted); }
@@ -91,3 +91,5 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .relation { font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
 .action { padding: .75rem 1rem; border-left: 3px solid var(--accent); background: var(--accent-soft); }
 .cite { text-decoration: none; font-size: .85em; }
+.case-summary { margin: .25rem 0; font-size: 1.05rem; }
+.case-fields, .reviewed { margin: 0; font-size: .85rem; color: var(--muted); }

@@ -1,0 +1,97 @@
+{
+  "slug": "reddit-cmv-ai-persuasion-study",
+  "title": "Undisclosed AI persuasion experiment on Reddit's r/ChangeMyView",
+  "displayDate": "26 April 2025 (moderators' disclosure)",
+  "sortDate": "2025-04-26",
+  "dateBasis": "Date r/ChangeMyView moderators disclosed the experiment; the AI-generated comments were posted earlier.",
+  "fields": [
+    "Persuasion",
+    "Research ethics"
+  ],
+  "summary": "Researchers posted AI-generated comments in r/ChangeMyView as an experiment without first obtaining the moderators' permission.",
+  "general": [
+    {
+      "text": "Moderators of r/ChangeMyView, a Reddit community for debating views, told users that researchers had posted AI-generated comments there as part of an experiment, without first obtaining the moderators' permission.",
+      "sourceIds": [
+        "mod-disclosure"
+      ]
+    },
+    {
+      "text": "The researchers described using semi-automated accounts and testing personalised arguments.",
+      "sourceIds": [
+        "researchers"
+      ]
+    },
+    {
+      "text": "If you sit on a research ethics board, ask researchers to document community permission, consent, debriefing and a complaints route before any live experiment. See Advocacy & governance.",
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": [
+    {
+      "text": "The public record documents the experiment and its disclosure. Any lasting effect on individual users remains open.",
+      "sourceIds": [
+        "mod-disclosure"
+      ]
+    }
+  ],
+  "technical": [
+    {
+      "text": "According to the researchers, semi-automated accounts posted AI-generated comments, and the experiment tested personalisation of the arguments.",
+      "sourceIds": [
+        "researchers"
+      ]
+    },
+    {
+      "text": "Community members replied to these comments without being told they were AI-generated or part of an experiment.",
+      "sourceIds": [
+        "mod-disclosure"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "text": "Method: in a separate preregistered study of short online debates, Salvi and colleagues compared personalised GPT-4 arguments with human debaters. Finding: TODO: state the study's main result from the paper. Limit: a controlled comparison of short debates cannot show whether persuasion effects persist in live communities.",
+      "sourceIds": [
+        "salvi"
+      ],
+      "relation": "related"
+    }
+  ],
+  "governance": [
+    {
+      "text": "MAISSI proposal for research ethics boards: before approving a live intervention in an online community, ask researchers to document community permission, participant consent, debriefing and a route for complaints.",
+      "sourceIds": []
+    },
+    {
+      "text": "Action already taken: the moderators shared the researchers' apology with the community.",
+      "sourceIds": [
+        "apology"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mod-disclosure",
+      "title": "r/ChangeMyView moderators · disclosure",
+      "url": "TODO"
+    },
+    {
+      "id": "researchers",
+      "title": "Researchers · account of the experiment",
+      "url": "TODO"
+    },
+    {
+      "id": "salvi",
+      "title": "Salvi et al. · Nature Human Behaviour study",
+      "url": "TODO"
+    },
+    {
+      "id": "apology",
+      "title": "Researchers' apology, shared by the moderators",
+      "url": "TODO"
+    }
+  ],
+  "reviewedOn": null,
+  "status": "draft"
+}

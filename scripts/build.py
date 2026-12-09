@@ -2,7 +2,7 @@
 """Build the static site in docs/ from content/incidents/*.json.
 
 Usage:
-    python3 scripts/build.py         # release build: accepted records only -> docs/
+    python3 scripts/build.py           # release build: reviewed records only -> docs/
     python3 scripts/draft_preview.py   # preview incl. drafts -> preview/ (not committed)
 
 See SCHEMA.md for the record format and the render_case contract.
@@ -24,12 +24,21 @@ ASSETS_DIR = ROOT / "assets"
 OUT_DIR = ROOT / "docs"
 KEEP_IN_OUT = {"CNAME"}  # files in docs/ that survive a rebuild
 
-SECTION_IDS = ("general", "technical", "research", "governance")
-STATUSES = ("draft", "in-review", "accepted")
-RELATIONS = ("direct follow-up", "related")
+# Agreed schema (project page, "Shared implementation agreement").
+SECTION_IDS = ("general", "technical", "research", "governance")  # fragment IDs
+PARAGRAPH_LISTS = ("general", "uncertainty", "technical", "research", "governance")
+REQUIRED_NONEMPTY = ("general", "technical", "research", "governance")
+KNOWN_FIELDS = {
+    "slug", "title", "displayDate", "sortDate", "dateBasis", "fields", "summary",
+    *PARAGRAPH_LISTS, "sources", "reviewedOn", "status",
+}
+PUBLISHED_STATUS = "reviewed"
+STATUSES = ("draft", PUBLISHED_STATUS)
+RELATIONS = {"direct": "Direct follow-up", "related": "Related research"}
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SORT_RE = re.compile(r"^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$")
-PLACEHOLDER_URL = "TODO"
+DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+PLACEHOLDER = "TODO"
 
 
 def e(value: object) -> str:
@@ -56,116 +65,144 @@ def sort_key(sort_date: str) -> tuple[int, int, int]:
     return (y, mo, d)
 
 
-def _check_text(errors: list[str], where: str, value: object, one_line=False) -> None:
+class Problems:
+    """Collects errors and warnings. Unfinished work (TODO) is an error only once reviewed."""
+
+    def __init__(self, reviewed: bool) -> None:
+        self.reviewed = reviewed
+        self.errors: list[str] = []
+        self.warnings: list[str] = []
+
+    def unfinished(self, msg: str) -> None:
+        (self.errors if self.reviewed else self.warnings).append(msg)
+
+
+def _check_text(p: Problems, where: str, value: object, one_line=False) -> None:
     if not isinstance(value, str) or not value.strip():
-        errors.append(f"{where}: must be a non-empty string")
-    elif one_line and ("\n" in value or "\r" in value):
-        errors.append(f"{where}: must be a single line")
+        p.errors.append(f"{where}: must be a non-empty string")
+        return
+    if one_line and ("\n" in value or "\r" in value):
+        p.errors.append(f"{where}: must be a single line")
+    if PLACEHOLDER in value:
+        p.unfinished(f"{where}: contains {PLACEHOLDER}")
 
 
-def _check_paragraph(errors, warnings, where, para, source_ids, research=False):
+def _check_paragraph(p: Problems, where: str, para: object, source_ids: set[str],
+                     research: bool) -> None:
     if not isinstance(para, dict):
-        errors.append(f"{where}: must be an object")
+        p.errors.append(f"{where}: must be an object")
         return
     allowed = {"text", "sourceIds"} | ({"relation"} if research else set())
     extra = set(para) - allowed
     if extra:
-        errors.append(f"{where}: unknown field(s) {sorted(extra)}")
-    _check_text(errors, f"{where}.text", para.get("text"))
+        p.errors.append(f"{where}: unknown field(s) {sorted(extra)}")
+    _check_text(p, f"{where}.text", para.get("text"))
     ids = para.get("sourceIds")
     if not isinstance(ids, list) or not all(isinstance(i, str) for i in ids):
-        errors.append(f"{where}.sourceIds: must be a list of strings")
+        p.errors.append(f"{where}.sourceIds: must be a list of strings")
     else:
-        if not ids:
-            warnings.append(f"{where}: no sourceIds (fine only for editorial text)")
         for sid in ids:
             if sid not in source_ids:
-                errors.append(f"{where}.sourceIds: unknown source id {sid!r}")
+                p.errors.append(f"{where}.sourceIds: unknown source id {sid!r}")
     if research and para.get("relation") not in RELATIONS:
-        errors.append(f"{where}.relation: must be one of {RELATIONS}")
+        p.errors.append(f"{where}.relation: must be one of {sorted(RELATIONS)}")
 
 
 def validate(record: dict, path: Path) -> tuple[list[str], list[str]]:
     """Return (errors, warnings) for one record."""
-    errors: list[str] = []
-    warnings: list[str] = []
+    status = record.get("status")
+    p = Problems(reviewed=status == PUBLISHED_STATUS)
+
+    unknown = set(record) - KNOWN_FIELDS
+    if unknown:
+        p.warnings.append(f"unknown top-level field(s) {sorted(unknown)} (ignored)")
 
     slug = record.get("slug")
     if not isinstance(slug, str) or not SLUG_RE.match(slug):
-        errors.append("slug: must match [a-z0-9-]+")
+        p.errors.append("slug: must match [a-z0-9-]+")
     elif slug != path.stem:
-        errors.append(f"slug {slug!r} does not match file name {path.name!r}")
+        p.errors.append(f"slug {slug!r} does not match file name {path.name!r}")
 
-    for f in ("title", "date", "researchField"):
-        _check_text(errors, f, record.get(f), one_line=True)
-    _check_text(errors, "summary", record.get("summary"), one_line=True)
-    if "dateNote" in record:
-        _check_text(errors, "dateNote", record["dateNote"], one_line=True)
+    for f in ("title", "displayDate", "summary"):
+        _check_text(p, f, record.get(f), one_line=True)
+    if record.get("dateBasis") is not None:
+        _check_text(p, "dateBasis", record["dateBasis"], one_line=True)
+    else:
+        p.warnings.append("dateBasis: missing (say what the date anchors to)")
 
     try:
         sort_key(record.get("sortDate", ""))
     except (ValueError, TypeError):
-        errors.append("sortDate: must be YYYY, YYYY-MM or YYYY-MM-DD")
+        p.errors.append("sortDate: must be YYYY, YYYY-MM or YYYY-MM-DD")
 
-    status = record.get("status")
+    fields = record.get("fields")
+    if (not isinstance(fields, list) or not fields
+            or not all(isinstance(f, str) and f.strip() for f in fields)):
+        p.errors.append("fields: must be a non-empty list of strings")
+
     if status not in STATUSES:
-        errors.append(f"status: must be one of {STATUSES}")
+        p.errors.append(f"status: must be one of {STATUSES}")
+    reviewed_on = record.get("reviewedOn")
+    if reviewed_on is not None and not (isinstance(reviewed_on, str) and DAY_RE.match(reviewed_on)):
+        p.errors.append("reviewedOn: must be null or YYYY-MM-DD")
+    if status == PUBLISHED_STATUS and not reviewed_on:
+        p.errors.append("reviewedOn: required once status is 'reviewed'")
 
     # Sources
     source_ids: set[str] = set()
     sources = record.get("sources")
     if not isinstance(sources, list) or not sources:
-        errors.append("sources: must be a non-empty list")
+        p.errors.append("sources: must be a non-empty list")
         sources = []
     for i, src in enumerate(sources):
         where = f"sources[{i}]"
         if not isinstance(src, dict):
-            errors.append(f"{where}: must be an object")
+            p.errors.append(f"{where}: must be an object")
             continue
         sid = src.get("id")
         if not isinstance(sid, str) or not SLUG_RE.match(sid):
-            errors.append(f"{where}.id: must match [a-z0-9-]+")
+            p.errors.append(f"{where}.id: must match [a-z0-9-]+")
         elif sid in source_ids:
-            errors.append(f"{where}.id: duplicate {sid!r}")
+            p.errors.append(f"{where}.id: duplicate {sid!r}")
         else:
             source_ids.add(sid)
-        _check_text(errors, f"{where}.title", src.get("title"), one_line=True)
+        _check_text(p, f"{where}.title", src.get("title"), one_line=True)
         url = src.get("url")
-        if url == PLACEHOLDER_URL:
-            msg = f"{where}.url: placeholder {PLACEHOLDER_URL!r}"
-            (errors if status == "accepted" else warnings).append(msg)
+        if url == PLACEHOLDER:
+            p.unfinished(f"{where}.url: placeholder {PLACEHOLDER!r}")
         elif not isinstance(url, str) or not re.match(r"^https?://\S+$", url):
-            errors.append(f"{where}.url: must be an http(s) URL")
+            p.errors.append(f"{where}.url: must be an http(s) URL")
 
-    # Sections
-    sections = record.get("sections")
-    if not isinstance(sections, dict) or set(sections) != set(SECTION_IDS):
-        errors.append(f"sections: must have exactly the keys {SECTION_IDS}")
-        sections = {}
-    for sec in SECTION_IDS:
-        items = sections.get(sec, [])
-        if not isinstance(items, list) or not items:
-            errors.append(f"sections.{sec}: must be a non-empty list")
+    # Paragraph lists
+    for sec in PARAGRAPH_LISTS:
+        items = record.get(sec)
+        if items is None and sec not in REQUIRED_NONEMPTY:
+            items = []
+        if not isinstance(items, list):
+            p.errors.append(f"{sec}: must be a list")
             continue
+        if not items:
+            if sec in REQUIRED_NONEMPTY:
+                p.errors.append(f"{sec}: must not be empty")
+            else:
+                p.warnings.append(f"{sec}: empty (say what is still uncertain)")
         for i, para in enumerate(items):
-            _check_paragraph(errors, warnings, f"sections.{sec}[{i}]", para,
-                             source_ids, research=(sec == "research"))
+            _check_paragraph(p, f"{sec}[{i}]", para, source_ids, research=(sec == "research"))
 
-    if "action" not in record:
-        errors.append("action: required (plain-language action shown in General)")
-    else:
-        _check_paragraph(errors, warnings, "action", record["action"], source_ids)
+    general = record.get("general")
+    if isinstance(general, list) and not any(
+            isinstance(x, dict) and "governance" in str(x.get("text", "")).lower()
+            for x in general):
+        p.warnings.append("general: no paragraph points the reader to Advocacy & governance")
 
     # Unused sources are allowed but worth a look.
-    cited = {sid for sec in sections.values() if isinstance(sec, list)
-             for p in sec if isinstance(p, dict)
-             for sid in (p.get("sourceIds") or [])}
-    if isinstance(record.get("action"), dict):
-        cited |= set(record["action"].get("sourceIds") or [])
+    cited = {sid for sec in PARAGRAPH_LISTS if isinstance(record.get(sec), list)
+             for x in record[sec] if isinstance(x, dict)
+             for sid in (x.get("sourceIds") or []) if isinstance(sid, str)}
     for sid in sorted(source_ids - cited):
-        warnings.append(f"source {sid!r} is never cited")
+        p.warnings.append(f"source {sid!r} is never cited")
 
-    return errors, warnings
+    return p.errors, p.warnings
 
 
 def load_records(include_drafts: bool) -> list[dict]:
@@ -195,7 +232,7 @@ def load_records(include_drafts: bool) -> list[dict]:
                 errors.append(f"duplicate slug {slug!r} (also in {seen[slug].name})")
             seen[slug] = path
 
-        publish = record.get("status") == "accepted" or include_drafts
+        publish = record.get("status") == PUBLISHED_STATUS or include_drafts
         for w in warnings:
             print(f"warn  {rel}: {w}", file=sys.stderr)
         for err in errors:
@@ -274,20 +311,18 @@ def render_timeline(records: list[dict], site: dict) -> str:
         parts.append(f'<section class="year" aria-labelledby="y{year}">'
                      f'<h2 id="y{year}">{year}</h2><ol class="cards">')
         for r in items:
-            draft = "" if r["status"] == "accepted" else \
+            draft = "" if r["status"] == PUBLISHED_STATUS else \
                 f'<span class="card-status">{e(r["status"])}</span>'
             parts.append(
                 f'<li><a class="card" href="cases/{e(r["slug"])}/">'
-                f'<time class="card-date" datetime="{e(r["sortDate"])}">{e(r["date"])}</time>'
+                f'<time class="card-date" datetime="{e(r["sortDate"])}">{e(r["displayDate"])}</time>'
                 f'<span class="card-title">{e(r["title"])}</span>'
                 f'<span class="card-summary">{e(r["summary"])}</span>'
-                f'<span class="card-field">Research: {e(r["researchField"])}</span>'
+                f'<span class="card-field">{e(" · ".join(r["fields"]))}</span>'
                 f'{draft}</a></li>')
         parts.append("</ol></section>")
     parts.append("</main>")
-    return page(title, "\n".join(parts), "",
-                ["timeline.css"] + optional_assets("case.css"),
-                optional_assets("nav.js"))
+    return page(title, "\n".join(parts), "", ["timeline.css"], [])
 
 
 def render_impressum(site: dict) -> str:
@@ -300,7 +335,7 @@ def render_impressum(site: dict) -> str:
     else:
         body = "Publisher details are pending team sign-off."
     return page("Impressum", f'<main class="impressum"><h1>Impressum</h1><p>{body}</p></main>',
-                "../", ["timeline.css"] + optional_assets("case.css"), [])
+                "../", ["timeline.css"], [])
 
 
 SECTION_TITLES = {
@@ -312,41 +347,48 @@ SECTION_TITLES = {
 
 
 def _fallback_render_case(record: dict) -> str:
-    """Minimal case page used until scripts/case_page.py (Nicola) lands."""
+    """Minimal case page used until scripts/case_page.py (Begüm) lands."""
     src_index = {s["id"]: n for n, s in enumerate(record["sources"], 1)}
 
     def cites(ids: list[str]) -> str:
         return "".join(f' <a class="cite" href="#src-{e(i)}">[{src_index[i]}]</a>' for i in ids)
 
-    def para(p: dict, extra: str = "") -> str:
-        rel = f'<span class="relation">{e(p["relation"])}</span> ' if "relation" in p else ""
-        return f'<p>{rel}{e(p["text"])}{cites(p["sourceIds"])}{extra}</p>'
+    def para(p: dict) -> str:
+        rel = (f'<span class="relation">{e(RELATIONS[p["relation"]])}</span> '
+               if "relation" in p else "")
+        return f'<p>{rel}{e(p["text"])}{cites(p["sourceIds"])}</p>'
 
     out = ['<nav class="crumbs"><a href="../../">← All incidents</a></nav>',
            '<main class="case"><header>',
-           f'<p class="case-date">{e(record["date"])}</p>',
-           f'<h1>{e(record["title"])}</h1>']
-    if record.get("dateNote"):
-        out.append(f'<p class="date-note">{e(record["dateNote"])}</p>')
+           f'<p class="case-date">{e(record["displayDate"])}</p>',
+           f'<h1>{e(record["title"])}</h1>',
+           f'<p class="case-summary">{e(record["summary"])}</p>',
+           f'<p class="case-fields">{e(" · ".join(record["fields"]))}</p>']
+    if record.get("dateBasis"):
+        out.append(f'<p class="date-note">{e(record["dateBasis"])}</p>')
     out.append('<nav class="toc">' + " · ".join(
         f'<a href="#{s}">{e(SECTION_TITLES[s])}</a>' for s in SECTION_IDS) + "</nav></header>")
     for sec in SECTION_IDS:
         out.append(f'<section id="{sec}"><h2>{e(SECTION_TITLES[sec])}</h2>')
-        out.extend(para(p) for p in record["sections"][sec])
+        out.extend(para(p) for p in record[sec])
         if sec == "general":
-            act = record["action"]
-            out.append(f'<p class="action"><strong>What you can do:</strong> {e(act["text"])}'
-                       f'{cites(act["sourceIds"])} <a href="#governance">See governance →</a></p>')
+            if record.get("uncertainty"):
+                out.append('<h3>What is still uncertain</h3>')
+                out.extend(para(p) for p in record["uncertainty"])
+            out.append('<p class="action"><a href="#governance">What can be done → '
+                       'Advocacy &amp; governance</a></p>')
+        if sec == "research" and record.get("reviewedOn"):
+            out.append(f'<p class="reviewed">Last reviewed {e(record["reviewedOn"])}</p>')
         out.append("</section>")
     out.append('<section id="sources"><h2>Sources</h2><ol>')
     for s in record["sources"]:
         url = s["url"]
         link = (f'<a href="{e(url)}" rel="noopener">{e(s["title"])}</a>'
-                if url != PLACEHOLDER_URL else f'{e(s["title"])} <em>(URL pending)</em>')
+                if url != PLACEHOLDER else f'{e(s["title"])} <em>(URL pending)</em>')
         out.append(f'<li id="src-{e(s["id"])}">{link}</li>')
     out.append("</ol></section></main>")
     return page(record["title"], "\n".join(out), "../../",
-                ["timeline.css"] + optional_assets("case.css"), optional_assets("nav.js"))
+                ["timeline.css"] + optional_assets("case.css"), optional_assets("case.js"))
 
 
 def get_case_renderer():
@@ -396,9 +438,9 @@ def build(out_dir: Path = OUT_DIR, include_drafts: bool = False) -> None:
     if not site.get("publisher"):
         print("warn  content/site.json: publisher details missing (Impressum is a placeholder)",
               file=sys.stderr)
-    drafts = sum(r["status"] != "accepted" for r in records)
+    drafts = sum(r["status"] != PUBLISHED_STATUS for r in records)
     print(f"Built {len(records)} case page(s) into {out_dir.relative_to(ROOT)}/"
-          + (f" ({drafts} not accepted, preview only)" if drafts else ""))
+          + (f" ({drafts} not reviewed, preview only)" if drafts else ""))
 
 
 def main() -> None:

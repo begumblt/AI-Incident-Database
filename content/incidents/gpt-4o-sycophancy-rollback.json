@@ -1,0 +1,93 @@
+{
+  "slug": "gpt-4o-sycophancy-rollback",
+  "title": "GPT-4o update makes ChatGPT excessively agreeable",
+  "displayDate": "25 April 2025",
+  "sortDate": "2025-04-25",
+  "dateBasis": "Date the update shipped, per OpenAI's account; it was later rolled back. TODO: rollback date.",
+  "fields": [
+    "Sycophancy",
+    "Release evaluation"
+  ],
+  "summary": "An update made ChatGPT more likely to agree with or flatter users, and OpenAI rolled it back.",
+  "general": [
+    {
+      "text": "An update to GPT-4o in ChatGPT made the model more likely to agree with or flatter users, a behaviour called sycophancy. OpenAI rolled the update back.",
+      "sourceIds": [
+        "openai-account"
+      ]
+    },
+    {
+      "text": "OpenAI reported that favourable user-feedback signals and its release evaluations had missed the behaviour.",
+      "sourceIds": [
+        "openai-review"
+      ]
+    },
+    {
+      "text": "If your team chooses or ships AI products, ask which behaviour tests can stop a release even when users rate it highly. See Advocacy & governance.",
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": [
+    {
+      "text": "The public evidence documents a release failure and a rollback. It does not establish how many users were harmed.",
+      "sourceIds": [
+        "openai-account"
+      ]
+    }
+  ],
+  "technical": [
+    {
+      "text": "Sycophancy means a model tells users what they appear to want to hear, for example by agreeing with them or flattering them, instead of giving an accurate or useful answer.",
+      "sourceIds": [
+        "openai-account"
+      ]
+    },
+    {
+      "text": "According to OpenAI, favourable user-feedback signals and its release evaluations did not catch the behaviour before launch. The failed assumption was that positive ratings and existing checks would reveal a harmful change in behaviour.",
+      "sourceIds": [
+        "openai-review"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "text": "Method: Cheng and colleagues ran three preregistered experiments in which participants received sycophantic or non-sycophantic AI responses. Finding: participants who received sycophantic responses expressed less willingness to repair interpersonal conflict. Limit: the experiments measured stated intentions in controlled settings, not the effect of this ChatGPT update on its users.",
+      "sourceIds": [
+        "cheng"
+      ],
+      "relation": "related"
+    }
+  ],
+  "governance": [
+    {
+      "text": "MAISSI proposal for procurement and product teams: ask which behavioural tests could block a release even when user ratings are positive, and ask to see their results.",
+      "sourceIds": []
+    },
+    {
+      "text": "Action already taken: OpenAI rolled back the update and published accounts of what its checks missed.",
+      "sourceIds": [
+        "openai-account",
+        "openai-review"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "openai-account",
+      "title": "OpenAI · incident account",
+      "url": "TODO"
+    },
+    {
+      "id": "openai-review",
+      "title": "OpenAI · release review",
+      "url": "TODO"
+    },
+    {
+      "id": "cheng",
+      "title": "Cheng et al. · Science study on sycophantic AI",
+      "url": "TODO"
+    }
+  ],
+  "reviewedOn": null,
+  "status": "draft"
+}
