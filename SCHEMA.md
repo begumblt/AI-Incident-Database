@@ -66,17 +66,16 @@ def render_case(record: dict) -> str:  # complete HTML document
   home `../../`, assets `../../assets/…`, Impressum `../../impressum/`.
 - Show `lead` under the title when present, otherwise `summary`. Title the `general` section "What happened". Do not add a link from What happened to Advocacy & governance; title the `technical` section "Technical analysis" (agreed name was "Technical impact"; the `#technical` anchor is unchanged), and give sections these subtitles under their headings: `technical` "Why it happened", `research` "What research has found", `governance` "What can be done".
 - Tabs: below What happened, the other sections sit in tabs: Technical (`technical`, `research`) and Advocacy & governance (`governance`). A link to any anchor inside a tab opens it; without JavaScript the sections stay stacked. Mark `TODO` notes in drafts.
-- These case-page features (names, subtitles, tabs, TODO marks) are implemented on the `case-pages` branch in `case_page.py`, `case.js` and `case.css`. The fallback renderer in `build.py` does not have them, so the draft preview on `timeline-build` shows the old layout until `case-pages` is merged.
+- Timeline: draw the record's `timeline` as a vertical line after the header, oldest first, with the first entry on `sortDate` highlighted. Times are UTC. `build.py` has already validated the entries (`scripts/incident_timeline.py`).
 - The page must contain the anchor IDs `general`, `technical`, `research` and `governance`, plus a footer link to the Impressum.
 - Begüm's assets are `assets/case.css` and `assets/case.js`. The build copies `assets/` to `docs/assets/`.
 - Use the MAIS colour variables from `assets/timeline.css` (`--bg`, `--surface`, `--border`, `--text`, `--muted`, `--accent`, `--accent-soft`) so case pages match the timeline.
-- Timeline: call `render_incident_timeline(record)` from `scripts/incident_timeline.py` and place the result after the header. It returns `""` when the record has no timeline, otherwise a `<section id="timeline">`. Link `../../assets/incident-timeline.css`. Pass `cite=` to render citations in the page's own style.
-- Until `case_page.py` exists, `build.py` uses a minimal fallback renderer.
+- Everything on the case page is `case_page.py`'s job, with `case.css` and `case.js`. `build.py` loads and validates the records, decides what is published, and writes the files; it stops with an error if `case_page.py` is missing.
 
 ## Branches
 
-- `timeline-build` (Nikola): generator, timeline, checks, Nikola's five records.
-- `case-pages` (Begüm): `case_page.py`, `case.css`, `case.js`, Begüm's five records.
+- `case-pages` and `timeline-build` are merged into `main`; both carry the same generator and case-page renderer.
+- Case-page work (`case_page.py`, `case.css`, `case.js`) belongs on `case-pages`; generator, timeline page, checks and previews on `timeline-build`.
 - Only regenerate and commit `docs/` on `main` at integration, to avoid conflicts in generated files.
 
 ## Commands
