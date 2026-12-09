@@ -2,7 +2,7 @@
 """Serve docs/ under the GitHub Pages project subpath, like production.
 
     python3 scripts/serve.py [--port 8000] [--dir docs]
-    -> http://localhost:8000/AI-Incident-Database/
+    -> http://localhost:8000/Faultwake/
 
 Requests outside the subpath return 404, so root-absolute links show up as broken.
 """
@@ -14,7 +14,7 @@ import http.server
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PREFIX = "/AI-Incident-Database"
+PREFIX = "/Faultwake"
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):

@@ -74,7 +74,7 @@ def render_case(record: dict) -> str:  # complete HTML document
 
 - The generator calls it once for each published record and writes the result to `docs/cases/<slug>/index.html`.
 - Escape all record text (`html.escape`).
-- Use **relative links only**, because the site is served from `/AI-Incident-Database/`:
+- Use **relative links only**, because the site is served from a GitHub Pages project subpath (`/Faultwake/`):
   home `../../`, assets `../../assets/…`, Impressum `../../impressum/`.
 - Layout (since December 2026): the database is a project run by three organisers of the Munich AI Safety Student Initiative (MAISSI), for readers from all backgrounds anywhere. It borrows Munich AI Safety's design tokens for its look. The header (the site's name from `siteTitle`, links to the incidents, how we check and the About page, and a "Get involved" button to the band below); a hero band with breadcrumbs, the draft note and fields as tags, the title, the `lead` (or `summary`), an at-a-glance row of dates, counts and status, the verification-label counts and "Why this date" (`dateBasis`), with a faint network drawing behind it on wide screens; a sticky bar of section links under the header; then the timeline and the sections in this order, each with its subtitle:
   `relevance` "Why it matters for AI safety", `general` "General overview" (with `uncertainty` at its end), `technical` "Technical overview", `gaps` "Technical gaps in safety", `research` "Current technical research" (with `pathways` at its end), `governance` "Advocacy & governance", `verification` "Verification notes", then **Sources**; then the dark band "Work on problems like this" (`#get-involved`: courses and fellowships, communities, free advising, from AISafety.com's worldwide listings) and the footer (the database's pages, places to start in AI safety, reporting an error on GitHub, Impressum). The five views are the user's standard names; a section without content is left out.
@@ -123,5 +123,5 @@ python3 scripts/draft_build.py            # build with drafts -> preview/drafts/
 python3 scripts/check_record.py content/incidents/<slug>.json  # validate records without building
 python3 scripts/build.py                  # release: reviewed records only -> docs/
 python3 scripts/check_site.py --expect 10 # links, anchors, count (docs/)
-python3 scripts/serve.py                  # serve docs/ at http://localhost:8000/AI-Incident-Database/
+python3 scripts/serve.py                  # serve docs/ at http://localhost:8000/Faultwake/
 ```
