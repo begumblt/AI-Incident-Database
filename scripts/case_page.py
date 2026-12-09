@@ -92,23 +92,25 @@ def wave_svg(seed: int = 7, quiet: bool = False, tall: bool = False) -> str:
     vh = 420 if tall else 150
     base, w = vh - 30, 1440
     scale = .5 if quiet else 1.0
-    # (centre x, height, half width) of each rise. Like the logo, the signal builds from
-    # small bumps to its tallest peak at the end: the catastrophic case.
+    # (centre x, height, half width) of each rise. Like the logo, the tallest peak comes
+    # last: the catastrophic case.
     rises = [(150, 8, 60), (330, 18, 80), (530, 30, 80), (720, 20, 70),
              (900, 48, 80), (1080, 36, 70), (1355, 100, 75)]
     d = f"M0 {base}"
     dot_y = narrow_y = base
     for k, (cx, h, half) in enumerate(rises):
         h *= scale * rnd.uniform(.85, 1.15)
-        if tall and k == len(rises) - 2:
-            h, half = 150, 85                    # the build-up beside the hero text
+        # No steady build-up: one larger warning, then a tiny blip just before the peak,
+        # because the worst case need not announce itself.
         if tall and k == len(rises) - 3:
-            h, half = 70, 80
+            h, half = 150, 85
+        if tall and k == len(rises) - 2:
+            h, half = 10, 60
         if tall and k == len(rises) - 1:
             h, cx, half = base - 28, 1322, 112   # wider, so the tall peak keeps the logo's shape
         if k == 1:
             dot_y = base - h
-        if tall and k == len(rises) - 3:
+        if tall and k == len(rises) - 2:
             narrow_y = base - h
         x0, x1 = cx - half, cx + half
         d += (f" L{x0:.0f} {base} C{x0 + half * .45:.0f} {base} {cx - half * .35:.0f} {base - h:.0f} {cx} {base - h:.0f}"
@@ -126,7 +128,7 @@ def wave_svg(seed: int = 7, quiet: bool = False, tall: bool = False) -> str:
             f'<path class="wave-line" d="{d}" style="stroke:url(#{g})"/>'
             f'<path class="wave-pulse" d="{d}" pathLength="1000"/>'
             + (here_marker(330, dot_y, 14, "wave-here wave-here-wide", label_dx=-24) +
-               here_marker(900, narrow_y, 21, "wave-here wave-here-narrow", label_dx=-100) if tall else
+               here_marker(1080, narrow_y, 21, "wave-here wave-here-narrow", label_dx=-100) if tall else
                f'<circle class="wave-halo" cx="330" cy="{dot_y:.0f}" r="11"/>'
                f'<circle class="wave-dot" cx="330" cy="{dot_y:.0f}" r="4.5"/>')
             + '</svg>')
