@@ -1,0 +1,96 @@
+/* Case pages in the site's own style: timeline.css brings the MAIS colours (tokens.css),
+   the system font and the page width. Begüm's case-page theme (colours, Georgia
+   headings, type sizes) stays on the case-pages branch. */
+@import url("timeline.css");
+
+main > a:first-child { display: inline-block; padding-top: 1.25rem; font-size: .9rem; }
+header { margin: 1rem 0 1.5rem; }
+h1 { margin: .2rem 0 .5rem; font-size: 1.9rem; line-height: 1.2; }
+h2 { margin: 2rem 0 .5rem; font-size: 1.35rem; line-height: 1.25; }
+h3 { font-size: 1.05rem; }
+header > p, header > small { color: var(--muted); }
+.summary { margin: .25rem 0; font-size: 1.05rem; color: var(--text) !important; }
+nav[aria-label="Case sections"] {
+  display: flex; flex-wrap: wrap; gap: .25rem 1rem;
+  margin: 1rem 0; padding: .6rem 0; font-size: .9rem;
+  border-block: 1px solid var(--border);
+}
+small { display: block; margin-top: .25em; font-size: .8rem; }
+section { scroll-margin-top: 1rem; }
+
+.subtitle { margin: -.3em 0 1em; font-size: 1rem; font-weight: 600; color: var(--muted); }
+
+/* Tabs below What happened (assets/case.js). Without JavaScript the panels stay stacked. */
+.case-tabs { margin-top: 3rem; }
+.tablist { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 1px solid var(--border); }
+.tablist [role="tab"] {
+  margin-bottom: -1px; padding: .6rem 1.1rem;
+  border: 1px solid transparent; border-bottom: 0; border-radius: 10px 10px 0 0;
+  background: none; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer;
+}
+.tablist [role="tab"]:hover { color: var(--accent); background: var(--accent-soft); }
+.tablist [role="tab"][aria-selected="true"] {
+  color: var(--text); background: var(--bg); border-color: var(--border); box-shadow: inset 0 3px 0 var(--accent);
+}
+.case-tabs [hidden] { display: none; }
+
+/* Unfinished work in drafts. Reviewed records cannot contain TODO. */
+.todo {
+  padding: .05em .3em; border: 1px dashed #a36a00; border-radius: 4px;
+  background: #fff1c7; color: #4d3500; font-style: italic;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.todo-tag {
+  margin-right: .15em; padding: 0 .3em; border-radius: 3px;
+  background: #a36a00; color: #fff; font: 700 .72em/1.5 system-ui, sans-serif;
+  font-style: normal; letter-spacing: .04em; vertical-align: .1em;
+}
+.draft-note {
+  display: inline-block; padding: .2rem .6rem;
+  border: 1px dashed var(--muted); border-radius: 6px; font-size: .9rem; color: var(--muted);
+}
+@media (forced-colors: active) {
+  .tablist [role="tab"][aria-selected="true"] { border-color: Highlight; }
+  .todo { border-color: CanvasText; }
+}
+
+/* Cited opening under the title (record field `lead`). */
+.lead p { margin: .4em 0; font-size: 1.05rem; color: var(--text); }
+.lead small { font-size: .8rem; }
+
+/* Incident timeline: key dates on a vertical line. Dots and line share one centre
+   point and are centred on it with translate(-50%), so they cannot drift apart. */
+.incident-timeline { margin: 2rem 0 1rem; }
+.itl {
+  --itl-cx: -1.3rem;   /* line/dot centre, relative to each entry's left edge */
+  --itl-cy: .75rem;    /* dot centre below each entry's top (mid first line) */
+  list-style: none; margin: 0; padding: 0 0 0 1.75rem;
+}
+.itl-event { position: relative; padding-bottom: 1.1rem; }
+.itl-event:last-child { padding-bottom: 0; }
+.itl-event::before, .itl-event::after {
+  content: ""; position: absolute; left: var(--itl-cx); box-sizing: border-box;
+}
+.itl-event:not(:last-child)::after {   /* the line, from this dot to the next */
+  top: var(--itl-cy); bottom: calc(-1 * var(--itl-cy));
+  width: 2px; transform: translateX(-50%); background: var(--border);
+}
+.itl-event::before {                   /* the dot */
+  top: var(--itl-cy); width: .75rem; height: .75rem; transform: translate(-50%, -50%);
+  border-radius: 50%; border: 2px solid var(--accent); background: var(--bg); z-index: 1;
+}
+.itl-anchor::before { width: 1rem; height: 1rem; background: var(--accent); }  /* filed-under date */
+.itl-date { display: block; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.itl-anchor .itl-date { color: var(--accent); font-weight: 650; }
+.itl-text { margin: .1rem 0 0; }
+.itl-cite { display: inline; margin: 0; font-size: .8rem; }
+@media (forced-colors: active) {
+  .itl-event::after, .itl-anchor::before { background: CanvasText; }
+  .itl-event::before { border-color: CanvasText; }
+}
+
+body > footer {
+  margin-top: 3rem; padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: .9rem; color: var(--muted);
+}

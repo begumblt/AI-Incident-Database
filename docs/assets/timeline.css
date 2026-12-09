@@ -1,27 +1,4 @@
-/* Colours from the MAIS design system (aisafetymunich assets/css/tokens.css).
-   The page is light; elements with data-theme="dark" switch to the dark palette. */
-:root {
-  --bg: #f3f6fa;
-  --surface: #e3ebf4;
-  --border: #c5d3e3;
-  --text: #12243d;
-  --muted: #4a5f7a;
-  --accent: #1747c2;
-  --on-accent: #ffffff;
-  --accent-soft: #dde6fa;
-  color-scheme: light;
-}
-[data-theme="dark"]:not(:root) {
-  --bg: #0d1a2c;
-  --surface: #142538;
-  --border: #24384f;
-  --text: #e6edf6;
-  --muted: #9db0c8;
-  --accent: #63b3ff;
-  --on-accent: #0d1a2c;
-  --accent-soft: #15314f;
-  color-scheme: dark;
-}
+@import url("tokens.css");
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -82,14 +59,30 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   font-size: .9rem; color: var(--muted);
 }
 
-/* Minimal styles for the fallback case page; case.css (Begüm) takes over. */
-.crumbs { padding-top: 1.25rem; font-size: .9rem; }
-.case h1 { margin: .2rem 0 .5rem; line-height: 1.25; }
-.case-date, .date-note { margin: 0; color: var(--muted); }
-.toc { margin: 1rem 0; font-size: .9rem; }
-.case section { scroll-margin-top: 1rem; }
-.relation { font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
-.action { padding: .75rem 1rem; border-left: 3px solid var(--accent); background: var(--accent-soft); }
-.cite { text-decoration: none; font-size: .85em; }
-.case-summary { margin: .25rem 0; font-size: 1.05rem; }
-.case-fields, .reviewed { margin: 0; font-size: .85rem; color: var(--muted); }
+/* Unfinished work in drafts on the timeline cards (scripts/text_marks.py).
+   Reviewed records cannot contain TODO. Case pages style their own marks in case.css. */
+.todo {
+  padding: .05em .3em;
+  border: 1px dashed #a36a00;
+  border-radius: 4px;
+  background: #fff1c7;
+  color: #4d3500;
+  font-style: italic;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.todo-tag {
+  margin-right: .15em;
+  padding: 0 .3em;
+  border-radius: 3px;
+  background: #a36a00;
+  color: #fff;
+  font: 700 .72em/1.5 system-ui, sans-serif;
+  font-style: normal;
+  letter-spacing: .04em;
+  vertical-align: .1em;
+}
+@media (forced-colors: active) {
+  .todo { border-color: CanvasText; }
+  .todo-tag { border: 1px solid CanvasText; }
+}
