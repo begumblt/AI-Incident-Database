@@ -13,7 +13,16 @@ from __future__ import annotations
 import re
 
 DATE_RE = re.compile(r"^(\d{4})(?:-(\d{2})(?:-(\d{2})(?:T(\d{2}):(\d{2}))?)?)?$")
-ENTRY_FIELDS = {"date", "displayDate", "text", "sourceIds"}
+ENTRY_FIELDS = {"date", "displayDate", "text", "sourceIds", "kind"}
+# What a dated entry is (optional field `kind`; an entry without one counts as an event).
+# The overview keeps the event and the disclosure apart, so mark both.
+KINDS = {
+    "event": "Event",
+    "disclosure": "Disclosure",
+    "response": "Response",
+    "research": "Research",
+    "context": "Context",  # wider law, policy or events that were not caused by this incident
+}
 
 
 def date_key(value: str) -> tuple[int, int, int, int, int]:
@@ -66,6 +75,8 @@ def validate_timeline(entries, source_ids: set[str], sort_date: str):
                 errors.append(f"{where}.{f}: must be a single line")
             elif "TODO" in value:
                 unfinished.append(f"{where}.{f}: contains TODO")
+        if entry.get("kind") is not None and entry["kind"] not in KINDS:
+            errors.append(f"{where}.kind: must be one of {sorted(KINDS)}")
         ids = entry.get("sourceIds")
         if not isinstance(ids, list) or not all(isinstance(s, str) for s in ids):
             errors.append(f"{where}.sourceIds: must be a list of strings")
@@ -86,3 +97,47 @@ def _same_day(key: tuple, sort_date: str) -> bool:
         return key[:3] == date_key(sort_date)[:3]
     except ValueError:
         return False
+
+
+# --------------------------------------------------------------------------
+# Shared by the overview (scripts/overview_page.py) and the case pages
+# --------------------------------------------------------------------------
+
+MONTHS = ("January", "February", "March", "April", "May", "June", "July",
+          "August", "September", "October", "November", "December")
+
+
+def date_label(value: str) -> str:
+    """'18 July 2025', 'July 2025', '2025' or '11 February 2026, 00:33 UTC'."""
+    y, mo, d, h, mi = DATE_RE.match(value).groups()
+    if not mo:
+        return y
+    label = f"{MONTHS[int(mo) - 1]} {y}"
+    if d:
+        label = f"{int(d)} {label}"
+    if h:
+        label += f", {h}:{mi} UTC"
+    return label
+
+
+def entry_label(entry: dict) -> str:
+    return entry.get("displayDate") or date_label(entry["date"])
+
+
+def sorted_entries(record: dict) -> list[dict]:
+    """The record's timeline, oldest first (stable for equal dates)."""
+    return sorted(record.get("timeline") or [], key=lambda x: date_key(x["date"]))
+
+
+def day_number(value: str) -> float:
+    """A date as days since 1 January 2000, for placing it on an axis.
+
+    A date without a day or month sits in the middle of its month or year.
+    """
+    from datetime import date
+    y, mo, d, h, mi = date_key(value)
+    if not mo:
+        mo, d = 7, 1
+    elif not d:
+        d = 15
+    return (date(y, mo, d) - date(2000, 1, 1)).days + (h * 60 + mi) / 1440
