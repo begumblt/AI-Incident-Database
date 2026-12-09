@@ -23,7 +23,7 @@ from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from case_page import LABELS, network_svg, next_band, text  # noqa: E402
+from case_page import LABELS, network_svg, next_band, review_notice, text  # noqa: E402
 from incident_timeline import date_key  # noqa: E402
 
 # The five views of an entry: (label, anchor on the case page).
@@ -87,7 +87,7 @@ def render_overview(records: list[dict], site: dict, page, published_status: str
         f'</div><div class="hero-art">{network_svg()}</div></div></section>')
 
     if not records:
-        body = hero + ('<main id="main" class="wrap band-tight"><p class="muted">No reviewed records yet.'
+        body = hero + ('<main id="main" class="wrap band-tight"><p class="muted">No cases are published yet. They are waiting for human review: a person checks each case&#x27;s claims and links before it appears here.'
                        '</p></main>')
         return page(title, body, "", ["overview.css"], [])
 
@@ -168,5 +168,10 @@ def render_overview(records: list[dict], site: dict, page, published_status: str
         'in its verification notes.</p></div></div></section>')
 
     band = next_band()
-    body = f'<main id="main">{hero}{stats}{incidents}{method}{band}</main>'
+    notice = (review_notice((f"All {n} cases here are drafts." if drafts == n else
+                             f"{drafts} of the {n} cases here {'are drafts' if drafts != 1 else 'is a draft'}.")
+                            + " They were written from checked "
+                            "sources, but a person still has to review each one's claims and links before it is final.")
+              .replace("#method-link", "#method") if drafts else "")
+    body = f'<main id="main">{notice}{hero}{stats}{incidents}{method}{band}</main>'
     return page(title, body, "", ["overview.css"], ["overview.js"])

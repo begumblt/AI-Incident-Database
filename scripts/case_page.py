@@ -134,6 +134,13 @@ def next_band(intro: str = "Every incident here points to open technical and gov
             'which collects AI safety programmes, groups and advisors worldwide.</p></div></section>')
 
 
+def review_notice(message: str) -> str:
+    """Bar under the header that says the cases are still waiting for human review."""
+    return ('<div class="review-notice" role="note"><div class="wrap">'
+            f'<p><b>Waiting for human review.</b> {escape(message)} '
+            '<a href="#method-link">How we check</a></p></div></div>')
+
+
 # The article's sections in reading order: (anchor id, heading, record list, subtitle).
 # The five views are the user's standard; `relevance` and `verification` frame them.
 SECTIONS = (
@@ -515,6 +522,8 @@ def render_case(record) -> str:
 <script defer src="../../assets/case.js"></script></head><body class="case-page">
 {site_header("../../")}
 <main id="main">
+{"" if reviewed else review_notice("This case is a draft. It was written from checked sources, but a person "
+                                   "still has to review its claims and links before it is final.").replace("#method-link", "../../index.html#method")}
 <section class="case-hero"><div class="case-hero-art" aria-hidden="true">{network_svg(seed=sum(map(ord, record["slug"])), nodes=26)}</div><div class="wrap">
 <p class="crumbs"><a href="../../index.html#incidents">Incidents</a> <span aria-hidden="true">/</span> {text(record["displayDate"])}</p>
 <div class="hero-tags">{draft_note}{tags}</div>
