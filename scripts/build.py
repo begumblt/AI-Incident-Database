@@ -32,7 +32,6 @@ OUT_DIR = ROOT / "docs"
 KEEP_IN_OUT = {"CNAME"}  # files in docs/ that survive a rebuild
 
 # Agreed schema (project page, "Shared implementation agreement").
-SECTION_IDS = ("general", "technical", "research", "governance")  # fragment IDs
 PARAGRAPH_LISTS = ("lead", "general", "uncertainty", "technical", "research", "governance")
 REQUIRED_NONEMPTY = ("general", "technical", "research", "governance")
 OPTIONAL_WARNINGS = {  # warning when an optional paragraph list is missing or empty
@@ -41,7 +40,7 @@ OPTIONAL_WARNINGS = {  # warning when an optional paragraph list is missing or e
 }
 KNOWN_FIELDS = {
     "slug", "title", "displayDate", "sortDate", "dateBasis", "fields", "summary",
-    *PARAGRAPH_LISTS, "timeline", "sources", "reviewedOn", "status",
+    *PARAGRAPH_LISTS, "timeline", "sources", "reviewedOn", "evidenceUpdatedOn", "status",
 }
 PUBLISHED_STATUS = "reviewed"
 STATUSES = ("draft", PUBLISHED_STATUS)
@@ -158,6 +157,9 @@ def validate(record: dict, path: Path) -> tuple[list[str], list[str]]:
         p.errors.append("reviewedOn: must be null or YYYY-MM-DD")
     if status == PUBLISHED_STATUS and not reviewed_on:
         p.errors.append("reviewedOn: required once status is 'reviewed'")
+    evidence_on = record.get("evidenceUpdatedOn")
+    if evidence_on is not None and not (isinstance(evidence_on, str) and DAY_RE.match(evidence_on)):
+        p.errors.append("evidenceUpdatedOn: must be null or YYYY-MM-DD")
 
     # Sources
     source_ids: set[str] = set()
