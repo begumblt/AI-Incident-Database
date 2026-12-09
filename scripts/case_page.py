@@ -29,7 +29,7 @@ import json  # noqa: E402
 # The site's own name and team come from content/site.json, so they are set in one place.
 _SITE_JSON = Path(__file__).resolve().parent.parent / "content" / "site.json"
 SITE = json.loads(_SITE_JSON.read_text(encoding="utf-8")) if _SITE_JSON.exists() else {}
-SITE_NAME = SITE.get("siteTitle", "AI Incident Database")
+SITE_NAME = SITE.get("siteTitle", "Faultwake")
 TEAM = [m["name"] for m in SITE.get("team") or []]
 
 # The database is run by three MAISSI organisers for readers from all backgrounds anywhere.
@@ -135,9 +135,9 @@ def next_band(intro: str = "Every incident here points to open technical and gov
 
 
 def review_notice(message: str) -> str:
-    """Bar under the header that says the cases are still waiting for human review."""
+    """Bar under the header that says the cases are soon to be human reviewed."""
     return ('<div class="review-notice" role="note"><div class="wrap">'
-            f'<p><b>Waiting for human review.</b> {escape(message)} '
+            f'<p><b>Soon to be human reviewed.</b> {escape(message)} '
             '<a href="#method-link">How we check</a></p></div></div>')
 
 
@@ -475,7 +475,7 @@ def render_case(record) -> str:
     # At a glance: only what the record itself states.
     reviewed = record.get("status") == "reviewed"
     status = (f'Reviewed {escape(record["reviewedOn"])}' if reviewed and record.get("reviewedOn")
-              else "Draft, not yet reviewed")
+              else "Soon to be human reviewed")
     glance = []
     if record.get("eventDate"):
         glance.append(("Event", text(record["eventDate"])))
@@ -507,7 +507,7 @@ def render_case(record) -> str:
     draft_note = ""
     if not reviewed:
         todos = count_todos(record)
-        draft_note = '<span class="draft-note">Draft, not yet reviewed' + (
+        draft_note = '<span class="draft-note">Soon to be human reviewed' + (
             f' · {todos} open TODO{"s" if todos != 1 else ""} {todo_mark("unfinished")}'
             if todos else "") + "</span>"
     tags = "".join(f'<span class="tag">{text(f)}</span>' for f in record["fields"])
@@ -522,8 +522,8 @@ def render_case(record) -> str:
 <script defer src="../../assets/case.js"></script></head><body class="case-page">
 {site_header("../../")}
 <main id="main">
-{"" if reviewed else review_notice("This case is a draft. It was written from checked sources, but a person "
-                                   "still has to review its claims and links before it is final.").replace("#method-link", "../../index.html#method")}
+{"" if reviewed else review_notice("This case was written from checked sources. Our team will go over "
+                                   "its claims and links soon.").replace("#method-link", "../../index.html#method")}
 <section class="case-hero"><div class="case-hero-art" aria-hidden="true">{network_svg(seed=sum(map(ord, record["slug"])), nodes=26)}</div><div class="wrap">
 <p class="crumbs"><a href="../../index.html#incidents">Incidents</a> <span aria-hidden="true">/</span> {text(record["displayDate"])}</p>
 <div class="hero-tags">{draft_note}{tags}</div>
