@@ -20,6 +20,8 @@ from __future__ import annotations
 import re
 from html import escape
 
+from text_marks import text as tx  # escape + mark TODO
+
 STYLESHEET = "incident-timeline.css"
 DATE_RE = re.compile(r"^(\d{4})(?:-(\d{2})(?:-(\d{2})(?:T(\d{2}):(\d{2}))?)?)?$")
 MONTHS = ("January", "February", "March", "April", "May", "June", "July",
@@ -139,8 +141,8 @@ def render_incident_timeline(record: dict, cite=None) -> str:
         machine = entry["date"] + ("Z" if "T" in entry["date"] else "")  # times are UTC
         items.append(
             f'<li class="itl-event{" itl-anchor" if anchor else ""}">'
-            f'<time class="itl-date" datetime="{escape(machine)}">{escape(label)}</time>'
-            f'<p class="itl-text">{escape(entry["text"])}{cite(entry["sourceIds"])}</p></li>')
+            f'<time class="itl-date" datetime="{escape(machine)}">{tx(label)}</time>'
+            f'<p class="itl-text">{tx(entry["text"])}{cite(entry["sourceIds"])}</p></li>')
     return ('<section id="timeline" class="incident-timeline" aria-labelledby="timeline-h">'
             '<h2 id="timeline-h">Timeline</h2>'
             f'<ol class="itl">{"".join(items)}</ol></section>')

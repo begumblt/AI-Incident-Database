@@ -1,0 +1,40 @@
+/* Case page tabs (assets/case-tabs.js). Uses the MAIS variables from timeline.css,
+   with the light palette as fallback. Without JavaScript the panels stay stacked. */
+.case-tabs { margin-top: 2.5rem; }
+
+.case-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+  border-bottom: 1px solid var(--border, #c5d3e3);
+}
+.case-tablist [role="tab"] {
+  margin-bottom: -1px;            /* the selected tab covers the list's bottom border */
+  padding: .6rem 1.1rem;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: none;
+  color: var(--muted, #4a5f7a);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.case-tablist [role="tab"]:hover { color: var(--accent, #1747c2); background: var(--accent-soft, #dde6fa); }
+.case-tablist [role="tab"][aria-selected="true"] {
+  color: var(--text, #12243d);
+  background: var(--bg, #f3f6fa);
+  border-color: var(--border, #c5d3e3);
+  box-shadow: inset 0 3px 0 var(--accent, #1747c2);
+}
+.case-tablist [role="tab"]:focus-visible,
+.case-tabs [role="tabpanel"]:focus-visible {
+  outline: 2px solid var(--accent, #1747c2);
+  outline-offset: 2px;
+}
+.case-tabs.is-tabbed [role="tabpanel"] { padding-top: .25rem; }
+.case-tabs [hidden] { display: none; }
+
+@media (forced-colors: active) {
+  .case-tablist [role="tab"][aria-selected="true"] { border-color: Highlight; }
+}

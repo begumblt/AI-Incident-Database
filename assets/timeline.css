@@ -89,8 +89,46 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .toc { margin: 1rem 0; font-size: .9rem; }
 .case section { scroll-margin-top: 1rem; }
 .relation { font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
-.action { padding: .75rem 1rem; border-left: 3px solid var(--accent); background: var(--accent-soft); }
+.case h2:has(+ .section-subtitle) { margin-bottom: 0; }
+.section-subtitle { margin: .1rem 0 1rem; font-size: 1.05rem; font-weight: 600; color: var(--muted); }
 .cite { text-decoration: none; font-size: .85em; }
 .case-summary, .case-lead p { margin: .25rem 0; font-size: 1.05rem; }
 .case-lead p + p { margin-top: .6rem; }
 .case-fields, .reviewed { margin: 0; font-size: .85rem; color: var(--muted); }
+
+/* Unfinished work in drafts (scripts/text_marks.py). Reviewed records cannot contain TODO. */
+.todo {
+  padding: .05em .3em;
+  border: 1px dashed #a36a00;
+  border-radius: 4px;
+  background: #fff1c7;
+  color: #4d3500;
+  font-style: italic;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.todo-tag {
+  margin-right: .15em;
+  padding: 0 .3em;
+  border-radius: 3px;
+  background: #a36a00;
+  color: #fff;
+  font: 700 .72em/1.5 system-ui, sans-serif;
+  font-style: normal;
+  letter-spacing: .04em;
+  vertical-align: .1em;
+}
+.draft-note {
+  display: inline-block;
+  margin: 1rem 0 .6rem;
+  padding: .2rem .6rem;
+  border: 1px dashed var(--muted);
+  border-radius: 6px;
+  font-size: .85rem;
+  color: var(--muted);
+}
+.todo-key { margin-left: .5rem; }
+@media (forced-colors: active) {
+  .todo { border-color: CanvasText; }
+  .todo-tag { border: 1px solid CanvasText; }
+}
