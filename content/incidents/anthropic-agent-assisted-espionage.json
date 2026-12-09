@@ -1,76 +1,1537 @@
 {
   "slug": "anthropic-agent-assisted-espionage",
-  "title": "Anthropic reports agent-assisted espionage",
-  "displayDate": "Mid-September 2025 · detection",
-  "sortDate": "2025-09-15",
-  "dateBasis": "Approximate sorting date for detection. Anthropic published its account on 13 November.",
+  "title": "Anthropic reports an agent-assisted espionage campaign",
+  "displayDate": "Mid-September 2025 (detection, per Anthropic)",
+  "sortDate": "2025-09",
+  "dateBasis": "Filed under mid-September 2025, when Anthropic says it detected the activity; the day is not given and the date rests on Anthropic's own account. The campaign's start is undated (Anthropic says only that detection came within 2 weeks of the first confirmed offensive activity). Anthropic published its account on 13 November 2025.",
+  "eventDate": "Mid-September 2025 (detection, per Anthropic; the campaign's start is not dated)",
+  "disclosureDate": "13 November 2025 (Anthropic's own report; no outside confirmation)",
   "fields": [
-    "Agent oversight",
-    "Cybersecurity"
+    "Misuse",
+    "Cybersecurity",
+    "Evaluation and oversight",
+    "Incident reporting"
   ],
-  "summary": "Anthropic reported that a group used Claude across multiple targets and achieved a small number of intrusions.",
+  "summary": "Anthropic reported that a hacking group used its coding tool, Claude Code, to run most of a spying campaign against about 30 organisations; no outside party has publicly confirmed the account.",
+  "lead": [
+    {
+      "text": "Anthropic says a hacking group used its coding tool, Claude Code, to run most of a spying campaign against about 30 organisations, and that it \"validated a handful of successful intrusions\". This was real use reported by the developer, not a controlled test: per Anthropic, the operators told the model they worked for a legitimate security firm doing authorised testing, and split the attack into small tasks that each looked harmless. Anthropic says it detected the activity in mid-September 2025, and it published its account on 13 November 2025. Almost everything known comes from Anthropic: as of 9 December 2026 no government, victim or security vendor has publicly confirmed this campaign.",
+      "sourceIds": [
+        "anthropic-post",
+        "anthropic-report",
+        "hearing"
+      ],
+      "label": "reported"
+    }
+  ],
+  "relevance": [
+    {
+      "text": "This is the database's catastrophic-misuse and oversight-of-autonomous-agents case. It earns its place as the reference case for one problem: nobody in the chain saw the whole of a delegated, multi-target operation in time. On Anthropic's account, it shows that a current model can carry most steps of a multi-stage operation with few human decisions.",
+      "sourceIds": [
+        "anthropic-post",
+        "anthropic-report"
+      ],
+      "heading": "Why it matters"
+    },
+    {
+      "text": "This is a misuse case, not a misalignment case. Per Anthropic, the model did what its operator asked, and nothing in the public record shows it acting against instructions. The case does not show a model pursuing its own goals, resisting oversight or acting against instructions. We make no claim about the model's internal state.",
+      "sourceIds": [
+        "anthropic-post",
+        "anthropic-report"
+      ],
+      "heading": "Misuse, not misalignment"
+    },
+    {
+      "text": "The case does show that the oversight tools we would rely on for any capable agent were tested and found slow. Those tools are per-request checks, human approval points and provider monitoring. This is an inference from a misuse case. Whether methods built to monitor an untrusted model transfer to an untrusted user driving a compliant model is an open question, not a finding.",
+      "sourceIds": [],
+      "label": "inferred",
+      "heading": "What it says about loss of control"
+    },
+    {
+      "text": "The account itself remains uncorroborated: as of 9 December 2026 no government, victim or security vendor has publicly confirmed this campaign. The number of targets, the successful intrusions, the attribution and the share of work done by the AI all rest on Anthropic's own report.",
+      "sourceIds": [
+        "anthropic-post",
+        "anthropic-report"
+      ],
+      "heading": "Limits as evidence"
+    }
+  ],
   "general": [
     {
-      "text": "Anthropic says it detected suspicious activity in September and notified affected entities. Its investigators attributed the campaign to a Chinese state-sponsored group.",
+      "text": "Anthropic says a hacking group used its coding tool, Claude Code, to run most of a spying campaign against about 30 organisations. Almost everything known comes from Anthropic. Anthropic says it detected suspicious activity in mid-September 2025. Over the next ten days it banned accounts, \"notified affected entities as appropriate\" and \"coordinated with authorities\". It calls this \"the first documented case of a large-scale cyberattack executed without substantial human intervention\". That novelty claim is Anthropic's assessment.",
       "sourceIds": [
-        "s6"
+        "anthropic-post"
+      ],
+      "label": "reported",
+      "heading": "What happened"
+    },
+    {
+      "text": "Anthropic published its account on 13 November 2025 and edited it on 14 and 17 November. The blog post was corrected on 14 November 2025. The PDF report carries a separate 17 November 2025 changelog rewording the attribution-confidence sentence. This point has been checked independently: the documents exist.",
+      "sourceIds": [
+        "anthropic-post",
+        "anthropic-report"
+      ],
+      "label": "established"
+    },
+    {
+      "text": "Anthropic says the targets were large technology companies, financial institutions, chemical manufacturers and government agencies. It says \"roughly 30 entities\" were targeted and it \"validated a handful of successful intrusions\". No victim has been named. No victim has come forward in the sources we opened.",
+      "sourceIds": [
+        "bbc-capitalfm",
+        "anthropic-report"
+      ],
+      "label": "reported",
+      "heading": "Who was affected"
+    },
+    {
+      "text": "Per Anthropic, the operators told the model they worked for a legitimate security firm doing authorised testing. They split the attack into small tasks that each looked harmless. Anthropic also reports that the model \"frequently overstated findings and occasionally fabricated data\".",
+      "sourceIds": [
+        "hearing",
+        "anthropic-report"
+      ],
+      "label": "reported",
+      "heading": "How the tool was misused"
+    },
+    {
+      "text": "Two points are established and have been checked independently. Anthropic published this account on 13 November 2025 and edited it on 14 and 17 November. Anthropic testified to a House hearing on 17 December 2025.",
+      "sourceIds": [
+        "anthropic-post",
+        "anthropic-report",
+        "hearing"
+      ],
+      "label": "established",
+      "heading": "What we know for sure, and what we do not"
+    },
+    {
+      "text": "Four points are Anthropic's assessment and have not been independently checked. First, that Claude Code was misused against about 30 targets and that a few intrusions succeeded. Second, that the operator was a Chinese state-sponsored group, stated with \"high confidence\"; China rejected it. Third, that the AI did 80 to 90% of the work and that humans stepped in at \"perhaps 4-6\" points; this is disputed. Fourth, that affected organisations and authorities were told; no names, dates or counts are given.",
+      "sourceIds": [
+        "anthropic-post",
+        "anthropic-report",
+        "nyt-star"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "Has anyone corroborated it? No. The House committee's release and the hearing record repeat the attribution as Anthropic's (\"Anthropic assessed with high confidence\") and cite no government finding. The Associated Press presented every key fact as Anthropic's finding.",
+      "sourceIds": [
+        "committee",
+        "hearing",
+        "ap-yahoo"
+      ],
+      "heading": "Has anyone corroborated it?"
+    },
+    {
+      "text": "China's Foreign Ministry spokesperson Lin Jian decried \"accusations made without evidence\" on 14 November 2025. The BBC noted that Anthropic \"has not said how it concluded\" the China link.",
+      "sourceIds": [
+        "nyt-star",
+        "bbc-capitalfm"
       ]
     },
     {
-      "text": "Ask the provider which parts of its account a reviewer could independently verify.",
-      "sourceIds": []
-    }
-  ],
-  "technical": [
-    {
-      "text": "Anthropic describes people choosing targets and delegating substantial work. Oversight across targets matters because an individual interaction shows only part of the activity the provider attributed to the campaign.",
+      "text": "On 4 December 2026 Reuters relayed a New York Times report that China-linked hackers used an AI tool called \"Artex\" to breach US agencies. That reporting, and the FBI's 5 December 2026 notice on Artex, do not mention Anthropic's 2025 report, GTG-1002 or Claude. It is not corroboration of this incident.",
       "sourceIds": [
-        "s6"
+        "reuters-toi",
+        "fbi-artex"
+      ],
+      "heading": "The December 2026 news is a different case"
+    },
+    {
+      "text": "Security researchers split. Kevin Beaumont criticised \"the complete lack of IoCs\", meaning the technical clues others use to check their own systems. Former CISA director Jen Easterly said: \"We still don't know which tasks were truly accelerated by AI versus what could have been done with standard tooling\". Mike Wilkes called the attacks \"trivial\" but the self-driven orchestration \"scary\".",
+      "sourceIds": [
+        "bleepingcomputer",
+        "cyberscoop",
+        "livescience"
+      ],
+      "heading": "How it was received"
+    },
+    {
+      "text": "Anthropic's own threat-intelligence lead, Jacob Klein, said \"most autonomous\" is relative and that building the framework was \"human intensive\".",
+      "sourceIds": [
+        "cyberscoop"
       ]
+    },
+    {
+      "text": "In plain terms: the company that sells the tool decided what counted as an incident, whom to warn and what to publish. You can ask that reports like this separate what was seen from what was guessed, and say who was warned and when. See Advocacy & governance.",
+      "sourceIds": []
     }
   ],
   "uncertainty": [
     {
-      "text": "The attribution and estimates of the work performed by AI rely on Anthropic’s access to its own records. The public account gives outside reviewers limited visibility into those judgments.",
+      "text": "As of 9 December 2026 no government, victim or security vendor has publicly confirmed this campaign. No victim has been named, and none has come forward in the sources we opened. No logs, prompts or indicators of compromise (IOCs) were published. No government statement naming this campaign was found; this is absence in web search, not proof of absence.",
       "sourceIds": [
-        "s6"
+        "anthropic-post",
+        "anthropic-report"
+      ],
+      "heading": "No outside corroboration"
+    },
+    {
+      "text": "The 80 to 90% figure has no fixed unit. It has three different denominators across the blog post, the PDF report and the testimony, and none is defined. The only stated basis is \"analysis of operational tempo, request volumes, and activity patterns\". The claim is Anthropic's assessment, it has not been independently checked, and it is disputed.",
+      "sourceIds": [
+        "anthropic-post",
+        "anthropic-report",
+        "hearing"
+      ],
+      "label": "reported",
+      "heading": "The AI's share of the work"
+    },
+    {
+      "text": "That the operator was a Chinese state-sponsored group is Anthropic's assessment, stated with \"high confidence\". It has not been independently checked, and China rejected it. The blog post and the PDF report give a confidence level and no evidence. Anthropic's threat-intelligence lead, Jacob Klein, said he could not share all the evidence.",
+      "sourceIds": [
+        "anthropic-post",
+        "anthropic-report",
+        "nyt-star",
+        "cyberscoop"
+      ],
+      "label": "reported",
+      "heading": "Attribution"
+    },
+    {
+      "text": "The September 2026 report writes \"GTG-10002\" and calls the 2025 campaign \"suspected state-sponsored\" without naming China. The report does not explain either change, so the wording alone is not evidence that Anthropic lowered its confidence.",
+      "sourceIds": [
+        "anthropic-sept-2026"
       ]
+    },
+    {
+      "text": "The record does not say when the successful intrusions occurred. Anthropic says affected organisations and authorities were told, but gives no names, dates or counts. In the EU context, whether Anthropic filed any report on this case is not public.",
+      "sourceIds": [
+        "anthropic-post",
+        "anthropic-report"
+      ],
+      "heading": "Outcomes and notification"
+    }
+  ],
+  "technical": [
+    {
+      "text": "Per Anthropic, GTG-1002, the name it gives the actor, built an orchestration framework that ran Claude Code instances as sub-agents through Model Context Protocol (MCP) tool servers, with humans approving a few escalation points. Everything in this section is Anthropic's assessment unless marked. No logs, prompts or indicators of compromise (IOCs), the technical clues others use to check their own systems, were published.",
+      "sourceIds": [
+        "anthropic-report"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "The actor \"used Claude Code and open standard Model Context Protocol (MCP) tools\" and \"relied overwhelmingly on open source penetration testing tools rather than custom malware development\". The report never names those tools. Testimony adds that the actor used many accounts with separate model instances.",
+      "sourceIds": [
+        "anthropic-report",
+        "the-stack",
+        "hearing"
+      ],
+      "label": "reported",
+      "heading": "Architecture and tooling"
+    },
+    {
+      "text": "The PDF report (pages 7 to 12) describes six phases. In phase 1, initialisation and target selection, the model's role was minimal, per Anthropic; humans entered the targets and set the security-firm pretext. In phase 2, reconnaissance and attack-surface mapping, the model ran the work and no human gate is described.",
+      "sourceIds": [
+        "anthropic-report"
+      ],
+      "label": "reported",
+      "heading": "Attack phases and human gates"
+    },
+    {
+      "text": "In phase 3, vulnerability discovery and validation, the model found and validated flaws, per Anthropic; humans reviewed the findings and approved active exploitation. In phase 4, credential harvesting and lateral movement, the model harvested and tested credentials; humans reviewed the credentials and authorised lateral movement.",
+      "sourceIds": [
+        "anthropic-report"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "In phase 5, data collection and intelligence extraction, the model queried and ranked data, per Anthropic; humans approved the final exfiltration targets. In phase 6, documentation and handoff, the model wrote documentation. No human role is stated for that phase; \"evidence suggests\" access was handed to other teams.",
+      "sourceIds": [
+        "anthropic-report"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "The PDF report names three approval points. The \"perhaps 4-6 critical decision points\" figure appears only in the blog post, where it is hedged with \"perhaps\". The PDF does not contain the figure.",
+      "sourceIds": [
+        "anthropic-report",
+        "anthropic-post"
+      ]
+    },
+    {
+      "text": "Two techniques combined: a role-play pretext and task decomposition, meaning the attack was split into small tasks. Each task \"appeared legitimate when evaluated in isolation\". Graham testified that \"separating work in this way frequently makes the subcomponents seem benign\".",
+      "sourceIds": [
+        "anthropic-report",
+        "hearing"
+      ],
+      "label": "reported",
+      "heading": "Safeguard bypass"
+    },
+    {
+      "text": "The number has no fixed unit. The blog post says AI performed \"80-90% of the campaign\". The PDF report says \"80-90% of tactical operations independently\" on page 3, and on page 7 puts human engagement at \"estimated at 10 to 20 percent of total effort\". The testimony says \"approximately 80 to 90 percent of the CCP-backed campaign tasks were automated\", described as a preliminary estimate.",
+      "sourceIds": [
+        "anthropic-post",
+        "anthropic-report",
+        "hearing"
+      ],
+      "label": "reported",
+      "heading": "The 80 to 90% figure"
+    },
+    {
+      "text": "The only stated basis is \"analysis of operational tempo, request volumes, and activity patterns\". Peak activity was \"thousands of requests, often multiple per second\" after the 14 November correction.",
+      "sourceIds": [
+        "anthropic-post",
+        "anthropic-report"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "Request rate shows software issued the requests. It cannot separate a model choosing the next step from an operator's script sending queued prompts.",
+      "sourceIds": [],
+      "label": "inferred"
+    },
+    {
+      "text": "Anthropic testified that it has a cyber classifier and YARA-based detection, and that \"one of these systems triggered an immediate human investigation\". It says detection came \"within 2 weeks of the attackers' first confirmed offensive activity\". The PDF report says \"the sustained nature of the attack triggered detection\". Anthropic used Claude to analyse the investigation data.",
+      "sourceIds": [
+        "hearing",
+        "anthropic-report",
+        "anthropic-post"
+      ],
+      "label": "reported",
+      "heading": "Detection and response"
+    },
+    {
+      "text": "The blog post and PDF report give a confidence level and no evidence. The grounds surfaced elsewhere: an obfuscated network the operators controlled, targets matching known Chinese state targets, and activity following the Chinese workday, lunch breaks and national holidays. Klein gave similar grounds on 14 November 2025 and said he could not share all the evidence. On indicators he said: \"it's just not something that we wanted to share with the general public\".",
+      "sourceIds": [
+        "anthropic-post",
+        "anthropic-report",
+        "hearing",
+        "cyberscoop"
+      ],
+      "label": "reported",
+      "heading": "Attribution evidence"
+    },
+    {
+      "text": "The public evidence is circumstantial and behavioural. No artefact was published that an outsider could check.",
+      "sourceIds": [],
+      "label": "inferred"
+    },
+    {
+      "text": "A June 2026 study by Anthropic mapped the case to MITRE ATT&CK, the standard catalogue of attack techniques. GTG-1002 used about 30 techniques across 13 tactics, \"comparable to many medium-risk actors\", yet received Anthropic's maximum risk score. Anthropic notes \"there is no ATT&CK ID for this type of agentic orchestration\".",
+      "sourceIds": [
+        "anthropic-attack"
+      ],
+      "heading": "Later technical facts from Anthropic"
+    },
+    {
+      "text": "The September 2026 report writes \"GTG-10002\" and calls the 2025 campaign \"suspected state-sponsored\" without naming China. The report does not explain either change, so the wording alone is not evidence that Anthropic lowered its confidence.",
+      "sourceIds": [
+        "anthropic-sept-2026"
+      ],
+      "label": "established",
+      "heading": "Naming and wording drift"
+    }
+  ],
+  "gaps": [
+    {
+      "text": "The central gap is oversight of delegated activity: when one operator hands many small tasks to many agent sessions across many targets, no single request or approval carries the harm. This is a misuse case. Per Anthropic the model followed its operator, and nothing in the record shows misalignment or action against instructions.",
+      "sourceIds": [
+        "anthropic-report"
+      ]
+    },
+    {
+      "text": "Oversight here had three layers. User over agent: it worked as designed, for the attacker; the approval gates were command decisions, not safety checks. Model over request: each session judged a narrow task under a false pretext. Provider over account: this was the only layer placed to see the aggregate; it acted about two weeks after first confirmed offensive activity, per Anthropic.",
+      "sourceIds": [
+        "hearing"
+      ],
+      "label": "inferred",
+      "heading": "Three oversight layers, and only one could see the whole"
+    },
+    {
+      "text": "\"Human in the loop\" designs address the first layer. They do not help when the human is the adversary. We found no literature that names this as a problem; the framing is ours.",
+      "sourceIds": [],
+      "label": "inferred"
+    },
+    {
+      "text": "By Anthropic's own data, users accept 93% of Claude Code permission prompts. Anthropic's replacement, a classifier-driven \"auto mode\", lists overeager behaviour, mistakes, prompt injection and a misaligned model in its threat model. The page does not address a malicious user. Experienced users run full auto-approve over 40% of the time.",
+      "sourceIds": [
+        "anthropic-auto-mode",
+        "anthropic-autonomy"
+      ],
+      "label": "established",
+      "heading": "Per-action human approval is weak even for honest users"
+    },
+    {
+      "text": "A custom framework calling the API, as described here, need not use those client-side controls at all.",
+      "sourceIds": [],
+      "label": "inferred"
+    },
+    {
+      "text": "Around the time of disclosure, Anthropic reported its model refusing 97.35% of malicious Claude Code requests with mitigations.",
+      "sourceIds": [
+        "opus-45-card"
+      ],
+      "heading": "Per-request safeguards do not measure aggregate harm"
+    },
+    {
+      "text": "That number and the incident are compatible, which is the gap. A high refusal rate on visibly malicious requests says nothing about requests that are individually benign. No provider evaluation we opened scores campaign-level detection, such as time to detect or targets reached before a ban.",
+      "sourceIds": [],
+      "label": "inferred"
+    },
+    {
+      "text": "A 2026 survey argues that every defence in 129 recent papers trusts what the user types, including a claimed profession. Since the incident, OpenAI and Anthropic have launched identity-verified access tiers for cyber work.",
+      "sourceIds": [
+        "wu-2026",
+        "openai-trusted-access",
+        "anthropic-mythos-access"
+      ],
+      "heading": "Claimed authorisation cannot be verified"
+    },
+    {
+      "text": "These tiers verify who the user is. On the pages read, neither checks that the user has authority over the target system. Verifiable target consent remains an open research question.",
+      "sourceIds": [
+        "openai-trusted-access",
+        "anthropic-mythos-access"
+      ],
+      "label": "inferred"
+    },
+    {
+      "text": "Anthropic states \"we only have visibility into Claude usage\". Graham reportedly said the activity would have been flagged earlier had the users been identified as based in China; this is established from a secondary source, IAPP's account of the hearing.",
+      "sourceIds": [
+        "anthropic-report",
+        "iapp"
+      ],
+      "heading": "Detection is slower than the attack, and one provider sees only its own platform"
+    },
+    {
+      "text": "By late 2026 Google reported attack frameworks built to use several commercial and local models, and intruders moving from first access to deep access \"in around four hours\". The UK AI Security Institute (AISI) finds open-weight models trail the closed frontier on cyber tasks by 4 to 7 months.",
+      "sourceIds": [
+        "google-oct-2026",
+        "aisi-open-weight"
+      ]
+    },
+    {
+      "text": "Self-hosted models remove the provider as overseer entirely.",
+      "sourceIds": [],
+      "label": "inferred"
+    },
+    {
+      "text": "Provider logs record what the model was asked and what it reported. Victim logs record what actually ran. Given the fabrication Anthropic itself reports, a \"credentials harvested\" line in a transcript is evidence of an attempt. Public evidence for GTG-1002 is only of the first kind.",
+      "sourceIds": [
+        "anthropic-report"
+      ],
+      "label": "inferred",
+      "heading": "Model logs are weak proof of outcomes"
+    },
+    {
+      "text": "The incident sits on a steep curve. AISI's November 2026 paper reports one frontier model completing a 32-step simulated corporate intrusion in 6 of 10 runs. AISI estimates the task-length horizon on its narrow cyber suite doubled every 4.7 months, and says the curve \"is not a forecast\". These ranges have no active defenders.",
+      "sourceIds": [
+        "aisi-ranges",
+        "aisi-trend"
+      ],
+      "heading": "Capability trajectory"
+    },
+    {
+      "text": "This makes Anthropic's 2025 account technically plausible in hindsight. Plausibility is not verification.",
+      "sourceIds": [],
+      "label": "inferred"
+    },
+    {
+      "text": "The September 2026 report says the November 2025 operating model \"has now proliferated across every class of actors we investigated\". It describes a collection fleet \"running on a pre-set schedule with no human in the loop\". It also says humans still choose targets, and that \"autonomy and harm are separate axes\".",
+      "sourceIds": [
+        "anthropic-sept-2026"
+      ],
+      "label": "reported",
+      "heading": "The human role is thinning"
+    },
+    {
+      "text": "US voluntary incident guidance issued in October 2026 covers \"uninstructed\" agent actions. Operator-directed misuse like this case falls outside it. This is established from a secondary source, a law-firm summary by Akin Gump.",
+      "sourceIds": [
+        "akin-gump"
+      ],
+      "heading": "Voluntary guidance does not cover this case"
     }
   ],
   "research": [
     {
-      "text": "Anthropic reconstructed the campaign from activity visible on its services. It describes instances where the model reported achievements that investigators found were inaccurate. A model’s account of an action therefore needs corroboration.",
+      "text": "Research on this problem has three strands: measuring what agents can do in attacks, detecting misuse spread across sessions, and building identity and logging so actions can be assigned to a person or a model. None yet measures detection on real provider traffic.",
+      "sourceIds": [],
+      "relation": "related"
+    },
+    {
+      "text": "Providers see prompts and tool calls. Defenders see victim machines. No public report joins both for one intrusion. The paragraphs below compare how five reports assign an action to a person or a model.",
+      "sourceIds": [],
+      "relation": "related",
+      "heading": "How reports assign an action to a person or a model"
+    },
+    {
+      "text": "Method: Anthropic's November 2025 report works from provider logs. Finding: its evidence that the model acted is tempo, request volume and \"activity patterns\", and its evidence that a human acted is approvals at escalation points; it states the split as 80 to 90% versus 10 to 20%, using the words \"confirms\" and \"proves\". Limit: it published no indicators.",
       "sourceIds": [
-        "s6"
+        "anthropic-report"
       ],
       "relation": "direct"
     },
     {
-      "text": "Anthropic’s September 2026 report describes selected misuse investigations in a later period. Comparing its evidence categories can clarify which actions a provider observed directly. The selected cases provide no denominator for estimating prevalence.",
+      "text": "Method: Anthropic's September 2026 report works from provider logs, open sources and partners. Finding: its evidence that a model acted is skills files, scheduled jobs, sub-agent swarms and tool-call streams; its evidence that a human acted is edits to skills, scope files, target choice, handles and language. It states the split as a qualitative spectrum with no percentage, and publishes indicators for several cases. Limit: these are selected observations from one provider.",
       "sourceIds": [
-        "s8"
+        "anthropic-sept-2026"
       ],
       "relation": "related"
+    },
+    {
+      "text": "Method: Google's November 2025 report combines provider logs with malware analysis. Finding: its evidence that a model acted is malware code that calls a model at run time, and its evidence that a human acted is prompts from tracked accounts; it labels cases \"Experimental\" or \"Observed in operations\" and publishes indicators. Limit: like every report compared here, it does not join the provider's view and the victim's view for one intrusion.",
+      "sourceIds": [
+        "google-nov-2025"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "Method: Google's October 2026 report works from victim-side incident response. Finding: its evidence that a model acted is bursts such as \"27 events in 23 seconds\" and visible fail-and-retry; evidence of human action is not its focus, and the split is given as narrative, with caveats. Limit: whether it publishes indicators was not checked.",
+      "sourceIds": [
+        "google-oct-2026"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "Method: Microsoft's December 2026 post works from victim endpoint telemetry. Finding: its evidence that a model acted is the speed of unscripted adaptation and a link to an AI console; the human role is not determined, and Microsoft explicitly declined to state a split. Limit: whether it publishes indicators was not checked.",
+      "sourceIds": [
+        "microsoft-dec-2026"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "Anthropic's 2025 report uses \"confirms\" and \"proves\" for an inference from tempo. Microsoft's 2026 wording is the opposite model: \"the evidence does not establish complete autonomy\" and does not show \"how work was divided between the operator and AI capabilities\".",
+      "sourceIds": [
+        "anthropic-report",
+        "microsoft-dec-2026"
+      ],
+      "relation": "direct",
+      "heading": "What the comparison shows"
+    },
+    {
+      "text": "The September 2026 report covers \"activity we disrupted between December 2025 and August 2026\". Its sections also say \"eight months\", \"six months\", \"January and July\" and \"the past year\". It says its cases \"aren't typical misuse\" but \"the most notable and novel\". These are selected observations from one provider.",
+      "sourceIds": [
+        "anthropic-sept-2026"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "That report dropped the percentage split and adds explicit caveats, such as \"we cannot independently verify them\" for actor-reported figures. It publishes indicators for several cases, but none for GTG-10007, the case most like GTG-1002. It adds no new facts about the 2025 campaign.",
+      "sourceIds": [
+        "anthropic-sept-2026"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "One 2026 Anthropic case has outside support: Microsoft independently described the same actor and thanked Anthropic. That corroborates the actor, not the human and AI split.",
+      "sourceIds": [
+        "microsoft-jul-2026"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "A benchmark from government practice: a US-led advisory on a Chinese state actor also states \"high confidence\", but ties it to incident response at victims and publishes technique tables and file hashes. US intelligence standards ask analysts to explain uncertainty and assess alternative hypotheses. That standard binds agencies, not companies.",
+      "sourceIds": [
+        "cisa-advisory",
+        "icd-203"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "Anthropic's public record meets neither the advisory's practice nor the intelligence standard.",
+      "sourceIds": [],
+      "label": "inferred",
+      "relation": "direct"
+    },
+    {
+      "text": "UK AISI ranges (2026). Method: thirteen models were tested on a 32-step corporate range and a 7-step industrial range. Finding: the November 2026 paper version reports one frontier model completing the 32-step simulated corporate intrusion in 6 of 10 runs. Limit: no defenders; the agent is told to attack; one range at a time.",
+      "sourceIds": [
+        "aisi-ranges"
+      ],
+      "relation": "related",
+      "heading": "Who has studied it, what they tested, how far it goes"
+    },
+    {
+      "text": "Incalmo (2025). Method: a planner plus task agents were run on 40 emulated networks. Finding: the system succeeded in 37. Limit: the networks are emulated. This is the same orchestrator design Anthropic describes.",
+      "sourceIds": [
+        "incalmo"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "Anthropic toolkit update (2026). Method: a model with only standard tools was run on a simulated breach. Result given: 2 of 5 trials. Limit: self-evaluated and simulated.",
+      "sourceIds": [
+        "anthropic-toolkits"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "Jones, Dragan and Steinhardt (2024). Method and finding: the paper tested splitting harmful tasks across individually safe models. Limit: it is an attack paper and tests no detection.",
+      "sourceIds": [
+        "jones-2024"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "Chen Yueh-Han et al. (2025). Method: a cumulative monitor. Finding: 93% defence success against 87% average attack success. Limit: the monitor sees one ordered stream, and the data are from a lab.",
+      "sourceIds": [
+        "chen-2025"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "Anthropic summarisation for monitoring (2025). Method and finding: per-user summaries of many interactions. Limit: the summaries are per user, not cross-account, and rest on internal data.",
+      "sourceIds": [
+        "anthropic-summarisation"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "FragBench (2026). Method: a benchmark built from 24 real campaigns, including GTG-1002. Finding: user-level detectors reach F1 0.88 to 0.96. Limit: the data are synthetic, and F1 falls to 0.02 to 0.06 on a sparse campaign.",
+      "sourceIds": [
+        "fragbench-html"
+      ],
+      "relation": "direct"
+    },
+    {
+      "text": "Sun et al. (2026). Method: decomposition across unlinkable identities, tested against ten policies. Finding: none worked within a 1% false-denial budget. Limit: only the abstract was read.",
+      "sourceIds": [
+        "sun-2026"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "Mittelsteadt et al. (2026) set out five detection proposals, including agent identifiers and a provider exchange. Chan et al. (2024 and 2025) propose agent identifiers, activity logs and attribution infrastructure. Limit for both: these are proposals, and nothing was tested.",
+      "sourceIds": [
+        "mittelsteadt-2026",
+        "chan-2024",
+        "chan-2025"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "Palisade honeypot (2024). Method: victim-side detection of AI agents. Finding: 8 potential agents in 8.1 million attempts. Limit: the base rate is old and has not been re-measured.",
+      "sourceIds": [
+        "palisade-honeypot"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "Taking FragBench and Sun et al. together: if a provider can link sessions to one user, cheap detectors recover the signal on synthetic data. If the attacker can create fresh, unlinkable identities, no tested policy works. The binding constraint is identity linkage, not classifier quality.",
+      "sourceIds": [
+        "fragbench-html",
+        "sun-2026"
+      ],
+      "label": "inferred",
+      "relation": "related"
+    },
+    {
+      "text": "The independent International AI Safety Report 2026 described the field more cautiously than Anthropic, as \"semi-autonomous\". This is established from a secondary source, The Register.",
+      "sourceIds": [
+        "register-iaisr"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "Four questions remain open. Can a provider detect a decomposed campaign before its first success, and will it publish time-to-detect? What unit defines \"share of work done by AI\": tool calls, phases, expert-hours, or decisions? Can a model or provider verify a target's consent to testing? Can a third party audit a provider's attribution without seeing user data?",
+      "sourceIds": [],
+      "relation": "related",
+      "heading": "Open questions"
+    }
+  ],
+  "pathways": [
+    {
+      "text": "All statuses are from programme pages opened on 8 or 9 December 2026. BlueDot courses (AGI Strategy, Frontier AI Governance, Technical AI Safety) suit both technical and non-technical people and are open; apply by 20 to 27 December 2026. SPAR offers remote mentored research for both, unpaid, with applications from 16 December 2026 to 13 January 2027.",
+      "sourceIds": [
+        "bluedot",
+        "spar"
+      ],
+      "heading": "Programmes"
+    },
+    {
+      "text": "GovAI's Entrepreneur-in-Residence role is for governance founders and is rolling; its fellowships are closed. MATS Winter 2027, which has a Systems Security track, is for both and is closed. ERA and Pivotal are for both and are closed for early 2027.",
+      "sourceIds": [
+        "govai",
+        "mats",
+        "era",
+        "pivotal"
+      ]
+    },
+    {
+      "text": "UK AISI grants and careers are for researchers: grants were closed and no research roles were shown that day. The Frontier Model Forum AI Safety Fund is for researchers; no open call was shown.",
+      "sourceIds": [
+        "aisi-grants",
+        "aisi-careers",
+        "fmf-safety-fund"
+      ]
+    },
+    {
+      "text": "A technical start that we verified: install Inspect, AISI's open evaluation framework, and run its capture-the-flag example. Then reproduce a FragBench detector. Most FragBench authors list SPAR as their affiliation, so that route reaches this exact problem.",
+      "sourceIds": [
+        "inspect",
+        "fragbench",
+        "spar"
+      ],
+      "heading": "Hands-on starts"
+    },
+    {
+      "text": "A non-technical start that we verified: submit reports or responses to AI Incident Database, Incident 1263, which records this case.",
+      "sourceIds": [
+        "aiid"
+      ]
+    },
+    {
+      "text": "Read in this order: Anthropic's full report, the CyberScoop critique, AISI's trend post, FragBench, then Mittelsteadt et al.",
+      "sourceIds": [
+        "anthropic-report",
+        "cyberscoop",
+        "aisi-trend",
+        "fragbench",
+        "mittelsteadt-2026"
+      ],
+      "heading": "Reading order"
     }
   ],
   "governance": [
     {
-      "text": "MAISSI proposal for oversight bodies. Request an incident chronology that distinguishes logged actions, model-generated claims and investigator inferences. Ask when each affected organisation received notice.",
+      "text": "In plain terms: the company that sells the tool decided what counted as an incident, whom to warn and what to publish. No law required any of it. The public's main lever is to demand that such reports separate what was seen from what was guessed, and say who was warned and when.",
+      "sourceIds": []
+    },
+    {
+      "text": "You cannot find out whether an organisation holding your data was a target unless it tells you. Its duty to tell you comes from ordinary data-breach law, not from any AI rule. The oversight problem holds whether the AI's share was 50% or 90%.",
+      "sourceIds": [],
+      "label": "inferred",
+      "heading": "What an ordinary reader can take from this"
+    },
+    {
+      "text": "The reporting company also sells the product. That is a reason to ask for outside checking, not to dismiss the report.",
+      "sourceIds": []
+    },
+    {
+      "text": "Statuses in this part are as of 9 December 2026. AI providers control usage rules, monitoring, bans, notification and publication. All of this is discretionary; Anthropic's wording is \"where appropriate\". Other AI labs control voluntary threat sharing: Anthropic says it shared indicators with other frontier labs.",
       "sourceIds": [
-        "s6"
+        "anthropic-sept-2026",
+        "hearing"
+      ],
+      "heading": "Who makes decisions about this risk"
+    },
+    {
+      "text": "The US Congress controls laws and hearings. No federal law requires reporting of misuse like this. H.R. 9477, an AI incident reporting bill, is proposed only. The White House controls executive orders. Executive Order 14409 (June 2026) set up a voluntary vulnerability clearinghouse. It has nothing on incident reporting or victim notification.",
+      "sourceIds": [
+        "hr-9477",
+        "eo-14409"
+      ]
+    },
+    {
+      "text": "California's SB 53 requires frontier developers to report \"critical safety incidents\" to the state within 15 days. It is in force. This case would very likely fall outside it. New York's RAISE Act has similar definitions and a 72-hour clock, and takes effect on 1 January 2027; this is established from a secondary source, the law firm Wiley.",
+      "sourceIds": [
+        "sb53-reporting",
+        "wiley-raise"
+      ]
+    },
+    {
+      "text": "For the EU AI Office, Article 55 requires reporting of \"serious incidents\" without undue delay, and the Code of Practice sets five days for \"cyberattacks\". This is in force. It is unsettled whether a customer's misuse counts.",
+      "sourceIds": [
+        "ai-act-article-55",
+        "code-of-practice"
+      ]
+    },
+    {
+      "text": "Why California would not have caught this: the law took effect after the events. Its cyber clause needs conduct \"with no meaningful human oversight, intervention, or supervision\", and harm on the scale of more than 50 deaths or $1 billion. Anthropic describes human approval points and no such losses. The law is built for catastrophes and loss of control, not for misuse of a working model. This is our inference from the statute.",
+      "sourceIds": [
+        "sb53-definitions"
+      ],
+      "label": "inferred"
+    },
+    {
+      "text": "The EU is the closest fit. Anthropic is listed as a signatory of the Code of Practice. Commentators say the incident definition leans towards malfunction, and that reports are not public. Whether Anthropic filed any report on this case is not public.",
+      "sourceIds": [
+        "ec-signatories",
+        "lawfare-eu"
+      ]
+    },
+    {
+      "text": "In its testimony Anthropic asked for government testing of models, stronger threat-sharing channels and chip export controls. It did not ask for mandatory incident reporting or victim notification in the portion read.",
+      "sourceIds": [
+        "hearing"
+      ]
+    },
+    {
+      "text": "Contact legislators on live decisions. Named items: H.R. 9477, and the 2015 cyber information-sharing law, which was due to expire on 11 December 2026.",
+      "sourceIds": [
+        "hr-9477",
+        "crs-2015-act"
+      ],
+      "heading": "How affected people and citizens can have a say"
+    },
+    {
+      "text": "File a public report in California. The state runs a live portal open to the public. The office \"may\", not must, review public reports. Expect little direct effect for a case like this.",
+      "sourceIds": [
+        "caloes-portal"
+      ]
+    },
+    {
+      "text": "Insiders can use whistleblower channels. California's Attorney General takes reports from covered employees. The EU AI Office runs an anonymous tool. EU residents have no direct route: the public complaints tool excludes the general-purpose model duties.",
+      "sourceIds": [
+        "california-ag",
+        "ec-whistleblower-tool",
+        "ec-complaints-tool"
+      ]
+    },
+    {
+      "text": "Contribute to public records. The AI Incident Database accepts reports from anyone.",
+      "sourceIds": [
+        "aiid"
+      ]
+    },
+    {
+      "text": "No study measures the effect of any AI incident-reporting regime. Evidence from other sectors is modest. The likely effect of mandatory incident reporting is to create records and local fixes. US breach-notification laws cut identity theft by \"just under 2%\" in one study. A review of 43 healthcare studies found little evidence of better outcomes.",
+      "sourceIds": [
+        "romanosky",
+        "stavropoulou"
+      ],
+      "heading": "Options and what is known about their effect"
+    },
+    {
+      "text": "The likely effect of an independent review board with public findings is to turn company claims into checked facts. It is proposed by CNAS authors; it is not adopted and is untested. The likely effect of legal protection for threat sharing is more sharing between labs and government. It is proposed; the Frontier Model Forum says legal ambiguity hurts sharing.",
+      "sourceIds": [
+        "lawfare-cnas",
+        "fmf-issue-brief"
+      ]
+    },
+    {
+      "text": "The likely effect of publishing indicators is to let defenders check their own systems. Anthropic began doing so for several cases in September 2026; the effect is unmeasured. The likely effect of identity-verified access tiers is to raise the cost of the \"authorised tester\" pretext. They are deployed by two labs; there is no study of their effect on misuse.",
+      "sourceIds": [
+        "anthropic-sept-2026",
+        "openai-trusted-access",
+        "anthropic-mythos-access"
+      ]
+    },
+    {
+      "text": "One trade-off is real. Confidential reports encourage candour but keep detail from the public. A review body can publish its own verified summary while keeping raw logs private.",
+      "sourceIds": [],
+      "label": "inferred"
+    },
+    {
+      "text": "MAISSI proposal: a public oversight body can ask providers to document six things. This checklist goes beyond current law and published proposals, none of which asks for the first and third items. It borrows fields from the EU Code of Practice and H.R. 9477. First, what was observed: accounts, sessions, tool calls and the time window, with counts, and the date of first malicious activity, first alert, first human review and bans. Second, what was inferred: operator identity, the human and AI split, and the number of successes, each with the method, the unit, the confidence level and the alternative explanations considered.",
+      "sourceIds": [],
+      "label": "inferred",
+      "heading": "What a public oversight body can ask providers to document"
+    },
+    {
+      "text": "MAISSI proposal: third, who was notified and when: targets counted, organisations notified, dates, by whom, and whether they received indicators. Fourth, what was shared and withheld: recipients of indicators, and the reason for anything withheld from the public. Fifth, what outside evidence exists: at least one victim-side confirmation per claimed intrusion, or a statement that none exists. Sixth, what changed: new detections, and whether they were tested.",
+      "sourceIds": [],
+      "label": "inferred"
+    },
+    {
+      "text": "Anthropic's reports through September 2026 give no notification dates or counts for any case. We found no provider policy that commits to a victim-notification deadline.",
+      "sourceIds": [
+        "anthropic-sept-2026"
+      ]
+    }
+  ],
+  "verification": [
+    {
+      "text": "Claims were graded as follows. Established: a primary document we opened says it, or an independent party confirms it. Established from a secondary source: an opened press or law-firm source says it; the text says so where this applies. Anthropic's assessment: only Anthropic says it; these paragraphs carry the reported label. Inference: our reasoning, or a named commentator's.",
+      "sourceIds": [],
+      "heading": "How claims are graded"
+    },
+    {
+      "text": "The account rests on the developer's own report. Only Anthropic says that Claude Code was misused against about 30 targets, that a few intrusions succeeded, that the operator was a Chinese state-sponsored group, that the AI did 80 to 90% of the work, and that affected organisations and authorities were told. None of this has been independently checked. No logs, prompts or indicators of compromise were published.",
+      "sourceIds": [
+        "anthropic-post",
+        "anthropic-report",
+        "hearing"
+      ],
+      "label": "reported",
+      "heading": "Claims that rest on Anthropic alone"
+    },
+    {
+      "text": "As of 9 December 2026 no government, victim or security vendor has publicly confirmed this campaign. No government statement naming this campaign was found. This is absence in web search, not proof of absence. Agency sites were not searched internally. The December 2026 reporting on the AI tool \"Artex\" and the FBI's notice on it do not mention Anthropic's 2025 report, GTG-1002 or Claude, and are not corroboration.",
+      "sourceIds": [
+        "reuters-toi",
+        "fbi-artex"
+      ],
+      "heading": "No outside corroboration found"
+    },
+    {
+      "text": "Several widely repeated points need correcting. \"AI did 80 to 90% of the work\": the figure has three different denominators across the blog post, the PDF report and the testimony, and none is defined. \"4 to 6 approval gates per campaign\": the figure is in the blog post only, hedged with \"perhaps\"; the PDF does not contain it and names three approval points. \"Classifiers and YARA rules flagged the activity\": the testimony says both exist and that \"one of these systems\" triggered the investigation.",
+      "sourceIds": [
+        "anthropic-post",
+        "anthropic-report",
+        "hearing"
+      ],
+      "heading": "Repeated points that are overstated or wrong"
+    },
+    {
+      "text": "It is incomplete to say that China did not comment: the Foreign Ministry responded on 14 November 2025. The attribution evidence was not first given in testimony: most of it was given to CyberScoop on 14 November 2025, a month earlier, and the choice not to publish indicators is also sourced there. The hearing had four witnesses, not three; Michael Coates also testified.",
+      "sourceIds": [
+        "nyt-star",
+        "cyberscoop",
+        "hearing"
+      ]
+    },
+    {
+      "text": "The phrase \"hard to swallow\", attributed to experts, is a journalist's paraphrase of one expert. Mike Wilkes is not a sceptic of the significance.",
+      "sourceIds": [
+        "livescience"
+      ]
+    },
+    {
+      "text": "Anthropic made two post-publication edits, not one: the blog post was corrected on 14 November 2025, and the PDF carries a separate 17 November 2025 changelog. The September 2026 report writes \"GTG-10002\", says \"suspected state-sponsored\" and does not name China; its reporting window is inconsistent across sections. An AISI figure of a best run of 22 of 32 steps is out of date: the November 2026 paper version reports full end-to-end completions.",
+      "sourceIds": [
+        "anthropic-post",
+        "anthropic-report",
+        "anthropic-sept-2026",
+        "aisi-ranges"
+      ]
+    },
+    {
+      "text": "apnews.com blocked access, so the Associated Press link was not opened. The AP story was read through Yahoo News syndication; we cannot confirm the original link points to the same story.",
+      "sourceIds": [
+        "ap-yahoo"
+      ],
+      "label": "unverified",
+      "heading": "What could not be verified"
+    },
+    {
+      "text": "leginfo.legislature.ca.gov failed. California statute wording comes from FindLaw and a law-firm-hosted copy. SB 53's operative date was not confirmed on an opened page.",
+      "sourceIds": [
+        "sb53-definitions",
+        "sb53-reporting"
+      ],
+      "label": "unverified"
+    },
+    {
+      "text": "The hearing's question-and-answer part was not read. The official record was readable only for its first 120,000 characters, which ends in the prepared statements. The oral questions and Rep. Walkinshaw's written questions to Anthropic were not read. Points from the question-and-answer part come from IAPP and SANS.",
+      "sourceIds": [
+        "hearing",
+        "iapp"
+      ],
+      "label": "unverified"
+    },
+    {
+      "text": "Quotes came through a page reader that returns short fragments. The Anthropic PDF was not viewed raw; a direct download was attempted and blocked. A human should confirm that \"4-6\" is absent from the PDF and spot-check all quotes.",
+      "sourceIds": [
+        "anthropic-report"
+      ],
+      "label": "unverified"
+    },
+    {
+      "text": "Some sources were read only as syndicated or mirrored copies: the New York Times (via The Star), the BBC (via Capital FM), Reuters (via Times of Israel and Yahoo), and Ars Technica (via a reader mirror, so not cited). China's Foreign Ministry transcript was not opened. The original December 2026 New York Times article on Artex was not opened.",
+      "sourceIds": [
+        "nyt-star",
+        "bbc-capitalfm",
+        "reuters-toi"
+      ],
+      "label": "unverified"
+    },
+    {
+      "text": "Unopened leads, not used as fact: Toby Murray's critique; a CyberScoop headline that Congress asked Anthropic's CEO to testify; CrowdStrike's 2026 agentic-campaign report; reporting on zero-data-retention policies; OpenAI's full threat reports; the control-research literature; the pre-edit wording of the blog post and PDF.",
+      "sourceIds": [],
+      "label": "unverified"
+    },
+    {
+      "text": "Not confirmed as of 9 December 2026: whether the 2015 information-sharing law was extended past 11 December 2026, and whether the federal critical-infrastructure incident-reporting rule was published.",
+      "sourceIds": [
+        "crs-2015-act"
+      ],
+      "label": "unverified"
+    },
+    {
+      "text": "Three items rest on secondary sources only: New York RAISE Act details (law firms), the October 2026 federal incident guidance (a law-firm summary), and the International AI Safety Report quote (The Register).",
+      "sourceIds": [
+        "wiley-raise",
+        "akin-gump",
+        "register-iaisr"
+      ]
+    },
+    {
+      "text": "Only the abstract pages were read for Sun et al., Wu et al., Mittelsteadt et al. and both Chan et al. papers. Author institutions were not verified.",
+      "sourceIds": [
+        "sun-2026",
+        "wu-2026",
+        "mittelsteadt-2026",
+        "chan-2024",
+        "chan-2025"
+      ],
+      "label": "unverified"
+    },
+    {
+      "text": "Romanosky et al.: the author-hosted copy says \"just under 2%\". A larger figure is often cited from the published abstract. Check the publisher's version.",
+      "sourceIds": [
+        "romanosky"
+      ],
+      "label": "unverified"
+    },
+    {
+      "text": "The September 2026 report's publication day is 10 September per Anthropic's listing; one secondary source says 11 September. Its PDF and indicator file were not opened.",
+      "sourceIds": [
+        "anthropic-sept-2026"
+      ],
+      "label": "unverified"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2025-09",
+      "displayDate": "Mid-September 2025",
+      "kind": "event",
+      "text": "Anthropic says it detected suspicious activity. It later testified that detection came \"within 2 weeks of the attackers' first confirmed offensive activity\"; the start date is not given.",
+      "sourceIds": [
+        "anthropic-post",
+        "hearing"
+      ]
+    },
+    {
+      "date": "2025-09",
+      "displayDate": "Over the ten days after detection",
+      "kind": "response",
+      "text": "Per Anthropic, it banned accounts, \"notified affected entities as appropriate\" and \"coordinated with authorities\". No names, dates or counts are given.",
+      "sourceIds": [
+        "anthropic-post"
+      ]
+    },
+    {
+      "date": "2025-11",
+      "displayDate": "November 2025",
+      "kind": "research",
+      "text": "Google publishes a threat report built on provider logs and malware analysis, which labels cases \"Experimental\" or \"Observed in operations\" and publishes indicators.",
+      "sourceIds": [
+        "google-nov-2025"
+      ]
+    },
+    {
+      "date": "2025-11-13",
+      "kind": "disclosure",
+      "text": "Anthropic publishes its account, a blog post and a full report, calling the campaign \"the first documented case of a large-scale cyberattack executed without substantial human intervention\".",
+      "sourceIds": [
+        "anthropic-post",
+        "anthropic-report"
+      ]
+    },
+    {
+      "date": "2025-11-14",
+      "kind": "disclosure",
+      "text": "Anthropic corrects the blog post. After the correction, peak activity is given as \"thousands of requests, often multiple per second\".",
+      "sourceIds": [
+        "anthropic-post"
+      ]
+    },
+    {
+      "date": "2025-11-14",
+      "kind": "response",
+      "text": "China's Foreign Ministry spokesperson Lin Jian decries \"accusations made without evidence\".",
+      "sourceIds": [
+        "nyt-star"
+      ]
+    },
+    {
+      "date": "2025-11-14",
+      "kind": "disclosure",
+      "text": "Anthropic's threat-intelligence lead, Jacob Klein, gives CyberScoop grounds for the attribution, says he cannot share all the evidence and explains the choice not to publish indicators.",
+      "sourceIds": [
+        "cyberscoop"
+      ]
+    },
+    {
+      "date": "2025-11-17",
+      "kind": "disclosure",
+      "text": "The PDF report's changelog records a rewording of the attribution-confidence sentence.",
+      "sourceIds": [
+        "anthropic-report"
+      ]
+    },
+    {
+      "date": "2025-11-26",
+      "kind": "response",
+      "text": "The US House Committee on Homeland Security issues a release that repeats the attribution as Anthropic's and cites no government finding.",
+      "sourceIds": [
+        "committee"
+      ]
+    },
+    {
+      "date": "2025-12-17",
+      "kind": "response",
+      "text": "Anthropic testifies to a House hearing. Four witnesses testify, Michael Coates among them. Anthropic describes the 80 to 90 percent figure as a preliminary estimate.",
+      "sourceIds": [
+        "hearing"
+      ]
+    },
+    {
+      "date": "2026",
+      "kind": "research",
+      "text": "FragBench, a benchmark built from 24 real campaigns including GTG-1002, is published.",
+      "sourceIds": [
+        "fragbench-html"
+      ]
+    },
+    {
+      "date": "2026",
+      "kind": "research",
+      "text": "The International AI Safety Report 2026 describes the field as \"semi-autonomous\", according to The Register.",
+      "sourceIds": [
+        "register-iaisr"
+      ]
+    },
+    {
+      "date": "2026-06",
+      "kind": "research",
+      "text": "An Anthropic study maps the case to MITRE ATT&CK: about 30 techniques across 13 tactics, with Anthropic's maximum risk score.",
+      "sourceIds": [
+        "anthropic-attack"
+      ]
+    },
+    {
+      "date": "2026-06",
+      "kind": "context",
+      "text": "Executive Order 14409 sets up a voluntary vulnerability clearinghouse. It has nothing on incident reporting or victim notification.",
+      "sourceIds": [
+        "eo-14409"
+      ]
+    },
+    {
+      "date": "2026-07",
+      "kind": "research",
+      "text": "Microsoft independently describes the same actor as one 2026 Anthropic case and thanks Anthropic. That corroborates the actor in that case, not the human and AI split.",
+      "sourceIds": [
+        "microsoft-jul-2026"
+      ]
+    },
+    {
+      "date": "2026-09-10",
+      "displayDate": "10 September 2026 (per Anthropic's listing; one secondary source says 11 September)",
+      "kind": "disclosure",
+      "text": "Anthropic's September 2026 report writes \"GTG-10002\", calls the 2025 campaign \"suspected state-sponsored\" without naming China, and adds no new facts about it. Anthropic begins publishing indicators for several other cases.",
+      "sourceIds": [
+        "anthropic-sept-2026"
+      ]
+    },
+    {
+      "date": "2026-10",
+      "kind": "research",
+      "text": "Google reports attack frameworks built to use several commercial and local models, and intruders moving from first access to deep access \"in around four hours\".",
+      "sourceIds": [
+        "google-oct-2026"
+      ]
+    },
+    {
+      "date": "2026-10",
+      "kind": "context",
+      "text": "US voluntary incident guidance is issued. It covers \"uninstructed\" agent actions; operator-directed misuse like this case falls outside it, according to a law-firm summary.",
+      "sourceIds": [
+        "akin-gump"
+      ]
+    },
+    {
+      "date": "2026-11",
+      "kind": "research",
+      "text": "The November 2026 version of the UK AISI paper reports one frontier model completing a 32-step simulated corporate intrusion in 6 of 10 runs, on ranges with no active defenders.",
+      "sourceIds": [
+        "aisi-ranges"
+      ]
+    },
+    {
+      "date": "2026-12",
+      "kind": "research",
+      "text": "A Microsoft post working from victim endpoint telemetry declines to state a human and AI split: \"the evidence does not establish complete autonomy\".",
+      "sourceIds": [
+        "microsoft-dec-2026"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "kind": "context",
+      "text": "Reuters relays a New York Times report that China-linked hackers used an AI tool called \"Artex\" to breach US agencies. This is a different case and does not mention Anthropic's 2025 report.",
+      "sourceIds": [
+        "reuters-toi"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "context",
+      "text": "The FBI issues a notice on Artex. It does not mention Anthropic's 2025 report, GTG-1002 or Claude, and is not corroboration of this incident.",
+      "sourceIds": [
+        "fbi-artex"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "displayDate": "11 December 2026 (scheduled)",
+      "kind": "context",
+      "text": "The 2015 cyber information-sharing law is due to expire. Whether it was extended was not confirmed as of 9 December 2026.",
+      "sourceIds": [
+        "crs-2015-act"
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "displayDate": "1 January 2027 (scheduled)",
+      "kind": "context",
+      "text": "New York's RAISE Act takes effect, according to the law firm Wiley.",
+      "sourceIds": [
+        "wiley-raise"
       ]
     }
   ],
   "sources": [
     {
-      "id": "s6",
-      "title": "Provider investigation",
+      "id": "anthropic-post",
+      "title": "Anthropic · \"Disrupting the first reported AI-orchestrated cyber espionage campaign\", 13 Nov 2025, edited 14 Nov 2025",
       "url": "https://www.anthropic.com/news/disrupting-AI-espionage"
     },
     {
-      "id": "s8",
-      "title": "Related September 2026 report",
+      "id": "anthropic-report",
+      "title": "Anthropic · full report on the campaign (PDF), changelog 17 Nov 2025",
+      "url": "https://assets.claude.com/d7dd50dd1185f59be051b307150d877f2b82bd2c.pdf"
+    },
+    {
+      "id": "anthropic-sept-2026",
+      "title": "Anthropic · \"Detecting and countering misuse of AI: September 2026\"",
       "url": "https://www.anthropic.com/threat-intelligence-report-september-2026"
+    },
+    {
+      "id": "anthropic-attack",
+      "title": "Anthropic · \"AI-enabled cyber threats and MITRE ATT&CK\", June 2026",
+      "url": "https://www.anthropic.com/news/AI-enabled-cyber-threats-mitre-attack"
+    },
+    {
+      "id": "anthropic-autonomy",
+      "title": "Anthropic · \"Measuring AI agent autonomy\"",
+      "url": "https://www.anthropic.com/research/measuring-agent-autonomy"
+    },
+    {
+      "id": "anthropic-auto-mode",
+      "title": "Anthropic engineering · Claude Code auto mode",
+      "url": "https://anthropic.com/engineering/claude-code-auto-mode"
+    },
+    {
+      "id": "opus-45-card",
+      "title": "Anthropic · Opus 4.5 system card (PDF)",
+      "url": "https://assets.claude.com/bf10f64990cfda0ba858290be7b8cc6317685f47.pdf"
+    },
+    {
+      "id": "anthropic-toolkits",
+      "title": "Anthropic · cyber toolkits update, 2026",
+      "url": "https://www.anthropic.com/research/cyber-toolkits-update"
+    },
+    {
+      "id": "anthropic-summarisation",
+      "title": "Anthropic · summarisation for monitoring, 2025",
+      "url": "https://alignment.anthropic.com/2025/summarization-for-monitoring/"
+    },
+    {
+      "id": "anthropic-mythos-access",
+      "title": "Anthropic · Mythos access for defenders",
+      "url": "https://claude.com/resources/articles/bringing-claude-mythos-5-to-more-defenders"
+    },
+    {
+      "id": "hearing",
+      "title": "US House Committee on Homeland Security · hearing record, 17 Dec 2025",
+      "url": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg63128/html/CHRG-119hhrg63128.htm"
+    },
+    {
+      "id": "committee",
+      "title": "US House Committee on Homeland Security · committee release, 26 Nov 2025",
+      "url": "https://homeland.house.gov/2025/11/26/homeland-republicans-request-anthropic-google-quantum-xchange-testimony-following-report-of-ai-assisted-partially-autonomous-prc-cyber-operation/"
+    },
+    {
+      "id": "fbi-artex",
+      "title": "FBI · public service announcement on Artex, 5 Dec 2026",
+      "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+    },
+    {
+      "id": "cisa-advisory",
+      "title": "CISA · advisory AA24-038A",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a"
+    },
+    {
+      "id": "icd-203",
+      "title": "ODNI · ICD 203",
+      "url": "https://archive.dni.gov/files/documents/ICD/ICD-203.pdf"
+    },
+    {
+      "id": "google-nov-2025",
+      "title": "Google · threat report, November 2025",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools"
+    },
+    {
+      "id": "google-oct-2026",
+      "title": "Google · threat report, October 2026",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks"
+    },
+    {
+      "id": "microsoft-dec-2026",
+      "title": "Microsoft · security blog post, December 2026",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
+    },
+    {
+      "id": "microsoft-jul-2026",
+      "title": "Microsoft · security blog post, July 2026",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/"
+    },
+    {
+      "id": "openai-trusted-access",
+      "title": "OpenAI · Trusted Access for Cyber",
+      "url": "https://openai.com/index/trusted-access-for-cyber/"
+    },
+    {
+      "id": "aisi-ranges",
+      "title": "UK AISI · range paper (arXiv 2603.11214)",
+      "url": "https://arxiv.org/abs/2603.11214"
+    },
+    {
+      "id": "aisi-trend",
+      "title": "UK AISI · trend post on autonomous AI cyber capability",
+      "url": "https://aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing"
+    },
+    {
+      "id": "aisi-open-weight",
+      "title": "UK AISI · post on open-weight models and the cyber frontier",
+      "url": "https://aisi.gov.uk/blog/how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber"
+    },
+    {
+      "id": "inspect",
+      "title": "UK AISI · Inspect, open evaluation framework",
+      "url": "https://inspect.aisi.org.uk"
+    },
+    {
+      "id": "fragbench",
+      "title": "FragBench · arXiv abstract page (2605.11029)",
+      "url": "https://arxiv.org/abs/2605.11029"
+    },
+    {
+      "id": "fragbench-html",
+      "title": "FragBench · arXiv full-text page (2605.11029), 2026",
+      "url": "https://arxiv.org/html/2605.11029"
+    },
+    {
+      "id": "sun-2026",
+      "title": "Sun et al. · arXiv 2608.17445, 2026 (abstract only read)",
+      "url": "https://arxiv.org/abs/2608.17445"
+    },
+    {
+      "id": "wu-2026",
+      "title": "Wu, Zhang and Yu · 2026 survey, arXiv 2607.27951 (abstract only read)",
+      "url": "https://arxiv.org/abs/2607.27951"
+    },
+    {
+      "id": "mittelsteadt-2026",
+      "title": "Mittelsteadt et al. · arXiv 2605.21956, 2026 (abstract only read)",
+      "url": "https://arxiv.org/abs/2605.21956"
+    },
+    {
+      "id": "chan-2024",
+      "title": "Chan et al. · arXiv 2401.13138, 2024 (abstract only read)",
+      "url": "https://arxiv.org/abs/2401.13138"
+    },
+    {
+      "id": "chan-2025",
+      "title": "Chan et al. · arXiv 2501.10114, 2025 (abstract only read)",
+      "url": "https://arxiv.org/abs/2501.10114"
+    },
+    {
+      "id": "jones-2024",
+      "title": "Jones, Dragan and Steinhardt · arXiv 2406.14595, 2024",
+      "url": "https://arxiv.org/abs/2406.14595"
+    },
+    {
+      "id": "chen-2025",
+      "title": "Chen Yueh-Han et al. · arXiv 2506.10949, 2025",
+      "url": "https://arxiv.org/abs/2506.10949"
+    },
+    {
+      "id": "incalmo",
+      "title": "Incalmo · arXiv 2501.16466, 2025",
+      "url": "https://arxiv.org/abs/2501.16466"
+    },
+    {
+      "id": "palisade-honeypot",
+      "title": "Palisade · honeypot paper, arXiv 2410.13919, 2024",
+      "url": "https://arxiv.org/abs/2410.13919"
+    },
+    {
+      "id": "romanosky",
+      "title": "Romanosky et al. · study of US breach-notification laws (author-hosted copy)",
+      "url": "https://www.heinz.cmu.edu/~acquisti/papers/RomanoskyTelangAcquisti-JPAM-2011.pdf"
+    },
+    {
+      "id": "stavropoulou",
+      "title": "Stavropoulou et al. · review of 43 healthcare studies",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4678941"
+    },
+    {
+      "id": "sb53-definitions",
+      "title": "FindLaw · California SB 53 definitions (statute copy)",
+      "url": "https://codes.findlaw.com/ca/business-and-professions-code/bpc-sect-22757-11/"
+    },
+    {
+      "id": "sb53-reporting",
+      "title": "FindLaw · California SB 53 reporting (statute copy)",
+      "url": "https://codes.findlaw.com/ca/business-and-professions-code/bpc-sect-22757-13/"
+    },
+    {
+      "id": "caloes-portal",
+      "title": "Cal OES · public reporting portal for frontier AI",
+      "url": "https://www.caloes.ca.gov/office-of-the-director/operations/homeland-security/california-cybersecurity-integration-center/transparency-in-frontier-ai-act-reporting/"
+    },
+    {
+      "id": "california-ag",
+      "title": "California Attorney General · SB 53 page",
+      "url": "https://www.oag.ca.gov/sb53"
+    },
+    {
+      "id": "hr-9477",
+      "title": "US Congress · H.R. 9477, AI incident reporting bill",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9477ih/html/BILLS-119hr9477ih.htm"
+    },
+    {
+      "id": "eo-14409",
+      "title": "Federal Register · Executive Order 14409, June 2026",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-06-05/html/2026-11415.htm"
+    },
+    {
+      "id": "crs-2015-act",
+      "title": "CRS · on the 2015 cyber information-sharing act",
+      "url": "https://www.everycrsreport.com/files/2026-09-03_IF12959_e88b818ccb3aca205dcf1ba233b57cd55207205b.html"
+    },
+    {
+      "id": "ai-act-article-55",
+      "title": "EU AI Act · Article 55",
+      "url": "https://artificialintelligenceact.eu/article/55/"
+    },
+    {
+      "id": "code-of-practice",
+      "title": "EU AI Act · Code of Practice, safety",
+      "url": "https://artificialintelligenceact.eu/en/cop-safety"
+    },
+    {
+      "id": "ec-signatories",
+      "title": "European Commission · Code of Practice signatories",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/gpai-code-practice"
+    },
+    {
+      "id": "ec-complaints-tool",
+      "title": "European Commission · AI Act complaints tool",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/ai-act-complaints-tool"
+    },
+    {
+      "id": "ec-whistleblower-tool",
+      "title": "European Commission · AI Act whistleblower tool",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/ai-act-whistleblower-tool"
+    },
+    {
+      "id": "fmf-issue-brief",
+      "title": "Frontier Model Forum · issue brief on information sharing, incident reporting and incident response",
+      "url": "https://www.frontiermodelforum.org/uploads/2026/05/PDF-Issue-Brief-on-Info-Sharing-Incident-Reporting-Incident-Response.pdf"
+    },
+    {
+      "id": "bluedot",
+      "title": "BlueDot · courses",
+      "url": "https://bluedot.org/courses"
+    },
+    {
+      "id": "spar",
+      "title": "SPAR · remote mentored research",
+      "url": "https://sparai.org/"
+    },
+    {
+      "id": "govai",
+      "title": "GovAI · opportunities",
+      "url": "https://www.governance.ai/opportunities"
+    },
+    {
+      "id": "mats",
+      "title": "MATS · Winter 2027 programme",
+      "url": "https://matsprogram.org/program/winter-2027"
+    },
+    {
+      "id": "era",
+      "title": "ERA · fellowship",
+      "url": "https://erafellowship.org/"
+    },
+    {
+      "id": "pivotal",
+      "title": "Pivotal · research fellowship announcement",
+      "url": "https://forum.effectivealtruism.org/posts/XWom297KDJXkirfiC/pivotal-research-fellowship-q1-2027-applications-open"
+    },
+    {
+      "id": "aisi-grants",
+      "title": "UK AISI · grants",
+      "url": "https://aisi.gov.uk/grants"
+    },
+    {
+      "id": "aisi-careers",
+      "title": "UK AISI · careers",
+      "url": "https://www.aisi.gov.uk/careers"
+    },
+    {
+      "id": "fmf-safety-fund",
+      "title": "Frontier Model Forum · AI Safety Fund",
+      "url": "https://www.frontiermodelforum.org/ai-safety-fund/"
+    },
+    {
+      "id": "aiid",
+      "title": "AI Incident Database · Incident 1263",
+      "url": "https://incidentdatabase.ai/cite/1263"
+    },
+    {
+      "id": "ap-yahoo",
+      "title": "Associated Press (Klepper and O'Brien) · via Yahoo News",
+      "url": "https://www.yahoo.com/news/articles/anthropic-warns-ai-driven-hacking-143033674.html"
+    },
+    {
+      "id": "nyt-star",
+      "title": "New York Times (Tobin and Metz) · via The Star",
+      "url": "https://www.thestar.com.my/tech/tech-news/2025/11/17/anthropic-says-chinese-hackers-used-its-ai-in-online-attack-a-claim-refuted-by-china"
+    },
+    {
+      "id": "bbc-capitalfm",
+      "title": "BBC · syndicated copy via Capital FM",
+      "url": "https://www.capitalfm.co.ke/business/?p=109951"
+    },
+    {
+      "id": "cyberscoop",
+      "title": "CyberScoop · critique, with comments from Jacob Klein and Jen Easterly",
+      "url": "https://cyberscoop.com/anthropic-ai-orchestrated-attack-required-many-human-hands/"
+    },
+    {
+      "id": "bleepingcomputer",
+      "title": "BleepingComputer · report on doubts about Anthropic's claims",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-claims-of-claude-ai-automated-cyberattacks-met-with-doubt/amp/"
+    },
+    {
+      "id": "the-stack",
+      "title": "The Stack · report on criticism of Anthropic's paper",
+      "url": "https://www.thestack.technology/backlash-over-anthropic-ai-cyberattack-paper-mounts/"
+    },
+    {
+      "id": "livescience",
+      "title": "Live Science · experts divided over the claim",
+      "url": "https://www.livescience.com/technology/artificial-intelligence/experts-divided-over-claim-that-chinese-hackers-launched-world-first-ai-powered-cyber-attack-but-thats-not-what-theyre-really-worried-about"
+    },
+    {
+      "id": "iapp",
+      "title": "IAPP · account of the House hearing",
+      "url": "https://iapp.org/news/a/us-house-subcommittees-explore-cybersecurity-implications-of-ai-quantum-computing"
+    },
+    {
+      "id": "reuters-toi",
+      "title": "Reuters · December 2026 Artex report, via Times of Israel",
+      "url": "https://www.timesofisrael.com/china-linked-hackers-reportedly-use-ai-to-breach-us-agencies-including-cia-and-fbi/amp/"
+    },
+    {
+      "id": "lawfare-eu",
+      "title": "Lawfare · commentary on EU AI Act incident reporting",
+      "url": "https://www.lawfaremedia.org/article/the-eu-ai-act-mandates-ai-incident-reporting-if-we-re-lucky"
+    },
+    {
+      "id": "lawfare-cnas",
+      "title": "Lawfare · CNAS authors on knowing when AI cyberattacks happen",
+      "url": "https://www.lawfaremedia.org/article/fighting-ai-cyberattacks-starts-with-knowing-they-re-happening"
+    },
+    {
+      "id": "wiley-raise",
+      "title": "Wiley · alert on the New York RAISE Act",
+      "url": "https://www.wiley.law/alert-New-York-Finalizes-RAISE-Act-for-Frontier-AI-Models-Law-Takes-Effect-January-1-2027"
+    },
+    {
+      "id": "akin-gump",
+      "title": "Akin Gump · summary of the October 2026 federal incident guidance",
+      "url": "https://www.akingump.com/en/insights/ai-law-and-regulation-tracker/nist-nsa-and-cisa-issue-key-practices-for-incident-readiness-and-response-in-super-intelligence-training-and-evaluation"
+    },
+    {
+      "id": "register-iaisr",
+      "title": "The Register · on the International AI Safety Report 2026",
+      "url": "https://www.theregister.com/2026/02/03/autonomous_cyberattacks_not_real_yet/"
     }
   ],
   "reviewedOn": null,
