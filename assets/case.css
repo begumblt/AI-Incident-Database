@@ -1,18 +1,30 @@
-/* Incident pages, and the marks they share with the overview, in the Munich AI Safety
-   style (tokens.css, timeline.css). Shared marks: verification labels, kind labels,
+/* Faultwake incident pages, and the marks they share with the overview
+   (tokens.css, timeline.css). Shared marks: verification labels, kind labels,
    the dated timeline, tags, TODO marks, the "work on this" band. Page layout is
    scoped to body.case-page. */
 @import url("timeline.css");
 
 :root {
   /* One colour per kind of dated entry: its label and its dot. */
-  --k-event: #1747c2;
+  --k-event: #1d4f91;
   --k-disclosure: #a2570f;
   --k-response: #17703c;
   --k-research: #6a3fc8;
   --k-context: #5d6f87;
-  --paper: #ffffff;
 }
+
+html[data-mode="dark"], [data-theme="dark"]:not(:root) {
+  --k-event: #8fbcf2;
+  --k-disclosure: #e7a867;
+  --k-response: #73c895;
+  --k-research: #b9a2f2;
+  --k-context: #a3adb6;
+}
+html[data-mode="dark"] .vlabel-established { background: #173a26; color: #9fdcb5; }
+html[data-mode="dark"] .vlabel-reported { background: #3d2f12; color: #f0cf8a; }
+html[data-mode="dark"] .vlabel-inferred { color: #b8d3f5; }
+html[data-mode="dark"] .vlabel-unverified { color: #f3a39b; border-color: #8a4a45; }
+html[data-mode="dark"] .todo { background: #3d2f12; color: #f0cf8a; }
 
 /* ---------------------------------------------------------------- shared marks */
 
@@ -36,7 +48,7 @@
 }
 .vlabel-established { background: #def2e4; color: #145a2e; }
 .vlabel-reported    { background: #fbecc9; color: #6b4300; }
-.vlabel-inferred    { background: var(--accent-soft); color: #12379a; }
+.vlabel-inferred    { background: var(--accent-soft); color: #173f75; }
 .vlabel-unverified  { background: var(--paper); color: #8a1f1f; border: 1px dashed #c98f8f; }
 .legend { font-size: .88rem; color: var(--muted); }
 .legend summary { cursor: pointer; color: var(--accent); font-weight: 600; width: fit-content; }
@@ -74,9 +86,9 @@
   width: 12px; height: 12px; border-radius: 50%; transform: translate(-50%, -50%);
   background: var(--paper); border: 3px solid var(--dot); box-sizing: border-box;
 }
-.tle-anchor::after { width: 18px; height: 18px; background: var(--dot); border: 4px solid var(--paper); box-shadow: 0 0 0 2px var(--dot); }
+.tle-anchor::after { width: 16px; height: 16px; background: var(--text); border: 4px solid var(--paper); box-shadow: 0 0 0 2px var(--text); }
 .tle-plain::after { border-color: var(--muted); border-width: 2px; }
-.tle-date { justify-self: end; text-align: right; font: 600 .9rem/1.6 var(--font-text); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tle-date { justify-self: end; text-align: right; font: 500 .82rem/1.75 var(--font-mono); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .tle-date span { display: block; font-weight: 400; font-size: .8rem; }
 .tle-anchor .tle-date { color: var(--text); }
 .tle-body { font-size: 1rem; line-height: 1.6; }
@@ -113,18 +125,28 @@ a.tle-domain:hover { color: var(--accent); text-decoration: underline; }
 
 /* ---------------------------------------------------------------- incident page */
 
-/* Network drawing: the motif of munichaisafety.com's hero; faint behind the incident hero. */
-.net { position: absolute; inset: 0; width: 100%; height: 100%; }
-.net-lines line { stroke: var(--accent); stroke-width: 1.2; opacity: .28; }
-.net-dots circle { fill: var(--accent); opacity: .55; }
-.net-dots .pulse { opacity: .9; transform-box: fill-box; transform-origin: center; animation: pulse 20s ease-in-out infinite; }
-@keyframes pulse { 0%, 100% { transform: scale(1); } 8% { transform: scale(1.9); } 16% { transform: scale(1); } }
+/* The signal wave (wave_svg in case_page.py): the logo's line, drawn wide, with a red
+   pulse that travels along it. Static when the reader prefers reduced motion. */
+.wave { display: block; width: 100%; height: 100%; overflow: visible; }
+.wave-base { fill: none; stroke: var(--border); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.wave-line { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.wave-pulse { fill: none; stroke: var(--signal); stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke;
+  stroke-dasharray: 36 1000; stroke-dashoffset: 36; animation: wave-run 10s linear infinite; opacity: .85; }
+.wave-dot { fill: var(--signal); }
+.wave-label { fill: var(--muted); font-family: var(--font-mono); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }
+.wave-leader { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+.wave-narrow { display: none; }
+@media (max-width: 860px) { .wave-wide .wave-label { font-size: 23px !important; } }
+@media (max-width: 520px) { .wave-wide { display: none; } .wave-narrow { display: block; } }
+.wave-halo { fill: var(--signal); opacity: .16; transform-box: fill-box; transform-origin: center; animation: halo 4.5s ease-in-out infinite; }
+@keyframes wave-run { to { stroke-dashoffset: -1000; } }
+@keyframes halo { 0%, 100% { transform: scale(1); opacity: .16; } 50% { transform: scale(1.6); opacity: .06; } }
 .case-hero { position: relative; overflow: hidden; padding: var(--space-8) 0 var(--space-6); background: var(--surface); border-bottom: 1px solid var(--border); }
 .case-hero > .wrap { position: relative; }
-.case-hero-art { position: absolute; top: 0; right: max(0px, calc((100vw - 1200px) / 2 - 40px)); width: min(42vw, 560px); aspect-ratio: 56 / 44; opacity: .45; pointer-events: none;
+.case-hero-art { position: absolute; left: 0; right: 0; bottom: 0; height: 90px; opacity: .55; pointer-events: none;
   -webkit-mask-image: linear-gradient(to left, #000 40%, transparent); mask-image: linear-gradient(to left, #000 40%, transparent); }
 @media (max-width: 960px) { .case-hero-art { display: none; } }
-.crumbs { margin: 0 0 var(--space-3); font-size: .92rem; color: var(--muted); }
+.crumbs { margin: 0 0 var(--space-3); font: 500 .82rem/1.6 var(--font-mono); color: var(--muted); }
 .crumbs a { font-weight: 600; text-decoration: none; }
 .crumbs a:hover { text-decoration: underline; }
 .hero-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--space-2); }
@@ -207,7 +229,20 @@ a.tle-domain:hover { color: var(--accent); text-decoration: underline; }
 .next-credit a { color: inherit; }
 
 /* "Waiting for human review" bar under the header, on drafts only. */
-.review-notice { background: #fdf3e1; border-bottom: 1px solid #ecd3a3; color: #5a3a06; }
-.review-notice p { margin: 0; padding: 12px 0; font-size: .95rem; line-height: 1.5; }
+.review-notice { background: var(--notice-bg); border-bottom: 1px solid var(--border); color: var(--notice-fg); }
+.review-notice p { position: relative; margin: 0; padding: 11px 0 11px 20px; font-size: .93rem; line-height: 1.5; }
+.review-notice p::before { content: ""; position: absolute; left: 2px; top: 1.1em; width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--muted); box-sizing: border-box; }
 .review-notice a { color: inherit; font-weight: 600; }
-[data-theme="dark"] .review-notice { background: #3a2a0c; border-color: #6b4c14; color: #f6dfb0; }
+
+/* Severity meter (record field `severity`): four rising bars filled in red up to the
+   level, with the level's name. The bars are a signal-strength meter, the logo's idea. */
+.sev { display: inline-flex; align-items: center; gap: 7px; font: 600 .8rem/1.5 var(--font-text); color: var(--text); white-space: nowrap; vertical-align: middle; }
+.sev-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 13px; }
+.sev-bars i { display: block; width: 4px; border-radius: 1px; background: var(--border); }
+.sev-bars i:nth-child(1) { height: 5px; } .sev-bars i:nth-child(2) { height: 8px; }
+.sev-bars i:nth-child(3) { height: 11px; } .sev-bars i:nth-child(4) { height: 14px; }
+.sev-1 .on { background: var(--sev-1); } .sev-2 .on { background: var(--sev-2); }
+.sev-3 .on { background: var(--sev-3); } .sev-4 .on { background: var(--sev-4); }
+.sev-state { font: 500 .72rem/1.5 var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (forced-colors: active) { .sev-bars i { border: 1px solid CanvasText; } .sev-bars .on { background: CanvasText; } }

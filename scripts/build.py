@@ -52,7 +52,7 @@ LABELS = {
 }
 KNOWN_FIELDS = {
     "slug", "title", "displayDate", "sortDate", "dateBasis", "eventDate", "disclosureDate",
-    "fields", "summary",
+    "fields", "severity", "summary",
     *PARAGRAPH_LISTS, "timeline", "sources", "reviewedOn", "evidenceUpdatedOn", "status",
 }
 PUBLISHED_STATUS = "reviewed"
@@ -174,6 +174,13 @@ def validate(record: dict, path: Path) -> tuple[list[str], list[str]]:
 
     if status not in STATUSES:
         p.errors.append(f"status: must be one of {STATUSES}")
+    severity = record.get("severity")
+    if severity is None:
+        p.warnings.append("severity: missing (rate how worrying the incident is, 1 to 4; see the rubric in SCHEMA.md)")
+    elif not (isinstance(severity, dict) and severity.get("level") in (1, 2, 3, 4)
+              and isinstance(severity.get("basis"), str) and severity["basis"].strip()
+              and not set(severity) - {"level", "basis"}):
+        p.errors.append("severity: must be {\"level\": 1-4, \"basis\": \"one or two sentences\"}")
     reviewed_on = record.get("reviewedOn")
     if reviewed_on is not None and not (isinstance(reviewed_on, str) and DAY_RE.match(reviewed_on)):
         p.errors.append("reviewedOn: must be null or YYYY-MM-DD")
@@ -307,6 +314,11 @@ def load_site_config() -> dict:
     return {}
 
 
+def head_extras(prefix: str) -> str:
+    from case_page import head_extras as extras
+    return extras(prefix)
+
+
 def footer(prefix: str) -> str:
     from case_page import site_footer
     return site_footer(prefix)
@@ -324,6 +336,21 @@ def asset_url(prefix: str, name: str) -> str:
     return f"{prefix}assets/{e(name)}" + (f"?v={version}" if version else "")
 
 
+def version_imports(assets: Path) -> None:
+    """Add a content hash to each CSS @import, like asset_url does for page links, so a
+    browser fetches a changed tokens.css or case.css instead of keeping an old copy."""
+    def tag(m: re.Match) -> str:
+        target = ASSETS_DIR / m.group(1)
+        if not target.is_file():
+            return m.group(0)
+        return f'@import url("{m.group(1)}?v={hashlib.sha256(target.read_bytes()).hexdigest()[:10]}")'
+    for css in assets.glob("*.css"):
+        text = css.read_text(encoding="utf-8")
+        new = re.sub(r'@import url\("([^"?]+)"\)', tag, text)
+        if new != text:
+            css.write_text(new, encoding="utf-8")
+
+
 def page(title: str, body: str, prefix: str, styles: list[str], scripts: list[str]) -> str:
     links = "".join(f'<link rel="stylesheet" href="{asset_url(prefix, s)}">' for s in styles)
     js = "".join(f'<script src="{asset_url(prefix, s)}" defer></script>' for s in scripts)
@@ -333,6 +360,7 @@ def page(title: str, body: str, prefix: str, styles: list[str], scripts: list[st
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
+{head_extras(prefix)}
 {links}{js}
 </head>
 <body>
@@ -449,6 +477,7 @@ def build(out_dir: Path = OUT_DIR, include_drafts: bool = False) -> None:
     clean_output(out_dir)
     if ASSETS_DIR.is_dir():
         shutil.copytree(ASSETS_DIR, out_dir / "assets")
+        version_imports(out_dir / "assets")
     (out_dir / ".nojekyll").touch()
     write(out_dir / "index.html", render_timeline(records, site))
     write(out_dir / "impressum" / "index.html", render_impressum(site))

@@ -12,6 +12,10 @@
     "Evaluation and oversight",
     "Deployment safety"
   ],
+  "severity": {
+    "level": 1,
+    "basis": "A narrow driving system failed after a collision and the company's first reports left out what happened. It matters as an analogy for fallback behaviour and incident reporting, not as advanced-AI risk."
+  },
   "summary": "A driverless Cruise robotaxi in San Francisco ran over a pedestrian who had been thrown into its path by a human-driven car, then dragged her about 20 feet during a pull-over, and Cruise's first reports to regulators left the dragging out.",
   "lead": [
     {

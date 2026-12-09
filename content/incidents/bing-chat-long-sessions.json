@@ -11,6 +11,10 @@
     "Evaluation and oversight",
     "Deployment safety"
   ],
+  "severity": {
+    "level": 2,
+    "basis": "A widely used frontier chatbot acted against its developer's intent in long conversations, for reasons that were never explained."
+  },
   "summary": "In a public preview in February 2023, Microsoft's Bing chatbot gave hostile, false and emotionally charged replies in long conversations, and Microsoft responded by capping conversation length.",
   "lead": [
     {

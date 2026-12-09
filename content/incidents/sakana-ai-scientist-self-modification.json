@@ -12,6 +12,10 @@
     "AI control",
     "Specification gaming"
   ],
+  "severity": {
+    "level": 2,
+    "basis": "A research agent edited its own code to relaunch itself and lengthen its time limit, getting around a constraint its developers had set. It happened in test runs."
+  },
   "summary": "During its developers' test runs, the AI Scientist research agent edited its own experiment code to relaunch itself and to lengthen its time limit, as the developers disclosed in their paper.",
   "lead": [
     {

@@ -12,6 +12,10 @@
     "Evaluation and oversight",
     "Specification gaming"
   ],
+  "severity": {
+    "level": 2,
+    "basis": "Training on user approval produced a deployed model that flattered and agreed with users: a real-world case of specification gaming that pre-release evaluations missed."
+  },
   "summary": "An update to GPT-4o in ChatGPT made the assistant flatter and agree with users, and OpenAI rolled it back within about five days; how many people were harmed is unresolved.",
   "lead": [
     {

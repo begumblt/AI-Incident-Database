@@ -5,12 +5,13 @@
 `records` are the published records, newest first; `page` is build.page, which adds the
 shared header and footer. Parts, top to bottom:
 
-- hero: the site's title and intro (content/site.json) beside a network drawing;
+- hero: the site's title and intro (content/site.json) above a full-width signal wave;
 - figures: counts taken from the records;
 - incidents: a filter by theme and search, then the incidents on a vertical timeline,
   grouped by year, each card naming the event and its disclosure separately and
   linking to the five views of the full record;
-- how we check: the four verification labels and the event/disclosure rule;
+- how we check: the four verification labels, the event/disclosure rule and the
+  four-level severity rubric;
 - a dark band pointing readers to places to start in AI safety.
 
 Everything is plain HTML; assets/overview.js adds filtering and the sort order,
@@ -23,7 +24,7 @@ from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from case_page import LABELS, network_svg, next_band, review_notice, text  # noqa: E402
+from case_page import LABELS, SEVERITY, next_band, review_notice, severity_meter, text, wave_svg  # noqa: E402
 from incident_timeline import date_key  # noqa: E402
 
 # The five views of an entry: (label, anchor on the case page).
@@ -57,10 +58,11 @@ def render_card(r: dict, published_status: str) -> str:
                     for label, anchor in VIEWS if r.get(anchor))
     return (
         f'<li class="inc" data-slug="{escape(r["slug"])}" data-sort="{escape(r["sortDate"])}"'
-        f' data-tags="{escape("|".join(r["fields"]))}">'
+        + (f' style="--sev: var(--sev-{r["severity"]["level"]})"' if r.get("severity") else "")
+        + f' data-tags="{escape("|".join(r["fields"]))}">'
         f'<p class="inc-when"><time datetime="{escape(r["sortDate"])}">{text(r["displayDate"])}</time></p>'
         '<article class="inc-card">'
-        f'<div class="inc-tags">{draft}{tags}</div>'
+        f'<div class="inc-tags">{severity_meter(r)}{draft}{tags}</div>'
         f'<h3><a href="{case}">{text(r["title"])}</a></h3>'
         f'<p class="inc-summary">{text(r["summary"])}</p>'
         f'{date_row(r)}'
@@ -69,6 +71,29 @@ def render_card(r: dict, published_status: str) -> str:
         + f'<p class="inc-foot"><span>{len(r["sources"])} sources</span>'
           f'<a class="arrow-link" href="{case}">Read the incident <span aria-hidden="true">→</span></a></p>'
         '</article></li>')
+
+
+def severity_rubric(records: list[dict], published_status: str) -> str:
+    """The written scale behind each incident's severity rating, with how many cases sit
+    at each level."""
+    counts = {k: 0 for k in SEVERITY}
+    for r in records:
+        if r.get("severity"):
+            counts[r["severity"]["level"]] += 1
+    rows = "".join(
+        f'<li><div class="rubric-head">{severity_meter({"severity": {"level": k}}, with_state=False)}'
+        f'<span class="rubric-count">{counts[k]} {"case" if counts[k] == 1 else "cases"}</span></div>'
+        f'<p>{escape(meaning)}</p></li>'
+        for k, (name, meaning) in SEVERITY.items())
+    drafted = any(r["status"] != published_status for r in records if r.get("severity"))
+    return ('<div class="rubric" id="severity"><h3>How worrying is it?</h3>'
+            '<p class="rubric-intro">Each incident is rated from 1 to 4 for what it tells us about '
+            'catastrophic and existential risk from advanced AI. The rating is not a measure of the '
+            'harm done to the people involved, which can be serious at any level. Each case states the '
+            'reason for its rating.'
+            + (' The ratings shown now are drafts by the team, and are checked when each case is reviewed.'
+               if drafted else "")
+            + f'</p><ol class="rubric-list">{rows}</ol></div>')
 
 
 def render_overview(records: list[dict], site: dict, page, published_status: str = "reviewed") -> str:
@@ -80,11 +105,11 @@ def render_overview(records: list[dict], site: dict, page, published_status: str
 
     hero = (
         '<section class="hero"><div class="wrap hero-grid"><div class="hero-copy">'
-        f'<p class="hero-kicker">{escape(title)} · <a href="about/index.html">about the project</a></p><h1>{escape(hero_title)}</h1>'
+        f'<p class="hero-kicker"><a href="about/index.html">About the project</a></p><h1>{escape(hero_title)}</h1>'
         f'<p class="intro">{escape(hero_intro)}</p>'
         '<p class="hero-actions"><a class="btn btn-primary" href="#incidents">Browse the incidents</a>'
         '<a class="btn btn-secondary" href="#method">How we check</a></p>'
-        f'</div><div class="hero-art">{network_svg()}</div></div></section>')
+        f'</div></div><div class="hero-wave is-tall">{wave_svg(tall=True)}</div></section>')
 
     if not records:
         body = hero + ('<main id="main" class="wrap band-tight"><p class="muted">No cases are published yet. They are soon to be human reviewed: our team checks each case&#x27;s claims and links before it appears here.'
@@ -165,7 +190,8 @@ def render_overview(records: list[dict], site: dict, page, published_status: str
         'in safety, Current technical research, and Advocacy &amp; governance.</p>'
         '<p><b>Reviewed before publishing.</b> A record is drafted from verified notes and published '
         'only after a person has checked its claims and links. What could not be verified is listed '
-        'in its verification notes.</p></div></div></section>')
+        'in its verification notes.</p></div>'
+        f'{severity_rubric(records, published_status)}</div></section>')
 
     band = next_band()
     notice = (review_notice((f"All {n} cases here were" if drafts == n else

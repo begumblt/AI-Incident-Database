@@ -1,62 +1,90 @@
-/* Munich AI Safety (MAIS) design tokens, matching munichaisafety.com
-   (its assets/css/tokens.css): colours, type, spacing, radii, layout.
-   The page is light; an element with data-theme="dark" switches to the dark palette.
-   Fonts are self-hosted (no requests to Google): Schibsted Grotesk for display,
-   IBM Plex Sans for text, both SIL Open Font License (assets/fonts/LICENSE-*.txt). */
+/* Faultwake design tokens. A light, professional reading site: navy text, blue links,
+   white paper. Red is the signal colour from the logo's wave; it marks how worrying an
+   incident is (the severity scale) and is not used for links or buttons.
+   html[data-mode="dark"] switches the whole page to the dark palette (toggle in the
+   header, assets/mode.js); an element with data-theme="dark" is always dark.
+   Fonts are self-hosted (no requests to Google): Inter for text and headings,
+   JetBrains Mono for dates and small labels, both SIL Open Font License
+   (assets/fonts/LICENSE-*.txt). */
 @font-face {
-  font-family: "Schibsted Grotesk";
-  src: url("fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
-  font-weight: 400 900; font-style: normal; font-display: swap;
+  font-family: "Inter";
+  src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
 }
 @font-face {
-  font-family: "IBM Plex Sans";
-  src: url("fonts/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 700; font-style: normal; font-display: swap;
+  font-family: "Inter";
+  src: url("fonts/inter-latin-wght-italic.woff2") format("woff2");
+  font-weight: 100 900; font-style: italic; font-display: swap;
 }
 @font-face {
-  font-family: "IBM Plex Sans";
-  src: url("fonts/ibm-plex-sans-latin-wght-italic.woff2") format("woff2");
-  font-weight: 100 700; font-style: italic; font-display: swap;
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 800; font-style: normal; font-display: swap;
 }
 :root {
-  --bg: #f3f6fa;
-  --surface: #e3ebf4;
-  --border: #c5d3e3;
-  --text: #12243d;
-  --muted: #4a5f7a;
-  --accent: #1747c2;
+  --ink: #14212f;
+  --steel: #8d98a3;
+  /* The signal: the logo's red, and four shades for the severity scale (1 low to 4 critical). */
+  --signal: #d4372a;
+  --sev-1: #e6b3ac;
+  --sev-2: #dc7b6d;
+  --sev-3: #c63527;
+  --sev-4: #7d1a12;
+
+  --bg: #fbfbfa;
+  --paper: #ffffff;
+  --surface: #f1f3f5;
+  --border: #dde2e7;
+  --text: var(--ink);
+  --muted: #56626d;
+  --accent: #1d4f91;
   --on-accent: #ffffff;
-  --accent-soft: #dde6fa;
+  --accent-soft: #e6edf7;
+  --btn-bg: var(--ink);
+  --btn-fg: #ffffff;
+  --notice-bg: #eef2f6;
+  --notice-fg: #24384f;
   color-scheme: light;
 
   --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 32px;
   --space-6: 48px; --space-8: 64px; --space-12: 96px;
-  --radius-sm: 4px; --radius-md: 12px; --radius-full: 999px;
-  --font-display: "Schibsted Grotesk", "IBM Plex Sans", system-ui, sans-serif;
-  --font-text: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --fs-display: clamp(2.375rem, 1.4361rem + 4.0062vw, 4rem);
-  --lh-display: clamp(2.75rem, 1.8833rem + 3.698vw, 4.25rem);
-  --fs-h2: clamp(1.75rem, 1.3166rem + 1.849vw, 2.5rem);
-  --lh-h2: clamp(2.25rem, 1.8166rem + 1.849vw, 3rem);
-  --fs-stat: clamp(2.25rem, 1.8166rem + 1.849vw, 3rem);
-  --lh-stat: clamp(2.5rem, 2.0666rem + 1.849vw, 3.25rem);
-  --fs-h3: clamp(1.25rem, 1.1778rem + 0.3082vw, 1.375rem);
-  --lh-h3: clamp(1.75rem, 1.6778rem + 0.3082vw, 1.875rem);
-  --fs-body: clamp(1rem, 0.9278rem + 0.3082vw, 1.125rem);
-  --lh-body: clamp(1.625rem, 1.5528rem + 0.3082vw, 1.75rem);
-  --content-max: 1200px; --measure: 65ch; --intro-max: 640px;
-  --header-height: 64px; --header-blur: 12px; --touch-min: 48px;
+  --radius-sm: 4px; --radius-md: 10px; --radius-full: 999px;
+  --font-display: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --fs-display: clamp(2.25rem, 1.4rem + 3.6vw, 3.6rem);
+  --lh-display: clamp(2.5rem, 1.7rem + 3.4vw, 3.8rem);
+  --fs-h2: clamp(1.7rem, 1.3rem + 1.7vw, 2.3rem);
+  --lh-h2: clamp(2.15rem, 1.75rem + 1.7vw, 2.75rem);
+  --fs-stat: clamp(2.1rem, 1.75rem + 1.5vw, 2.75rem);
+  --lh-stat: clamp(2.4rem, 2rem + 1.5vw, 3rem);
+  --fs-h3: clamp(1.2rem, 1.13rem + 0.3vw, 1.33rem);
+  --lh-h3: clamp(1.7rem, 1.63rem + 0.3vw, 1.83rem);
+  --fs-body: clamp(1rem, 0.9278rem + 0.3082vw, 1.0625rem);
+  --lh-body: clamp(1.65rem, 1.58rem + 0.3vw, 1.8rem);
+  --content-max: 1200px; --measure: 68ch; --intro-max: 640px;
+  --header-height: 72px; --header-blur: 12px; --touch-min: 48px;
   --focus-width: 2px; --focus-offset: 3px;
   --duration-fast: 150ms; --duration-base: 200ms;
 }
-[data-theme="dark"]:not(:root) {
-  --bg: #0d1a2c;
-  --surface: #142538;
-  --border: #24384f;
-  --text: #e6edf6;
-  --muted: #9db0c8;
-  --accent: #63b3ff;
-  --on-accent: #0d1a2c;
-  --accent-soft: #15314f;
+html[data-mode="dark"], [data-theme="dark"]:not(:root) {
+  --bg: #111a24;
+  --paper: #17222e;
+  --surface: #1b2733;
+  --border: #2b3946;
+  --text: #e8ecef;
+  --muted: #a3adb6;
+  --accent: #8fbcf2;
+  --on-accent: #111a24;
+  --accent-soft: #1f3550;
+  --btn-bg: #e8ecef;
+  --btn-fg: #111a24;
+  --notice-bg: #1b2733;
+  --notice-fg: #c9d3dc;
+  --signal: #f0554a;
+  --sev-1: #6e3b37;
+  --sev-2: #a2483e;
+  --sev-3: #e2493b;
+  --sev-4: #ff7b6f;
   color-scheme: dark;
 }

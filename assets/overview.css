@@ -1,27 +1,42 @@
-/* Overview in the Munich AI Safety style: hero with the network drawing, figures,
-   filters, incidents on a vertical year timeline, how we check, and the dark band.
+/* Faultwake overview: a light hero over a full-width signal wave, figures, filters,
+   incidents on a vertical year timeline (each marked by its severity), how we check
+   (with the severity rubric), and the dark band.
    case.css brings the base, the labels, tags and the band. */
 @import url("case.css");
 
 /* Hero */
-.hero { padding: var(--space-8) 0 var(--space-8); overflow: hidden; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-6); align-items: center; }
-.hero-kicker { margin: 0 0 var(--space-2); font-weight: 600; color: var(--accent); }
-.hero h1 { max-width: 18ch; }
+.hero { position: relative; padding: var(--space-8) 0 0; overflow: hidden; }
+.hero-grid { display: block; }
+.hero-copy { position: relative; z-index: 1; max-width: 760px; }
+.hero-kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 var(--space-3); font: 500 .8rem/1.6 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.hero h1 { max-width: 20ch; }
 .hero .intro { font-size: var(--fs-body); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: var(--space-4) 0 0; }
-.hero-art { position: relative; aspect-ratio: 56 / 44; }
+/* Plain wave strip (kept for pages built before the tall wave). */
+.hero-wave { height: 150px; margin-top: var(--space-4); pointer-events: none; }
+/* The tall wave's box is pulled up behind the copy, so its last peak fills the empty
+   space to the right of the text; only the bottom strip sits below the buttons. The
+   class only exists in pages that draw the tall wave, so a cached old page never gets
+   these sizes. */
+.hero-wave.is-tall { --wave-h: clamp(420px, 29.2vw, 640px); --wave-strip: 150px;
+  height: var(--wave-h); margin-top: calc(var(--space-4) + var(--wave-strip) - var(--wave-h)); }
+@media (max-width: 1100px) { .hero-wave.is-tall { --wave-h: 320px; } }
 @media (max-width: 860px) {
-  .hero { padding: var(--space-6) 0 var(--space-4); }
-  .hero-grid { grid-template-columns: 1fr; gap: var(--space-3); }
-  .hero-art { order: -1; aspect-ratio: auto; height: 150px; }
-  .net { opacity: .6; }
+  .hero { padding-top: var(--space-6); }
+  .hero-wave { height: 110px; }
+  /* Short enough that the labelled dot stays in view. */
+  .hero-wave.is-tall { --wave-h: max(150px, 34vw); --wave-strip: 120px; }
+}
+@media (max-width: 520px) {
+  /* Phones get the compact wave, beside the stacked buttons. */
+  .hero-wave.is-tall { --wave-h: 250px; }
+  .hero-actions { flex-direction: column; align-items: flex-start; }
 }
 
 /* Figures */
 .figures { padding: var(--space-6) 0; background: var(--surface); border-block: 1px solid var(--border); }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin: 0; }
-.stat { font: 600 var(--fs-stat)/var(--lh-stat) var(--font-display); letter-spacing: -.02em; color: var(--text); font-variant-numeric: tabular-nums; }
+.stat { font: 700 var(--fs-stat)/var(--lh-stat) var(--font-display); letter-spacing: -.04em; color: var(--text); font-variant-numeric: tabular-nums; }
 .stats dd { margin: 4px 0 0; color: var(--muted); font-size: .95rem; line-height: 1.5; }
 .stats dd b { display: block; color: var(--text); }
 .draft-line { margin: var(--space-3) 0 0; font-size: .9rem; color: var(--muted); }
@@ -70,16 +85,17 @@ html:not(.js) .filters { display: none; }
 .year-h {
   position: sticky; top: calc(var(--header-height) + 8px); z-index: 2;
   margin: 0 0 var(--space-3) -11rem; width: 8rem; text-align: right;
-  font: 600 var(--fs-stat)/1 var(--font-display); letter-spacing: -.02em; color: var(--accent);
+  font: 700 var(--fs-stat)/1 var(--font-display); letter-spacing: -.04em; color: var(--text);
 }
 .incs { list-style: none; margin: -3.4rem 0 var(--space-6); padding: 0; display: grid; gap: var(--space-3); }
 .inc { position: relative; }
 .inc[hidden] { display: none; }
 .inc::before {
   content: ""; position: absolute; left: calc(-2rem - 7px); top: 1.6rem;
-  width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 4px solid var(--accent); box-sizing: border-box;
+  width: 14px; height: 14px; border-radius: 50%; background: var(--sev, var(--paper)); border: 3px solid var(--bg); box-sizing: border-box;
+  box-shadow: 0 0 0 1.5px var(--sev, var(--muted));
 }
-.inc-when { margin: 0 0 6px; font-weight: 600; color: var(--muted); font-size: .95rem; }
+.inc-when { margin: 0 0 6px; font: 500 .85rem/1.6 var(--font-mono); color: var(--muted); }
 .inc-card {
   padding: var(--space-3) var(--space-4); background: var(--paper);
   border: 1px solid var(--border); border-radius: var(--radius-md);
@@ -125,7 +141,7 @@ html:not(.js) .filters { display: none; }
 @media (max-width: 520px) { .method-grid { grid-template-columns: 1fr; } }
 
 /* About page */
-.hero-kicker a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.hero-kicker a { color: var(--text); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .about-hero { padding: var(--space-8) 0 var(--space-6); background: var(--surface); border-bottom: 1px solid var(--border); }
 .about-hero h1 { max-width: 20ch; }
 .about-hero .intro { margin-top: var(--space-3); font-size: var(--fs-body); }
@@ -138,3 +154,21 @@ html:not(.js) .filters { display: none; }
 .people li { display: grid; padding: 14px 22px; background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius-md); }
 .person-name { font: 600 1.15rem var(--font-display); color: var(--text); }
 .person-role { font-size: .88rem; color: var(--muted); }
+
+/* Severity rubric under How we check */
+.rubric { margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--border); }
+.rubric h3 { font-size: var(--fs-h3); }
+.rubric-intro { max-width: var(--measure); color: var(--muted); margin: var(--space-1) 0 var(--space-4); }
+.rubric-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+.rubric-list li { padding: var(--space-3); background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius-md); }
+.rubric-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: var(--space-1); }
+.rubric-head .sev { font-size: .95rem; }
+.rubric-count { font: 500 .75rem/1.5 var(--font-mono); color: var(--muted); }
+.rubric-list p { margin: 0; font-size: .95rem; line-height: 1.6; color: var(--muted); }
+@media (max-width: 960px) { .rubric-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .rubric-list { grid-template-columns: 1fr; } }
+
+@media (max-width: 360px) {
+  /* Very small phones: a slightly shorter wave keeps the label in view. */
+  .hero-wave.is-tall { --wave-h: 205px; --wave-strip: 110px; }
+}

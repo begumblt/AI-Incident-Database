@@ -51,27 +51,108 @@ def names(people: list[str]) -> str:
     return people[0] if len(people) == 1 else ", ".join(people[:-1]) + " and " + people[-1] if people else ""
 
 
-def network_svg(seed: int = 7, nodes: int = 34, w: int = 560, h: int = 440) -> str:
-    """A quiet node-and-link drawing, the motif of munichaisafety.com's hero."""
+_SVG_COUNT = [0]
+
+
+def _uid(prefix: str) -> str:
+    _SVG_COUNT[0] += 1
+    return f"{prefix}-{_SVG_COUNT[0]}"
+
+
+# The logo's signal wave in a 76 x 38 box: a short flat line, a small bump with the
+# glowing dot, a tall peak, a flat tail.
+LOGO_WAVE = ("M2 34 L7.5 34 C11.5 34 15.5 26.3 19.4 26.3 C23.5 26.3 27 33.4 32.3 33.4 "
+             "C40.5 33.4 44.5 4 49.8 4 C55.2 4 57.5 33.8 63 33.8 L74 34")
+
+
+def logo_svg(cls: str = "mh-logo", title: str = "") -> str:
+    """The Faultwake mark: the logo's signal wave, ink fading to the red signal at the peak.
+    Colours come from tokens.css (--text, --signal) with the logo's values as fallbacks."""
+    g = _uid("fw-grad")
+    label = f'<title>{escape(title)}</title>' if title else ""
+    aria = 'role="img"' if title else 'aria-hidden="true" focusable="false"'
+    ink, sig = "var(--text, #14212f)", "var(--signal, #d4372a)"
+    return (f'<svg class="{cls}" viewBox="0 0 76 38" {aria}>{label}'
+            f'<defs><linearGradient id="{g}" x1="2" y1="0" x2="74" y2="0" gradientUnits="userSpaceOnUse">'
+            f'<stop offset="0" style="stop-color:{ink}"/><stop offset=".2" style="stop-color:{ink}"/>'
+            f'<stop offset=".3" style="stop-color:{sig}"/><stop offset=".45" style="stop-color:{ink};stop-opacity:.85"/>'
+            f'<stop offset=".66" style="stop-color:{sig}"/><stop offset=".86" style="stop-color:{sig};stop-opacity:.7"/>'
+            f'<stop offset="1" style="stop-color:{ink}"/></linearGradient></defs>'
+            f'<path d="{LOGO_WAVE}" style="fill:none;stroke:url(#{g});stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/>'
+            f'<circle cx="19.4" cy="26.3" r="4.6" style="fill:{sig};opacity:.18"/>'
+            f'<circle cx="19.4" cy="26.3" r="2.3" style="fill:{sig}"/></svg>')
+
+
+def _wave_path(rises, base: float, w: float) -> str:
+    """A flat line with smooth rises; each rise is (centre x, height, half width)."""
+    d = f"M0 {base}"
+    for cx, h, half in rises:
+        x0, x1 = cx - half, cx + half
+        d += (f" L{x0:.0f} {base} C{x0 + half * .45:.0f} {base} {cx - half * .35:.0f} {base - h:.0f} {cx} {base - h:.0f}"
+              f" C{cx + half * .35:.0f} {base - h:.0f} {x1 - half * .45:.0f} {base} {x1:.0f} {base}")
+    return d + f" L{w} {base}"
+
+
+def _wave(cls: str, w: int, vh: int, d: str, dots: str) -> str:
+    g = _uid("wave-grad")
+    return (f'<svg class="{cls}" viewBox="0 0 {w} {vh}" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">'
+            f'<defs><linearGradient id="{g}" x1="0" y1="0" x2="{w}" y2="0" gradientUnits="userSpaceOnUse">'
+            '<stop offset="0" style="stop-color:var(--text);stop-opacity:.25"/>'
+            '<stop offset=".3" style="stop-color:var(--text);stop-opacity:.45"/>'
+            '<stop offset=".6" style="stop-color:var(--signal);stop-opacity:.55"/>'
+            '<stop offset=".94" style="stop-color:var(--signal)"/>'
+            '<stop offset=".985" style="stop-color:var(--signal);stop-opacity:.7"/>'
+            '<stop offset="1" style="stop-color:var(--text);stop-opacity:.25"/></linearGradient></defs>'
+            f'<path class="wave-line" d="{d}" style="stroke:url(#{g})"/>'
+            f'<path class="wave-pulse" d="{d}" pathLength="1000"/>{dots}</svg>')
+
+
+def wave_svg(seed: int = 7, quiet: bool = False, tall: bool = False) -> str:
+    """A wide signal wave in the logo's style: mostly flat, a few bumps and peaks, and a
+    red pulse travelling along it. The tallest peak comes last: the catastrophic case.
+    `quiet` draws lower peaks, for the incident hero.
+
+    `tall` is the overview hero: the last peak rises high into the space beside the
+    text, and a dot early on the wave is labelled "We might be here". The peaks are not
+    in size order (a larger warning, then a tiny blip, then the peak), because the worst
+    case need not announce itself. It draws two versions, pinned to the right and bottom
+    of the box: a wide one, and a compact one for phones that keeps the labelled dot in
+    view; the CSS shows one."""
+    if tall:
+        base = 390
+        wide = [(150, 8, 60), (330, 18, 80), (530, 30, 80), (720, 20, 70),
+                (900, 150, 85), (1080, 26, 62), (1322, 362, 112)]
+        narrow = [(150, 8, 40), (385, 18, 55), (600, 130, 60), (700, 22, 28), (818, 362, 80)]
+        return (_wave("wave wave-wide", 1440, 420, _wave_path(wide, base, 1440),
+                      here_marker(330, base - 18, 14, "wave-here", label_dx=-24))
+                + _wave("wave wave-narrow", 900, 420, _wave_path(narrow, base, 900),
+                        here_marker(385, base - 18, 21, "wave-here", label_dx=-62)))
     rnd = random.Random(seed)
-    pts: list[tuple[float, float]] = []
-    while len(pts) < nodes:
-        x, y = rnd.uniform(20, w - 20), rnd.uniform(20, h - 20)
-        if all(math.dist((x, y), p) > 46 for p in pts):
-            pts.append((x, y))
-    lines = []
-    for i, a in enumerate(pts):
-        near = sorted((math.dist(a, b), j) for j, b in enumerate(pts) if j != i)[:3]
-        for d, j in near:
-            if i < j and d < 140:
-                b = pts[j]
-                lines.append(f'<line x1="{a[0]:.0f}" y1="{a[1]:.0f}" x2="{b[0]:.0f}" y2="{b[1]:.0f}"/>')
-    dots = "".join(
-        f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{5 if i % 9 == 0 else 3}"'
-        + (f' class="pulse" style="animation-delay:-{i % 7 * 2.7:.1f}s"' if i % 9 == 0 else "") + "/>"
-        for i, (x, y) in enumerate(pts))
-    return (f'<svg class="net" viewBox="0 0 {w} {h}" aria-hidden="true" focusable="false">'
-            f'<g class="net-lines">{"".join(lines)}</g><g class="net-dots">{dots}</g></svg>')
+    base = 120
+    scale = .5 if quiet else 1.0
+    rises = [(150, 8, 60), (330, 18, 80), (530, 30, 80), (720, 20, 70),
+             (900, 48, 80), (1080, 36, 70), (1355, 100, 75)]
+    rises = [(cx, h * scale * rnd.uniform(.85, 1.15), half) for cx, h, half in rises]
+    dot_y = base - rises[1][1]
+    return _wave("wave", 1440, 150, _wave_path(rises, base, 1440),
+                 f'<circle class="wave-halo" cx="330" cy="{dot_y:.0f}" r="11"/>'
+                 f'<circle class="wave-dot" cx="330" cy="{dot_y:.0f}" r="4.5"/>')
+
+
+def here_marker(x: float, y: float, size: float, cls: str, label_dx: float = 0) -> str:
+    """The glowing dot on the wave, labelled "We might be here": today sits early on the
+    signal, ahead of the catastrophic peak."""
+    k = size / 14
+    return (f'<g class="{cls}"><line class="wave-leader" x1="{x}" y1="{y - 9 * k:.0f}" x2="{x}" y2="{y - 34 * k:.0f}"/>'
+            f'<text class="wave-label" x="{x + label_dx}" y="{y - 42 * k:.0f}" text-anchor="{"start" if label_dx else "middle"}" style="font-size:{size}px">We might be here</text>'
+            f'<circle class="wave-halo" cx="{x}" cy="{y:.0f}" r="{11 * k:.1f}"/>'
+            f'<circle class="wave-dot" cx="{x}" cy="{y:.0f}" r="{4.5 * k:.1f}"/></g>')
+
+
+def head_extras(prefix: str = "") -> str:
+    """Favicon, and the light/dark switch, which runs before the page paints."""
+    return (f'<link rel="icon" href="{prefix}assets/faultwake-mark.svg" type="image/svg+xml">'
+            f'<script src="{prefix}assets/mode.js"></script>')
 
 
 def site_header(prefix: str = "") -> str:
@@ -79,10 +160,12 @@ def site_header(prefix: str = "") -> str:
     return (
         '<a class="skip" href="#main">Skip to content</a>'
         '<header class="mh"><div class="wrap">'
-        f'<a class="mh-brand" href="{prefix}index.html"><span class="mh-mark">{escape(SITE_NAME)}</span></a>'
+        f'<a class="mh-brand" href="{prefix}index.html">{logo_svg()}<span class="mh-mark">{escape(SITE_NAME)}</span></a>'
         f'<nav class="mh-nav" aria-label="Site"><a href="{prefix}index.html#incidents">Incidents</a>'
         f'<a href="{prefix}index.html#method">How we check</a>'
         f'<a href="{prefix}about/index.html">About</a></nav>'
+        '<button class="mode-toggle" type="button" aria-pressed="false" hidden>'
+        '<span class="mode-icon" aria-hidden="true"></span><span class="mode-label">Dark mode</span></button>'
         '<a class="btn btn-primary btn-small" href="#get-involved">Get involved</a>'
         '</div></header>')
 
@@ -98,7 +181,7 @@ def site_footer(prefix: str = "") -> str:
                f'{escape(names(TEAM))}.</p>' if TEAM else "")
     return (
         '<footer class="mf"><div class="wrap">'
-        f'<div class="mf-about"><p class="mf-name">{escape(SITE_NAME)}</p>'
+        f'<div class="mf-about"><p class="mf-name">{logo_svg("")}{escape(SITE_NAME)}</p>'
         '<p>Real AI incidents, documented with their sources, for readers from all backgrounds.</p>'
         f'{made_by}</div>'
         + col("Database", [("All incidents", f"{prefix}index.html#incidents"),
@@ -139,6 +222,41 @@ def review_notice(message: str) -> str:
     return ('<div class="review-notice" role="note"><div class="wrap">'
             f'<p><b>Soon to be human reviewed.</b> {escape(message)} '
             '<a href="#method-link">How we check</a></p></div></div>')
+
+
+# How worrying an incident is for catastrophic and existential risk from advanced AI
+# (record field `severity`). The rubric is shown on the overview under How we check.
+SEVERITY = {
+    1: ("Low", "A narrow failure or a person's misuse of a tool. Little direct bearing on "
+               "catastrophic risk; useful mainly as an analogy for oversight or reporting."),
+    2: ("Moderate", "An AI system acted against its developers' or users' intent, or misreported "
+                    "what it did, through a mechanism (such as specification gaming or acting without "
+                    "permission) that could matter far more in more capable systems. Harm was "
+                    "limited or contained."),
+    3: ("High", "A capable AI system acted autonomously against instructions or oversight, or did "
+                "most of the work in a harmful operation, in a way that maps directly onto "
+                "loss-of-control or catastrophic-misuse scenarios."),
+    4: ("Critical", "An AI system caused, or came close to causing, large-scale or irreversible "
+                    "harm, or showed loss-of-control behaviour that safeguards did not contain."),
+}
+
+
+def severity_meter(record: dict, with_state: bool = True) -> str:
+    """Four rising bars, like a signal-strength meter, filled in red up to the level,
+    with the level's name; never colour alone."""
+    sev = record.get("severity")
+    if not sev:
+        return ""
+    level = sev["level"]
+    name = SEVERITY[level][0]
+    state = ("" if not with_state else
+             '<span class="sev-state">draft rating</span>' if record.get("status") != "reviewed"
+             else '<span class="sev-state">reviewed</span>')
+    bars = "".join(f'<i class="{"on" if k <= level else ""}"></i>' for k in range(1, 5))
+    return (f'<span class="sev sev-{level}" title="Severity {level} of 4: {escape(name)}">'
+            f'<span class="sev-bars" aria-hidden="true">{bars}</span>'
+            f'<span class="sev-name">{escape(name)}<span class="visually-hidden"> severity, level {level} of 4</span></span>'
+            f'{state}</span>')
 
 
 # The article's sections in reading order: (anchor id, heading, record list, subtitle).
@@ -486,6 +604,10 @@ def render_case(record) -> str:
     glance.append(("In the record", f'<a href="#sources">{len(record["sources"])} sources</a>'
                    + (f', <a href="#timeline">{len(record.get("timeline") or [])} dated entries</a>'
                       if record.get("timeline") else "")))
+    if record.get("severity"):
+        glance.append(("Severity", severity_meter(record)
+                       + f'<span class="glance-sub">{text(record["severity"]["basis"])} '
+                         '<a href="../../index.html#severity">How we rate</a></span>'))
     glance.append(("Status", escape(status)
                    + (f'<span class="glance-sub">Evidence updated {escape(record["evidenceUpdatedOn"])}</span>'
                       if record.get("evidenceUpdatedOn") else "")))
@@ -518,13 +640,13 @@ def render_case(record) -> str:
 
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} | {escape(SITE_NAME)}</title><link rel="stylesheet" href="../../assets/case.css">
+<title>{title} | {escape(SITE_NAME)}</title>{head_extras("../../")}<link rel="stylesheet" href="../../assets/case.css">
 <script defer src="../../assets/case.js"></script></head><body class="case-page">
 {site_header("../../")}
 <main id="main">
 {"" if reviewed else review_notice("This case was written from checked sources. Our team will go over "
                                    "its claims and links soon.").replace("#method-link", "../../index.html#method")}
-<section class="case-hero"><div class="case-hero-art" aria-hidden="true">{network_svg(seed=sum(map(ord, record["slug"])), nodes=26)}</div><div class="wrap">
+<section class="case-hero"><div class="case-hero-art" aria-hidden="true">{wave_svg(seed=sum(map(ord, record["slug"])), quiet=True)}</div><div class="wrap">
 <p class="crumbs"><a href="../../index.html#incidents">Incidents</a> <span aria-hidden="true">/</span> {text(record["displayDate"])}</p>
 <div class="hero-tags">{draft_note}{tags}</div>
 <h1>{text(record["title"])}</h1>
