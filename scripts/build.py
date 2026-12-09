@@ -21,8 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from incident_timeline import (  # noqa: E402
-    STYLESHEET as TIMELINE_CSS, render_incident_timeline, validate_timeline)
+from incident_timeline import validate_timeline  # noqa: E402
 from text_marks import text as tx  # noqa: E402  (escape + mark TODO)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -315,10 +314,6 @@ def page(title: str, body: str, prefix: str, styles: list[str], scripts: list[st
 """
 
 
-def optional_assets(*names: str) -> list[str]:
-    return [n for n in names if (ASSETS_DIR / n).exists()]
-
-
 def render_timeline(records: list[dict], site: dict) -> str:
     title = site.get("siteTitle", "AI Incident Database")
     groups: list[tuple[int, list[dict]]] = []
@@ -364,75 +359,15 @@ def render_impressum(site: dict) -> str:
                 "../", ["timeline.css"], [])
 
 
-SECTION_TITLES = {
-    "general": "What happened",
-    "technical": "Technical impact",
-    "research": "Current technical research",
-    "governance": "Advocacy & governance",
-}
-
-
-def _fallback_render_case(record: dict) -> str:
-    """Minimal case page used until scripts/case_page.py (Begüm) lands."""
-    src_index = {s["id"]: n for n, s in enumerate(record["sources"], 1)}
-
-    def cites(ids: list[str]) -> str:
-        return "".join(f' <a class="cite" href="#src-{e(i)}">[{src_index[i]}]</a>' for i in ids)
-
-    def para(p: dict) -> str:
-        rel = (f'<span class="relation">{e(RELATIONS[p["relation"]])}</span> '
-               if "relation" in p else "")
-        return f'<p>{rel}{e(p["text"])}{cites(p["sourceIds"])}</p>'
-
-    out = ['<nav class="crumbs"><a href="../../">← All incidents</a></nav>',
-           '<main class="case"><header>',
-           f'<p class="case-date">{e(record["displayDate"])}</p>',
-           f'<h1>{e(record["title"])}</h1>',
-           *([f'<div class="case-lead">{"".join(para(x) for x in record["lead"])}</div>']
-             if record.get("lead") else [f'<p class="case-summary">{e(record["summary"])}</p>']),
-           f'<p class="case-fields">{e(" · ".join(record["fields"]))}</p>']
-    if record.get("dateBasis"):
-        out.append(f'<p class="date-note">{e(record["dateBasis"])}</p>')
-    timeline = render_incident_timeline(record)
-    toc = ([("timeline", "Timeline")] if timeline else []) + \
-        [(s, SECTION_TITLES[s]) for s in SECTION_IDS]
-    out.append('<nav class="toc">' + " · ".join(
-        f'<a href="#{s}">{e(t)}</a>' for s, t in toc) + "</nav></header>")
-    out.append(timeline)
-    for sec in SECTION_IDS:
-        out.append(f'<section id="{sec}"><h2>{e(SECTION_TITLES[sec])}</h2>')
-        out.extend(para(p) for p in record[sec])
-        if sec == "general":
-            if record.get("uncertainty"):
-                out.append('<h3>What is still uncertain</h3>')
-                out.extend(para(p) for p in record["uncertainty"])
-            out.append('<p class="action"><a href="#governance">What can be done → '
-                       'Advocacy &amp; governance</a></p>')
-        if sec == "research" and record.get("reviewedOn"):
-            out.append(f'<p class="reviewed">Last reviewed {e(record["reviewedOn"])}</p>')
-        out.append("</section>")
-    out.append('<section id="sources"><h2>Sources</h2><ol>')
-    for s in record["sources"]:
-        url = s["url"]
-        link = (f'<a href="{e(url)}" rel="noopener">{e(s["title"])}</a>'
-                if url != PLACEHOLDER else f'{e(s["title"])} <em>(URL pending)</em>')
-        out.append(f'<li id="src-{e(s["id"])}">{link}</li>')
-    out.append("</ol></section></main>")
-    return page(record["title"], "\n".join(out), "../../",
-                ["timeline.css", TIMELINE_CSS] + optional_assets("case.css"),
-                optional_assets("case.js"))
-
-
 def get_case_renderer():
+    """Case pages are rendered by scripts/case_page.py (see the contract in SCHEMA.md)."""
     sys.path.insert(0, str(ROOT / "scripts"))
     try:
         from case_page import render_case  # type: ignore[import-not-found]
     except ModuleNotFoundError as exc:
         if exc.name != "case_page":
             raise
-        print("note  scripts/case_page.py not found; using fallback case renderer",
-              file=sys.stderr)
-        return _fallback_render_case
+        sys.exit("scripts/case_page.py is missing: it renders the case pages.")
     return render_case
 
 

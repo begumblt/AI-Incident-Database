@@ -1,31 +1,18 @@
-"""The per-incident timeline: key dates drawn as a vertical line on the case page.
-
-Record field (optional, see SCHEMA.md):
+"""Validation of the per-incident timeline (record field `timeline`, see SCHEMA.md).
 
     "timeline": [
       { "date": "2025-07-18", "text": "Customer reports the deletion.", "sourceIds": ["x-post"] },
       { "date": "2026-02-11T00:33", "displayDate": "11 Feb 2026, 00:33 UTC", "text": "…", "sourceIds": [] }
     ]
 
-Shared by build.py (validation, fallback case page) and scripts/case_page.py:
-
-    from incident_timeline import render_incident_timeline
-    html = render_incident_timeline(record)   # "" when the record has no timeline
-
-Styles: assets/incident-timeline.css (uses the colour variables from timeline.css,
-with fallbacks so it also works on its own).
+build.py calls validate_timeline(). The case page draws the timeline: that is
+render_case's job in scripts/case_page.py.
 """
 from __future__ import annotations
 
 import re
-from html import escape
 
-from text_marks import text as tx  # escape + mark TODO
-
-STYLESHEET = "incident-timeline.css"
 DATE_RE = re.compile(r"^(\d{4})(?:-(\d{2})(?:-(\d{2})(?:T(\d{2}):(\d{2}))?)?)?$")
-MONTHS = ("January", "February", "March", "April", "May", "June", "July",
-          "August", "September", "October", "November", "December")
 ENTRY_FIELDS = {"date", "displayDate", "text", "sourceIds"}
 
 
@@ -38,20 +25,6 @@ def date_key(value: str) -> tuple[int, int, int, int, int]:
     if (mo and not 1 <= mo <= 12) or (d and not 1 <= d <= 31) or h > 23 or mi > 59:
         raise ValueError(f"bad timeline date {value!r}")
     return (y, mo, d, h, mi)
-
-
-def format_date(value: str) -> str:
-    """Readable default label: '18 July 2025', 'July 2025', '2025', '11 February 2026, 00:33 UTC'."""
-    m = DATE_RE.match(value)
-    y, mo, d, h, mi = m.groups()
-    if not mo:
-        return y
-    out = f"{MONTHS[int(mo) - 1]} {y}"
-    if d:
-        out = f"{int(d)} {out}"
-    if h:
-        out += f", {h}:{mi} UTC"
-    return out
 
 
 def validate_timeline(entries, source_ids: set[str], sort_date: str):
@@ -113,36 +86,3 @@ def _same_day(key: tuple, sort_date: str) -> bool:
         return key[:3] == date_key(sort_date)[:3]
     except ValueError:
         return False
-
-
-def render_incident_timeline(record: dict, cite=None) -> str:
-    """HTML for the record's timeline, or "" when it has none.
-
-    `cite(source_ids) -> str` renders citation links; by default each source
-    becomes a numbered link to #src-<id>, matching the fallback case page.
-    """
-    entries = record.get("timeline") or []
-    if not entries:
-        return ""
-    if cite is None:
-        index = {s["id"]: n for n, s in enumerate(record.get("sources", []), 1)}
-
-        def cite(ids):
-            return "".join(f' <a class="cite" href="#src-{escape(i)}">[{index[i]}]</a>'
-                           for i in ids if i in index)
-
-    ordered = sorted(entries, key=lambda x: date_key(x["date"]))  # stable: ties keep record order
-    items = []
-    anchored = False  # highlight only the first entry on the record's sortDate
-    for entry in ordered:
-        anchor = not anchored and _same_day(date_key(entry["date"]), record.get("sortDate", ""))
-        anchored = anchored or anchor
-        label = entry.get("displayDate") or format_date(entry["date"])
-        machine = entry["date"] + ("Z" if "T" in entry["date"] else "")  # times are UTC
-        items.append(
-            f'<li class="itl-event{" itl-anchor" if anchor else ""}">'
-            f'<time class="itl-date" datetime="{escape(machine)}">{tx(label)}</time>'
-            f'<p class="itl-text">{tx(entry["text"])}{cite(entry["sourceIds"])}</p></li>')
-    return ('<section id="timeline" class="incident-timeline" aria-labelledby="timeline-h">'
-            '<h2 id="timeline-h">Timeline</h2>'
-            f'<ol class="itl">{"".join(items)}</ol></section>')

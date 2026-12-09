@@ -1,6 +1,7 @@
-"""Escape record text for HTML and mark unfinished work (TODO) so it stands out in drafts.
+"""Escape record text for HTML and mark unfinished work (TODO) so it stands out in drafts on the
+timeline page (cards). Case pages mark TODOs themselves, in scripts/case_page.py.
 
-    from text_marks import text, count_todos
+    from text_marks import text
     text("Finding: TODO: state the result. Limit: …")
     -> 'Finding: <mark class="todo"><span class="todo-tag">TODO</span> state the result.</mark> Limit: …'
 
@@ -28,14 +29,3 @@ def text(value: object) -> str:
     """HTML-escape `value`, then wrap each TODO note in <mark class="todo">."""
     escaped = html.escape(str(value), quote=True)
     return TODO_RE.sub(_mark, escaped) if PLACEHOLDER in escaped else escaped
-
-
-def count_todos(value: object) -> int:
-    """Number of TODO markers anywhere in a record (strings, lists, dicts)."""
-    if isinstance(value, str):
-        return len(re.findall(r"\bTODO\b", value))
-    if isinstance(value, dict):
-        return sum(count_todos(v) for v in value.values())
-    if isinstance(value, list):
-        return sum(count_todos(v) for v in value)
-    return 0
