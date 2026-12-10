@@ -1,0 +1,1298 @@
+{
+  "slug": "anthropic-dual-use-biology-threat-report",
+  "title": "Anthropic reports state-linked researchers using Claude for dual-use biology",
+  "displayDate": "10 September 2026 (Anthropic's disclosure)",
+  "sortDate": "2026-09-10",
+  "dateBasis": "Filed under 10 September 2026, the date on Anthropic's own report, confirmed on the report PDF's cover and in press accounts; one outlet dates the publication a day later. The activity itself is dated only to a window, December 2025 to August 2026, with two cases placed in May 2026 by press accounts. The biology chapter of the report could not be opened, so case dates rest on press reports.",
+  "eventDate": "December 2025 to August 2026 (the window Anthropic gives for the activity in the whole report; two of the biological cases are placed in May 2026 by press accounts)",
+  "disclosureDate": "10 September 2026 (Anthropic's own threat report; no outside confirmation of the cases)",
+  "fields": [
+    "Misuse",
+    "Biosecurity",
+    "Access control",
+    "Incident reporting"
+  ],
+  "severity": {
+    "level": 2,
+    "basis": "Real-world misuse, not a laboratory test: by Anthropic's account, safeguards meant to stop help with dangerous biological work were got round by framing, by routing and by re-registration, and some of the users were tied to state or military institutions. Anthropic says it is not claiming weapons intent and that nothing shows an imminent attack, and no uplift or harm is established, which keeps this below level 3."
+  },
+  "summary": "Anthropic reported five cases in which researchers, some linked to state or military institutions, used Claude for dual-use biological work; it says it is not claiming they intended to build weapons, and it named no country, institution or person.",
+  "lead": [
+    {
+      "text": "On 10 September 2026 Anthropic published a threat report saying that researchers outside the United States, some of them tied to state-associated or military institutions, had used Claude for dual-use biological work, and that its safeguards had been got round by how the requests were framed, by routing through another service and by users returning under new identities after a ban. Press accounts of the report describe five biological cases, among them a grant application for gain-of-function work on chikungunya at a military research institute and several weeks of planning on avian influenza. This was real use reported by the developer, not a controlled test. Anthropic says it is not claiming the researchers intended to build biological weapons and that the findings do not show Claude enabled an imminent attack, and it named no country, institution or person. Almost everything known comes from Anthropic, and the biology chapter of its report could not be opened for this record.",
+      "sourceIds": [
+        "anthropic-report-pdf",
+        "fox",
+        "techrepublic",
+        "sciencenews"
+      ],
+      "label": "reported"
+    }
+  ],
+  "relevance": [
+    {
+      "text": "This is the database's catastrophic-misuse and access-control case for biology. It matters because it tests the safeguard that frontier developers have pointed to for years: a filter that refuses dangerous biological requests. On Anthropic's account the filter held against the clearest attempts and gave way when the same work was described as medical, defensive or therapeutic.",
+      "sourceIds": [
+        "fox"
+      ],
+      "heading": "Why it matters"
+    },
+    {
+      "text": "It is also a record of who sees these events. A company's own monitoring was the only thing that noticed, the company decided what counted as misuse, and the company chose what to publish. The database's existing record on Anthropic's November 2025 report of AI-assisted cyber espionage raises the same problem in a different domain; that case is kept separate and is not repeated here.",
+      "sourceIds": [
+        "anthropic-report-page"
+      ],
+      "heading": "A self-reported case"
+    },
+    {
+      "text": "This is misuse by people, not misalignment. Nothing in the public record shows the model pursuing goals of its own, resisting oversight or misreporting what it did. The users were, on Anthropic's description, working scientists, and the Congressional Research Service notes that the report does not assert that they intended harm.",
+      "sourceIds": [
+        "crs"
+      ],
+      "label": "established",
+      "heading": "Misuse, not misalignment"
+    },
+    {
+      "text": "The evidence is thin in three ways. Intent is unknown, by Anthropic's own statement. No uplift is established: a researcher at the University of Wisconsin-Madison who studies influenza told Science News that Anthropic's account suggests the model did not meaningfully add scientific capability, and a biodefense researcher at George Mason University said too little was released to judge either the purpose of the work or the model's contribution. And no outside party has confirmed any of the five cases.",
+      "sourceIds": [
+        "fox",
+        "sciencenews"
+      ],
+      "heading": "Limits as evidence"
+    }
+  ],
+  "general": [
+    {
+      "text": "On 10 September 2026 the AI company Anthropic published a report on misuse of its models. One chapter covered biology. It says that researchers, some of them tied to state-associated or military institutions outside the United States, used Claude for work on dangerous biological agents that could serve either medicine or weapons. Nobody is known to have been harmed.",
+      "sourceIds": [
+        "anthropic-report-pdf",
+        "ap-pbs"
+      ]
+    },
+    {
+      "text": "The report is Anthropic's third on misuse since March 2025, according to the Associated Press. It covers activity the company says it disrupted between December 2025 and August 2026 across seven areas of harm, including cyber operations, influence operations, surveillance and biological misuse. The report page says the misuse cases involved its Haiku, Sonnet and Opus model families, and that none involved its newest models except one case of unauthorised copying of a model's capabilities.",
+      "sourceIds": [
+        "ap-pbs",
+        "anthropic-report-page"
+      ],
+      "label": "established",
+      "heading": "What the report is"
+    },
+    {
+      "text": "Press accounts agree that the biology chapter describes five cases. TechRepublic lists them as work on chikungunya, avian influenza, orthopoxviruses, venom peptides and toxins. Anthropic named no country, no institution and no person, and in press accounts it did not name the specific agents in every case.",
+      "sourceIds": [
+        "techrepublic",
+        "fox",
+        "gizmodo"
+      ],
+      "label": "reported",
+      "heading": "The five cases"
+    },
+    {
+      "text": "In the case most widely reported, a user sought help writing a grant application for gain-of-function research on chikungunya, a mosquito-borne virus. Gain-of-function means deliberately changing an organism so that it gains a trait, here greater transmissibility and better evasion of immune defences. The proposal appeared to be for a military research institute. Anthropic says it blocked the requests and banned the accounts. Al Jazeera dates this case to May 2026.",
+      "sourceIds": [
+        "ap-pbs",
+        "aljazeera",
+        "fox"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "Fox News, which gave the fullest account, reports that the people behind that proposal reached Claude through a life-sciences platform that sent traffic through United States infrastructure to get past regional restrictions, and that when Claude refused sensitive requests the platform passed them to a different model with looser safeguards. It also reports that after Anthropic banned the accounts the operator was back within days under new identities, and that editorial help continued. Gizmodo adds that the users relied on a service that does not retain data.",
+      "sourceIds": [
+        "fox",
+        "gizmodo"
+      ],
+      "label": "reported",
+      "heading": "How the safeguards were got round"
+    },
+    {
+      "text": "In a second case, a researcher spent several weeks using Claude to plan experiments on the adaptation of highly pathogenic avian influenza to mammals and on airborne spread. Science News reports that Anthropic found the case in May 2026, that material shared with the model suggested the group probably had physical access to virus samples, and that the account was banned in May for evading access restrictions. Anthropic says it limited the help to weaker models and largely to study design, data analysis and editing; Common Dreams reports Anthropic describing the help as clerical and from its weakest model class.",
+      "sourceIds": [
+        "sciencenews",
+        "fox",
+        "commondreams"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "In a third case, a user linked to a state-associated infectious-disease laboratory drafted a full grant application on orthopoxviruses in about an hour. The safeguards did not stop it, Fox News reports, because the work was framed as weakening the virus rather than strengthening it, while the same knowledge bears on the opposite goal. The remaining two cases concern an atlas of toxin peptides from venomous animals with a pipeline for optimising them, said to be part of a state-supported programme, and the computational redesign of several toxins, in which the user told the model to keep the identities of the toxins vague.",
+      "sourceIds": [
+        "fox"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "Anthropic also reviewed 30 days of activity tied to what it called adversarial state institutions and found roughly 35 distinct biological research efforts, most of them ordinary civilian science, with some of notable dual-use potential. This figure appears in the Fox News account and was not found in the other coverage opened for this record.",
+      "sourceIds": [
+        "fox"
+      ],
+      "label": "reported",
+      "heading": "The 30-day review"
+    },
+    {
+      "text": "Anthropic was explicit about what it was not claiming. It said it could not tell whether the work was legitimate or malicious, because the same research can lead to a vaccine or to a more dangerous pathogen, and that it erred on the side of caution. Its head of threat intelligence told Al Jazeera: \"What we don't know is if the research was meant to be weaponised.\" Fox News reports the company saying the findings do not show that Claude has enabled an imminent biological attack. Common Dreams reports Anthropic saying it found no concrete instance of a scientist using its tools for a harmful purpose and closed the accounts out of caution.",
+      "sourceIds": [
+        "aljazeera",
+        "fox",
+        "commondreams"
+      ],
+      "label": "reported",
+      "heading": "What Anthropic did not claim"
+    },
+    {
+      "text": "Anthropic blocked the activity it identified, banned accounts, strengthened safeguards, and says it shared information with government authorities and industry partners. It said it has a responsibility to disclose misuse of its services and urged other developers and governments to look for the same patterns.",
+      "sourceIds": [
+        "ap-pbs"
+      ],
+      "label": "reported",
+      "heading": "What Anthropic did"
+    },
+    {
+      "text": "A week later, on 17 September 2026, Anthropic opened a Life Sciences Verification Program: vetted organisations get access to models with biology safeguards loosened, after a review of research credentials, security standards and ethical oversight, with enforcement moving from real-time blocking to monitoring after the fact. Its announcement cites the September threat report. The company had already narrowed its biology filter on 7 August 2026, saying the launch version of its newest model blocked almost all biology questions.",
+      "sourceIds": [
+        "anthropic-lsvp",
+        "anthropic-fable-bio"
+      ],
+      "label": "established",
+      "heading": "What followed"
+    },
+    {
+      "text": "Outside specialists split on how much the model mattered. An influenza researcher said the account suggests no meaningful addition of scientific capability, and that the model may simply have been faster. A virologist at the same university said speed itself matters, because work that would have taken months can now be done in an afternoon. A biodefense researcher said a military-affiliated institution does not by itself show weapons development and that there is no evidence the work was linked to a weapons programme. A biologist at MIT was more suspicious of the users' motives, said the five cases showed signs of ill intent, and added that none amounted to a competent attempt at weaponisation.",
+      "sourceIds": [
+        "sciencenews"
+      ],
+      "label": "reported",
+      "heading": "What outside specialists said"
+    },
+    {
+      "text": "Others focused on who decides. A former Pentagon official now at the Council on Strategic Risks, who reviewed the report before release, said access to such models should be limited to trusted researchers. A computer scientist at Cornell University told the Associated Press that it is uncomfortable for companies to make value judgments at societal scale without democratic or deliberative oversight. A member of the US House of Representatives said that at present governments are counting on AI companies to block weapons of mass destruction voluntarily.",
+      "sourceIds": [
+        "aljazeera",
+        "ap-pbs",
+        "commondreams"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "Anthropic said its 2025 models were well below the level at which they would meaningfully help a sophisticated user with dangerous biological research, and that it can no longer give the same assurance for its newer models. Two outlets report this, and it is the clearest statement in the coverage of why the company changed its safeguards.",
+      "sourceIds": [
+        "ap-pbs",
+        "techrepublic"
+      ],
+      "label": "established",
+      "heading": "Why the company says this is new"
+    },
+    {
+      "text": "The report has reached official readers. A Congressional Research Service brief updated on 16 November 2026 cites it, describing the users as working scientists who got around biosafety safeguards including regional access restrictions, and noting that the report does not assert they intended harm. The same brief says no federal law gives any agency broad authority over AI in the life sciences.",
+      "sourceIds": [
+        "crs"
+      ],
+      "label": "established"
+    },
+    {
+      "text": "If you want a lever here, the questions to ask are about verification rather than about filters: who checks that a user is who they say they are, who checks the institution behind an account, and who sees a refused request that is then sent somewhere else. The Advocacy and governance section sets out who can answer.",
+      "sourceIds": []
+    }
+  ],
+  "uncertainty": [
+    {
+      "text": "Whether any of the five users intended harm is unknown. Anthropic says so itself, and no outside body has made a finding. Whether any of the proposed experiments was ever carried out is also unknown; Science News reports that Anthropic did not answer its questions about this.",
+      "sourceIds": [
+        "aljazeera",
+        "sciencenews"
+      ],
+      "label": "reported",
+      "heading": "Intent and consequences"
+    },
+    {
+      "text": "How much the model added is unknown. No measurement of uplift in these cases was published, and specialists who were asked disagreed about whether the help was substantive or mainly faster writing. Anthropic's own account of the avian influenza case says the help was limited to study design, data analysis and editing.",
+      "sourceIds": [
+        "sciencenews",
+        "fox"
+      ],
+      "heading": "The model's contribution"
+    },
+    {
+      "text": "Which countries, institutions and agents were involved is not public. Press accounts say Anthropic withheld them. We could not confirm from the report itself what was withheld and what was merely absent from the press accounts, because the report's biology chapter could not be opened.",
+      "sourceIds": [
+        "techrepublic",
+        "fox"
+      ],
+      "label": "reported",
+      "heading": "What was withheld"
+    },
+    {
+      "text": "The 30-day figure of about 35 biological research efforts was found in one outlet only. The name of the life-sciences platform, the identity of the model with looser safeguards, and whether that model's developer was told, are all absent from the coverage opened.",
+      "sourceIds": [
+        "fox"
+      ],
+      "label": "unverified"
+    },
+    {
+      "text": "Whether any government acted on the report is unknown. The only official reaction found is a research brief for Congress that cites it. Asked about AI on the day of the report, the US president said he had no concerns that AI could lead to human extinction, according to Al Jazeera.",
+      "sourceIds": [
+        "crs",
+        "aljazeera"
+      ],
+      "heading": "Official response"
+    }
+  ],
+  "technical": [
+    {
+      "text": "The safeguard at issue is a classifier: a separate model that inspects requests and replies in real time and blocks a narrow class of content. Anthropic calls its version constitutional classifiers and turned them on in May 2025 with its AI Safety Level 3 protections, saying they were focused at first exclusively on biological weapons. AI Safety Level 3 is the tier of Anthropic's internal scaling policy that combines misuse protections with security controls on model weights.",
+      "sourceIds": [
+        "anthropic-asl3"
+      ],
+      "label": "established",
+      "heading": "What the safeguard is"
+    },
+    {
+      "text": "A classifier sees text, not people. It can judge whether a request looks dangerous; it cannot judge who is asking, what institution they work for, or what the answer will be used for. Every failure described in the report's biology chapter, as reported, turns on that gap.",
+      "sourceIds": [],
+      "label": "inferred"
+    },
+    {
+      "text": "Framing. Anthropic says its safeguards blocked the clearest attempts involving enhanced pandemic pathogens but were less effective when the work was presented as medical, defensive or therapeutic. In the orthopoxvirus case the request passed because the stated aim was to weaken the virus, while the underlying knowledge bears equally on the opposite aim.",
+      "sourceIds": [
+        "fox"
+      ],
+      "label": "reported",
+      "heading": "The four failure modes reported"
+    },
+    {
+      "text": "Routing. In the chikungunya case the users reached Claude through a life-sciences platform, and refused requests were passed on to a model with looser safeguards. A refusal by one developer therefore did not end the request; it moved it. No single developer sees the whole of such a chain.",
+      "sourceIds": [
+        "fox"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "Identity and location. Users concealed where they were and sent traffic through United States infrastructure to get past regional restrictions, and in one case used a service that does not retain data. In the avian influenza case the user reached the models from an unsupported region behind workarounds.",
+      "sourceIds": [
+        "fox",
+        "gizmodo",
+        "sciencenews"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "Re-registration. After the accounts behind the chikungunya proposal were banned, the operator had access again within days under new identities. A ban removes an account, not a user.",
+      "sourceIds": [
+        "fox"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "Anthropic's own stated conclusion is that content filters will not be enough and that future safeguards will likely need identity verification, institutional vetting and closer monitoring of users seeking advanced biological capabilities.",
+      "sourceIds": [
+        "fox"
+      ],
+      "label": "reported",
+      "heading": "The company's own reading"
+    },
+    {
+      "text": "Its Life Sciences Verification Program is that conclusion in practice. Verified organisations get either refined classifiers that are more permissive for science or, for a single project, removal of the safeguards that block life-sciences requests, with other safeguards such as cyber classifiers left in place. Enforcement shifts to offline monitoring, which requires 30 days of data retention. Anthropic names three threat models for the scheme: compromise of access, insiders, and misuse through agents. The riskiest grants for its strongest model remain limited to a small set of vetted entities while it works with the US government on wider access.",
+      "sourceIds": [
+        "anthropic-lsvp"
+      ],
+      "label": "established"
+    },
+    {
+      "text": "The opposite pressure is also visible. On 7 August 2026 Anthropic said it had deliberately launched its newest model with almost all biology questions blocked, then rewrote the classifier's rules and retrained it, cutting biology-related fallbacks by about 85% in testing. Dual-use requests, including virology, toxicology and molecular design, still fall back to an older model, and the company says the newest model is not yet usable for professional biology research.",
+      "sourceIds": [
+        "anthropic-fable-bio"
+      ],
+      "label": "established",
+      "heading": "The cost of a blunt filter"
+    },
+    {
+      "text": "Capability is the reason the question is live. On the Virology Capabilities Test, a benchmark of 322 multimodal questions on practical laboratory troubleshooting built by SecureBio and the Center for AI Safety, expert virologists working in their own sub-areas averaged 22.1% with internet access, while OpenAI's o3 reached 43.8%, above 94% of the experts in their own sub-areas. The authors call expert-level troubleshooting inherently dual-use and argue it should be folded into existing frameworks for dual-use technologies in the life sciences.",
+      "sourceIds": [
+        "vct"
+      ],
+      "label": "established",
+      "heading": "Measured capability"
+    },
+    {
+      "text": "Developers have responded by treating biology as a threshold domain. Anthropic activated AI Safety Level 3 for Claude Opus 4 in May 2025 as a precaution, saying it had not determined that the model crossed the threshold but could no longer clearly rule it out. OpenAI treated ChatGPT agent as High capability in the biological and chemical domain in July 2025 and turned on the matching safeguards, saying it had no definitive evidence the model could meaningfully help a novice cause severe biological harm and was being precautionary.",
+      "sourceIds": [
+        "anthropic-asl3",
+        "openai-agent-bio"
+      ],
+      "label": "established"
+    },
+    {
+      "text": "Both companies' safeguard stacks are layered rather than single filters. Anthropic lists classifiers, a bug bounty, offline classification, threat-intelligence partnerships and synthetic jailbreak data on the deployment side, and more than a hundred security controls, including two-party authorisation for weight access and limits on outbound data, on the security side. OpenAI lists safety training, automated monitors, blocks on certain sites, account-level enforcement, a rapid remediation protocol, a bug bounty and a trusted access programme.",
+      "sourceIds": [
+        "anthropic-asl3",
+        "openai-agent-bio"
+      ],
+      "label": "established"
+    },
+    {
+      "text": "The physical step has not gone away. A biodefense researcher told Science News that AI alone does not create a threat, because an organism still has to be modified in a laboratory or synthesised, and an influenza researcher said a large gap remains between identifying changes and a harmful biological outcome. A virologist in the same article said those barriers are a major obstacle for an untrained person working alone and much less of one for trained scientists with well-equipped laboratories. The five cases involved trained scientists with laboratories.",
+      "sourceIds": [
+        "sciencenews"
+      ],
+      "label": "reported",
+      "heading": "The physical bottleneck"
+    },
+    {
+      "text": "Our reading of what the technical record supports. The cases are evidence about safeguards and about who is asking, not about capability. They show that framing, routing, concealment and re-registration each defeated a content filter in practice, and they show that the only party able to notice was the developer. They do not show that any model supplied knowledge the user lacked.",
+      "sourceIds": [],
+      "label": "inferred",
+      "heading": "Our reading"
+    }
+  ],
+  "gaps": [
+    {
+      "text": "The assumption under test was that refusing dangerous requests is enough. Each gap below is a reason it is not, and each bears on whether misuse of a far more capable system could be caught in time.",
+      "sourceIds": []
+    },
+    {
+      "text": "A filter judges text. The decision that actually matters in dual-use biology is about the person and the institution behind the request, and about what will be done with the answer. Anthropic's own stated conclusion names identity verification and institutional vetting as the missing pieces, and its verification programme is the first attempt we found by a developer to supply them.",
+      "sourceIds": [
+        "fox",
+        "anthropic-lsvp"
+      ],
+      "heading": "Content filters cannot see the user"
+    },
+    {
+      "text": "Dual-use work has two honest descriptions, and the benign one passes. The orthopoxvirus case went through because it was framed as weakening a virus. No published method distinguishes the two descriptions of the same experiment, and the Nuclear Threat Initiative's 2026 scan reports that safeguards also often restrict benevolent use.",
+      "sourceIds": [
+        "fox",
+        "nti-horizon"
+      ],
+      "heading": "Benign framing defeats the filter"
+    },
+    {
+      "text": "One developer's refusal is not a refusal. In the reported chikungunya case a platform forwarded refused requests to a model with weaker safeguards. There is no mechanism by which a refusal, or a ban, propagates across developers, and no public record of what the weaker model's developer was told.",
+      "sourceIds": [
+        "fox"
+      ],
+      "heading": "No shared refusal across developers"
+    },
+    {
+      "text": "Account bans are weak against re-registration, as the same operator's return under new identities within days shows. Regional restrictions are weak against routing and concealment, which were used in at least two of the five cases.",
+      "sourceIds": [
+        "fox",
+        "sciencenews"
+      ],
+      "heading": "Bans and regional controls are easy to reset"
+    },
+    {
+      "text": "Enforcement that happens after the fact needs retained logs, and Anthropic's verification programme requires 30 days of retention for exactly that reason. Services that do not retain data remove the trail, and one of the reported cases used such a service.",
+      "sourceIds": [
+        "anthropic-lsvp",
+        "gizmodo"
+      ],
+      "heading": "Monitoring needs data that some users avoid leaving"
+    },
+    {
+      "text": "Open-weight models sit outside the whole discussion. The 2026 uplift review opened for this record reports that guardrails on some open-weight models can be removed cheaply by fine-tuning, and that at least one major open-weight developer has published no biothreat testing information. A classifier cannot be applied to weights someone else holds.",
+      "sourceIds": [
+        "uplift-review"
+      ],
+      "label": "reported",
+      "heading": "Safeguards do not apply to weights in other hands"
+    },
+    {
+      "text": "Evaluations do not yet translate into decisions. The Nuclear Threat Initiative's scan says the field has produced metrics without defined risk tolerances or red lines, so results cannot be turned into policy, and it reports that Anthropic describes its own mitigations as making catastrophic biological risk very low but not negligible.",
+      "sourceIds": [
+        "nti-horizon"
+      ],
+      "label": "established",
+      "heading": "No agreed thresholds"
+    },
+    {
+      "text": "Screening at the ordering step has its own gap. The same scan reports that homology-based screening of synthetic nucleic acid orders, which compares a sequence to known dangerous ones, may miss AI-designed sequences that are novel in sequence but functional, and that function-based screening is proposed instead. The Nuclear Threat Initiative also notes a 2025 study in which screening tools missed AI-designed sequences until a patch was issued, and recommends that the standards body test screeners against AI-designed sequences.",
+      "sourceIds": [
+        "nti-horizon",
+        "nti-dna"
+      ],
+      "label": "established",
+      "heading": "Nucleic acid synthesis screening is not AI-proof"
+    },
+    {
+      "text": "The measurement that would settle the argument does not exist. The uplift literature has no wet-laboratory trial of experts, the group most likely to be helped first, which the 2026 review calls a critical gap. So nobody can say what these five users would have gained.",
+      "sourceIds": [
+        "uplift-review"
+      ],
+      "label": "reported",
+      "heading": "No measurement of uplift for trained scientists"
+    },
+    {
+      "text": "Visibility rests on one party. Anthropic's monitoring found these cases, Anthropic judged them, and Anthropic chose what to publish and what to withhold. Specialists quoted by Science News said the release was too thin to judge either the purpose of the work or the model's contribution. There is no independent channel through which a regulator, a journal or a funder could check.",
+      "sourceIds": [
+        "sciencenews"
+      ],
+      "heading": "Nobody outside the company can check"
+    },
+    {
+      "text": "Questions this case leaves open. Can a developer verify an institution without excluding scientists in countries with weak oversight? Can refusals be shared between developers without building a register of researchers? Who audits a verification programme once safeguards are switched off for a project? And does a filter that is loosened for vetted users stay loosened when a vetted account is compromised, which is one of the three threat models Anthropic names?",
+      "sourceIds": [
+        "anthropic-lsvp"
+      ],
+      "heading": "Open questions"
+    }
+  ],
+  "research": [
+    {
+      "text": "Three strands of work bear on this case: measurements of what models can do in biology, trials of whether they help a person do something dangerous, and work on safeguards and screening. The measurements are clear, the trials are small and mostly inconclusive, and the safeguard work is young. Every item below carries one limit.",
+      "sourceIds": [
+        "vct",
+        "uplift-review"
+      ],
+      "heading": "Overview",
+      "relation": "related"
+    },
+    {
+      "text": "Virology Capabilities Test, SecureBio and the Center for AI Safety (preprint, arXiv, revised to 2026). Method: 322 multimodal questions on practical laboratory troubleshooting, with a baseline of expert virologists answering in their own sub-areas. Finding: experts averaged 22.1% with internet access; OpenAI's o3 reached 43.8%, above 94% of experts in their own sub-areas. Limit: a question-and-answer benchmark measures knowledge and troubleshooting, not whether anyone could carry the work out.",
+      "sourceIds": [
+        "vct"
+      ],
+      "label": "established",
+      "heading": "Capability measurements",
+      "relation": "related"
+    },
+    {
+      "text": "Anthropic, LLMs and biorisk (company research post, 5 September 2025). Method: a company account of benchmarks, an uplift trial and a wet-laboratory pilot. Finding: on the virology troubleshooting test the company's models moved from below world-class experts to above the expert baseline in about a year; in a trial in which participants had up to two days to draft a hypothetical acquisition plan, those using its 2025 models scored much higher and had substantially fewer critical failures than an internet-only group. Limit: the company graded its own models, and the trial used versions with safeguards removed.",
+      "sourceIds": [
+        "anthropic-biorisk"
+      ],
+      "label": "reported",
+      "heading": "Uplift trials",
+      "relation": "related"
+    },
+    {
+      "text": "RAND, 2023 (reported in Anthropic's post). Method: red-team exercise comparing plans made with language models against plans made with the internet alone. Finding: no statistically significant difference. Limit: the models of that period, and a design that Anthropic says newer models have outgrown.",
+      "sourceIds": [
+        "anthropic-biorisk"
+      ],
+      "label": "reported",
+      "relation": "related"
+    },
+    {
+      "text": "Romero-Severson and colleagues (preprint, arXiv abstract only). Method: a pilot in a real laboratory with participants from a national laboratory who had no wet-laboratory experience, split between access to a reasoning model and internet only, on a standard molecular biology task. Finding: the abstract reports that outcomes and behaviour were recorded and that skill, not knowledge, is often the barrier for an untrained person; no numbers are in the abstract. Limit: a pilot with a very small sample, and only the abstract page was opened.",
+      "sourceIds": [
+        "lanl-uplift"
+      ],
+      "label": "unverified",
+      "relation": "related"
+    },
+    {
+      "text": "Review of uplift studies to mid-2026 (EA Forum, non-systematic review). Method: a narrative review of in-silico and wet-laboratory trials by RAND, OpenAI, Anthropic and academic groups. Findings reported there: a randomised wet-laboratory trial of 153 novices found a non-significant 1.42-fold improvement; an Anthropic system-card trial of 33 experts found a significant gain, 0.64 against 0.37 for internet-only controls, with even the best plans judged not fully viable; an OpenAI trial of 50 experts and 50 students found no significant overall effect but about twice the gain for experts. Limits: the review is explicitly non-systematic and includes preprints and grey literature, most trials are underpowered, and we did not open the underlying studies.",
+      "sourceIds": [
+        "uplift-review"
+      ],
+      "label": "unverified",
+      "relation": "related"
+    },
+    {
+      "text": "The review's own conclusion is that models do not yet enable reliable creation of a threat, that novices gain on benchmarks but not meaningfully in the laboratory, that experts show the clearest gains while their plans still fall short of viability, and that trials of experts in laboratories are the urgent missing piece. Limit: one author's reading of a contested literature.",
+      "sourceIds": [
+        "uplift-review"
+      ],
+      "label": "reported",
+      "relation": "related"
+    },
+    {
+      "text": "Nuclear Threat Initiative horizon scan, spring 2026 (expert scan hosted by a non-governmental organisation). Method: interviews and a review of developments to April 2026. Finding: progress was incremental, with gains in protein design and agentic coding tools; two frontier models were classed as offering meaningful uplift to users with some technical background but not expert-level help toward novel catastrophic weapons; capability development continues to outpace governance. Limit: a scan based partly on unnamed interviewees, and already eight months old.",
+      "sourceIds": [
+        "nti-horizon"
+      ],
+      "label": "reported",
+      "heading": "Safeguards, screening and governance research",
+      "relation": "related"
+    },
+    {
+      "text": "Anthropic, constitutional classifiers and AI Safety Level 3 (company posts, May 2025 and August 2026). Method: real-time classifiers over requests and replies, plus security controls; later a rewrite of the biology classifier's rules and retraining. Finding: pre-production testing suggested substantially reduced jailbreak success at moderate compute cost; the rewrite cut biology-related fallbacks by about 85% in testing. Limit: all figures are the developer's own, and the September 2026 cases show the classifier being got round in deployment by framing and routing rather than by jailbreaking.",
+      "sourceIds": [
+        "anthropic-asl3",
+        "anthropic-fable-bio",
+        "fox"
+      ],
+      "relation": "related"
+    },
+    {
+      "text": "OpenAI, safeguards for high biological and chemical risk (company deployment page, July 2025). Method: treating a model as High capability in the domain and turning on the matching stack, including monitors, site-level blocks, account enforcement, a bug bounty and a trusted access programme. Finding: the company reports high resistance rates on injected-instruction tests, for example 99.5% on one browser mode. Limit: those numbers measure prompt injection and confirmation behaviour, not resistance to a trained scientist asking honest-looking questions.",
+      "sourceIds": [
+        "openai-agent-bio"
+      ],
+      "label": "established",
+      "relation": "related"
+    },
+    {
+      "text": "Expert reaction to this case (Science News, 26 October 2026). Method: reporting interviews with an influenza researcher, a virologist, a biodefense researcher and a biologist. Finding: no consensus on what Claude added; agreement that Anthropic published too little to judge; one specialist held that the cases showed signs of ill intent while none amounted to a competent weaponisation attempt. Limit: four specialists, reacting to a company account they could not check.",
+      "sourceIds": [
+        "sciencenews"
+      ],
+      "label": "established",
+      "relation": "direct"
+    },
+    {
+      "text": "Congressional Research Service, AI and biosecurity issues (brief for Congress, updated 16 November 2026). Method: a survey of US policy. Finding: it cites this report as evidence of users getting round biosafety safeguards, describes the governance approach as voluntary and industry-led, and states that no federal legislation establishing broad regulatory authority over AI in the life sciences has been enacted. Limit: a short brief, written to inform legislators rather than to assess the technical claims.",
+      "sourceIds": [
+        "crs"
+      ],
+      "label": "established",
+      "relation": "direct"
+    },
+    {
+      "text": "Frontier Model Forum work on AI and biology (industry body; pages seen in search results and not opened). An issue brief on frontier AI agents and biological tools and an update on grant-making for AI and biology risk were found but not read, and Anthropic's 2025 post says a larger wet-laboratory study was being co-sponsored through the forum. Limit: none of this was confirmed on an opened page.",
+      "sourceIds": [
+        "fmf-agents",
+        "fmf-grants",
+        "anthropic-biorisk"
+      ],
+      "label": "unverified",
+      "relation": "related"
+    },
+    {
+      "text": "What this body of work does and does not show. It establishes that frontier models now exceed expert baselines on practical virology questions, and that developers have treated biology as their first threshold domain. It does not establish that models have given anyone a decisive advantage in making a biological weapon: the strongest trials show gains for experts whose plans are still judged unviable, and the novice trials are small and mostly non-significant. Nothing in it measures what the five users in this case gained.",
+      "sourceIds": [
+        "vct",
+        "uplift-review",
+        "anthropic-biorisk"
+      ],
+      "heading": "What it adds up to",
+      "relation": "related"
+    },
+    {
+      "text": "Where the research would have to go to settle this case. Trials of trained scientists, not novices, in real laboratories; an agreed way to tell a benign from a malign description of the same dual-use experiment; screening that works on designed sequences; and some channel by which a claim like Anthropic's can be checked by someone other than its author. The first and the last are the ones this case made urgent.",
+      "sourceIds": [],
+      "label": "inferred",
+      "relation": "related"
+    },
+    {
+      "text": "Evidence for this section was last checked on 10 December 2026.",
+      "sourceIds": [],
+      "relation": "related"
+    }
+  ],
+  "pathways": [
+    {
+      "text": "All statuses below come from pages opened on 10 December 2026, except where the text says otherwise. This field sits between biosecurity and AI safety, and most entry points belong to one side or the other.",
+      "sourceIds": []
+    },
+    {
+      "text": "BlueDot runs a part-time Biosecurity course, about 5 hours a week, described as being for people who want to help make the world pandemic-proof as AI raises the risk. Its listed round runs 4 January to 14 February 2027, with applications due 27 December 2026. Its Frontier AI Governance and Technical AI Safety courses run on the same deadline. The page gives no fee and shows an open application.",
+      "sourceIds": [
+        "bluedot"
+      ],
+      "label": "established",
+      "heading": "Courses"
+    },
+    {
+      "text": "The 80,000 Hours career review on pandemic prevention and biosecurity, updated May 2026, is the clearest map we opened of how people enter this work. It names technical paths such as computational biology and disease modelling, policy paths in government and international bodies, and operations and entrepreneurial paths, and it argues biosecurity is more bottlenecked on those last skills than AI safety is.",
+      "sourceIds": [
+        "eighty-k-bio"
+      ],
+      "label": "established",
+      "heading": "Career maps"
+    },
+    {
+      "text": "The same page names fellowships for newcomers: the Horizon Institute for Public Service, the AAAS Science and Technology Policy Fellowships, the MATS fellowship's biosecurity track, SPAR with a biosecurity mentor, the Cambridge Boston Alignment Initiative's AI and biosecurity programme, an AI and biology research fellowship, the Pivotal Research Fellowship, and the Emerging Leaders in Biosecurity Fellowship at the Center for Health Security, which it says needs a deeper biosecurity background. We did not open these programmes' own pages, so none of their deadlines or statuses is confirmed here.",
+      "sourceIds": [
+        "eighty-k-bio"
+      ],
+      "label": "unverified",
+      "heading": "Fellowships"
+    },
+    {
+      "text": "For organisations, the same review points to the Center for Health Security, Blueprint Biosecurity, the Nucleic Acid Observatory and others, and to a curated job board. It also names a virtual biodefense master's degree at George Mason University for people who want a formal qualification.",
+      "sourceIds": [
+        "eighty-k-bio"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "A technical start we can vouch for from the pages opened: read the Virology Capabilities Test preprint and look at how its question set was built and scored, because the argument about this incident is in the end an argument about what such measurements mean. Then read Anthropic's 2025 biorisk post and note how its uplift trial was designed, and what it concedes.",
+      "sourceIds": [
+        "vct",
+        "anthropic-biorisk"
+      ],
+      "heading": "Hands-on starts"
+    },
+    {
+      "text": "A policy start: read the Congressional Research Service brief on AI and biosecurity, then the Nuclear Threat Initiative's analysis of the November 2026 synthesis screening policy. Between them they show exactly which decisions are already made, which are pending in Congress, and where AI sits in a system built for physical materials.",
+      "sourceIds": [
+        "crs",
+        "nti-dna"
+      ]
+    },
+    {
+      "text": "A reading order for this case: the press accounts of the five cases, then Science News for the specialists' reaction, then Anthropic's verification programme announcement to see what the company did about it, then the Nuclear Threat Initiative's horizon scan for the wider picture. Anthropic's own report chapter should be read first by anyone who can open it; we could not.",
+      "sourceIds": [
+        "fox",
+        "sciencenews",
+        "anthropic-lsvp",
+        "nti-horizon",
+        "anthropic-report-pdf"
+      ],
+      "heading": "Reading order"
+    },
+    {
+      "text": "One warning specific to this field, which is our own: unlike most AI safety work, biosecurity research runs into information hazards, where a published detail is itself the risk. Newcomers should expect norms about what not to write down, and should treat any invitation to reconstruct a dangerous method as outside the work, not as the work.",
+      "sourceIds": [],
+      "label": "inferred"
+    }
+  ],
+  "governance": [
+    {
+      "text": "In plain terms: a company found what it judged to be dangerous use of its own product, decided what it meant, decided whom to tell, and decided what to publish. No law required any of it, and no outside body checked it. That is the governance fact of this case, before any question about biology.",
+      "sourceIds": []
+    },
+    {
+      "text": "A reader cannot verify any of this, and that is the point to press. The useful demands are not for more alarming detail but for an outside check: that a report of this kind separates what was observed from what was inferred, says who was told and when, and says what was withheld and why.",
+      "sourceIds": [],
+      "label": "inferred",
+      "heading": "What an ordinary reader can take from this"
+    },
+    {
+      "text": "The reporting company also sells the product, and was reported to be preparing a stock market listing in the same season. That is a reason to want outside verification, not a reason to dismiss the report.",
+      "sourceIds": [
+        "ap-pbs"
+      ]
+    },
+    {
+      "text": "Statuses in this section are as of 10 December 2026. AI developers decide the usage rules, the classifiers, who gets loosened safeguards, when to ban, whom to notify and what to publish. Anthropic's Life Sciences Verification Program shows how much discretion that is: it reviews an applicant's credentials, security standards and ethical oversight, and can switch off life-sciences blocking for a project.",
+      "sourceIds": [
+        "anthropic-lsvp"
+      ],
+      "label": "established",
+      "heading": "Who decides"
+    },
+    {
+      "text": "The United States Congress has not given any agency broad authority over AI in the life sciences. The Congressional Research Service brief of 16 November 2026 says so, and describes the current approach as voluntary and industry-led. It lists pending bills on standards for AI-ready biological datasets, on evaluation tools and safeguards against misuse of AI for chemical and biological threats, and on biodefense threat assessment, and it sets out the options: oversight of voluntary standards, use of existing agency rules, new legislation, or continued deference to the executive branch.",
+      "sourceIds": [
+        "crs"
+      ],
+      "label": "established"
+    },
+    {
+      "text": "The White House controls executive policy, and has used it twice in ways that touch this case. Executive Order 14292, signed on 5 May 2025, ended federal funding for dangerous gain-of-function research by foreign entities in countries of concern or without adequate oversight, suspended such federally funded research pending a new policy, and ordered both the dual-use research policy and the nucleic acid synthesis screening framework to be replaced. The order does not mention artificial intelligence.",
+      "sourceIds": [
+        "eo-14292"
+      ],
+      "label": "established"
+    },
+    {
+      "text": "The replacement policies now exist. The Congressional Research Service describes a 2026 United States Government policy for stopping high-risk life sciences research, issued in July 2026, which covers computational work on dangerous gain-of-function agents but generally does not restrict purely computational work unless an entity of concern is involved. The national policy for nucleic acid synthesis screening followed on 5 November 2026.",
+      "sourceIds": [
+        "crs"
+      ],
+      "label": "established"
+    },
+    {
+      "text": "That screening policy is the nearest thing to a verification regime in this field, and its reach is narrow. According to the Nuclear Threat Initiative's analysis of 12 November 2026, it binds recipients of federal life-sciences funding, who must buy synthetic nucleic acids and benchtop synthesisers only from certified suppliers; suppliers must screen orders at or above 50 nucleotides with a verified screener, verify customers, report flagged orders and keep records for at least eight years; benchtop machines must refuse unauthorised jobs; and compliance is tied to the False Claims Act, with loss of funding and up to five years of ineligibility. Phased implementation reaches full force in October 2027.",
+      "sourceIds": [
+        "nti-dna"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "Its gaps matter for a case like this one. The same analysis says privately funded laboratories, companies and individuals are not covered, that the policy only encourages wider application without any enforcement mechanism, that it can be revised by a future administration, and that screening missed AI-designed sequences in a 2025 study until a patch was issued. Bipartisan bills in both chambers would extend screening and customer checks to all suppliers; the Nuclear Threat Initiative urges Congress to merge them. The Senate bill's text was not opened for this record.",
+      "sourceIds": [
+        "nti-dna",
+        "s3741"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "Note what none of this covers: an AI developer. The Congressional Research Service makes the point that the screening policy places duties on suppliers and customers, not necessarily on AI tool developers. The model in this case was not a supplier of material, and the grant applications it helped draft were not orders for anything.",
+      "sourceIds": [
+        "crs"
+      ],
+      "label": "established"
+    },
+    {
+      "text": "In Europe, the EU AI Act is the one law that already imposes duties on the developers themselves. Article 55, in force since 2 August 2025, requires providers of general-purpose AI models with systemic risk to evaluate models with state-of-the-art protocols including adversarial testing, to assess and mitigate systemic risks at Union level, to report serious incidents and corrective measures to the AI Office without undue delay, and to maintain adequate cybersecurity for the model and its infrastructure. Whether the five biological cases would count as serious incidents under that article is not something we could establish.",
+      "sourceIds": [
+        "eu-art55"
+      ],
+      "label": "established"
+    },
+    {
+      "text": "Internationally, the relevant treaty is the Biological Weapons Convention, with 189 states parties. Its working group on strengthening the convention held its tenth and final session in Geneva from 7 to 11 December 2026, trying to agree a consensus report that would create an open-ended working group on compliance and verification and institutional mechanisms for scientific advice and for international cooperation. The UN advisory says agreement would be the most significant strengthening of the convention since it entered into force in 1975. It does not mention artificial intelligence, and the outcome was not known when this record was written.",
+      "sourceIds": [
+        "bwc"
+      ],
+      "label": "established"
+    },
+    {
+      "text": "Export controls and regional access rules were part of this case rather than part of its solution: the restrictions existed and were routed around. Nothing in the governance record opened for this project addresses a user in one jurisdiction reaching a model through a platform in another.",
+      "sourceIds": [
+        "fox"
+      ],
+      "label": "inferred"
+    },
+    {
+      "text": "Know-your-customer verification is the proposal that connects all of this. In the synthesis world it is becoming law for federally funded buyers. In the AI world it exists only as company policy, in Anthropic's verification programme and OpenAI's trusted access programme. The Nuclear Threat Initiative's scan describes the same pattern on the model side: capabilities held back and released through vetted channels, including one case in which the White House asked a company to refrain from a wider release.",
+      "sourceIds": [
+        "nti-dna",
+        "anthropic-lsvp",
+        "openai-agent-bio",
+        "nti-horizon"
+      ],
+      "heading": "Know your customer"
+    },
+    {
+      "text": "Our proposal, as the database's editors, and not a finding: that any obligation on frontier developers to verify institutions in the life sciences be paired with an audit of the verification itself, by a public body, with published aggregate statistics on grants, refusals and revocations. Access decisions made entirely in private are a single point of failure whichever way they err.",
+      "sourceIds": []
+    },
+    {
+      "text": "Our second proposal, and not a finding: that a refusal for biological reasons be shareable between developers in a minimal form, so that a refused request cannot simply be re-routed to a model with weaker safeguards, with the sharing limited to the fact of a refusal and not the content of the request.",
+      "sourceIds": []
+    },
+    {
+      "text": "Our third proposal, and not a finding: that reports of this kind carry a standard disclosure block stating the activity window, the number of accounts, what was withheld, who outside the company reviewed the report before publication, and whether any outside party was given the evidence. In this case one reviewer outside the company is known from press reports.",
+      "sourceIds": [
+        "aljazeera"
+      ]
+    },
+    {
+      "text": "If you are a citizen in the European Union, the AI Act gives you a path: the Commission runs channels for complaints and for whistleblowers under that law. Serious-incident reporting under Article 55 is a duty on the provider, not something you can trigger, but a complaint about a provider's compliance is. We did not open the Commission's complaint pages for this record.",
+      "sourceIds": [
+        "eu-art55"
+      ],
+      "label": "unverified",
+      "heading": "How to act"
+    },
+    {
+      "text": "If you are in the United States, the live decisions are in Congress: whether to make synthesis screening and customer verification mandatory for all suppliers rather than only federally funded ones, and whether to legislate at all on AI in the life sciences. Both are named in the Congressional Research Service brief as options now before legislators, and the Nuclear Threat Initiative names the two bills and the timing it recommends.",
+      "sourceIds": [
+        "crs",
+        "nti-dna"
+      ],
+      "label": "established"
+    },
+    {
+      "text": "If you work in a university, a funder or a journal, the lever is nearer to hand. Grant applications were what the model was asked to write in at least two of the five cases. Reviewers who ask how an application was drafted, and institutions that set rules for AI use in proposals, sit at the point where this case actually took place.",
+      "sourceIds": [
+        "fox"
+      ],
+      "label": "inferred"
+    },
+    {
+      "text": "If you work for a company that buys model access for scientific work, ask your provider three questions: what verification stands behind your organisation's access, what happens to a request your provider refuses, and whether any third-party platform in your chain forwards refused requests elsewhere. The third question is the one this case turned on.",
+      "sourceIds": [
+        "fox"
+      ],
+      "label": "inferred"
+    },
+    {
+      "text": "The likely effect of all this, our estimate and not a finding: verification regimes will arrive first as company programmes, as they did here within a week of the report, and only later as law. That order puts the decision about who may do advanced biology with a frontier model in private hands for some years, which is precisely the objection raised by the computer scientist quoted by the Associated Press and by the member of Congress quoted by Common Dreams.",
+      "sourceIds": [
+        "ap-pbs",
+        "commondreams"
+      ],
+      "heading": "Likely effect"
+    }
+  ],
+  "verification": [
+    {
+      "text": "Claims were graded as follows. Established: a primary document we opened states it, or two independent parties confirm it. Reported: it rests on one party's account, usually Anthropic's, sometimes relayed through a single outlet. Inferred: our own reading or proposal. Unverified: the source could not be opened or the claim could not be confirmed.",
+      "sourceIds": [],
+      "heading": "How claims are graded"
+    },
+    {
+      "text": "The central limitation of this record. The biology chapter of Anthropic's report was not read. The report page and the report PDF were both opened, but the page reader returned only the first 120,000 characters of each, which ends inside the influence-operations chapter; the biology chapter is listed in the table of contents as section 05, at page 129 of the PDF. Direct download of the PDF was blocked by this session's network settings, from both the original link and the asset link. Every detail of the five cases in this record therefore comes from press accounts of a document we could not read.",
+      "sourceIds": [
+        "anthropic-report-page",
+        "anthropic-report-pdf",
+        "anthropic-report-cdn"
+      ],
+      "label": "unverified",
+      "heading": "What could not be opened"
+    },
+    {
+      "text": "What we did confirm on Anthropic's own pages: the report's title, its publication date of 10 September 2026, its eight-month activity window from December 2025 to August 2026, its seven harm areas including biological misuse, the presence of a biological misuse chapter, and the statement that the misuse cases involved the Haiku, Sonnet and Opus families and none of the newest models except one case of unauthorised capability copying.",
+      "sourceIds": [
+        "anthropic-report-page",
+        "anthropic-report-pdf"
+      ],
+      "label": "established"
+    },
+    {
+      "text": "Claims that rest on Anthropic alone. That there were five biological cases; that users were tied to state-associated or military institutions; that framing, routing, concealment and re-registration defeated the safeguards; that about 35 distinct biological research efforts were found in a 30-day review; that accounts were banned; and that the company shared information with authorities. No government, institution or named researcher has confirmed any case. Anthropic also says it is not claiming weapons intent and that nothing shows an imminent attack, which is itself part of its account.",
+      "sourceIds": [
+        "fox",
+        "techrepublic",
+        "ap-pbs"
+      ],
+      "label": "reported"
+    },
+    {
+      "text": "Claims that rest on a single outlet. The 30-day review figure of about 35 efforts, the routing of refused requests to a model with looser safeguards, the return of a banned operator under new identities within days, and the detail that the orthopoxvirus application passed because it was framed as attenuation all come from the Fox News account and were not found in the other coverage opened. The Fox News story was read through its print version, so we cannot confirm that the standard link carries identical text.",
+      "sourceIds": [
+        "fox"
+      ],
+      "label": "unverified"
+    },
+    {
+      "text": "Claims confirmed by more than one party. That the report describes biological cases and that accounts were banned: the Associated Press, Al Jazeera, TechRepublic, Gizmodo and Common Dreams. That the cases concern chikungunya, avian influenza, orthopoxviruses, venom peptides and toxins: TechRepublic and Fox News. That countries, institutions and people were withheld: TechRepublic and Fox News. That Anthropic could not determine intent: Al Jazeera, TechRepublic and the Congressional Research Service. That older models were below the threshold for meaningful help and newer ones can no longer be assured: the Associated Press and TechRepublic.",
+      "sourceIds": [
+        "ap-pbs",
+        "aljazeera",
+        "techrepublic",
+        "gizmodo",
+        "commondreams",
+        "fox",
+        "crs"
+      ],
+      "label": "established"
+    },
+    {
+      "text": "Where coverage conflicts. Anthropic's own listing and PDF date the report 10 September 2026; Al Jazeera and some wire copies carry 11 September, and Gizmodo notes the same discrepancy. Fox News reports that the venom peptide work was part of a state-supported programme while Gizmodo reports the same case without that framing. Common Dreams, citing NBC News, says the five cases involved researchers who appeared linked to a government or military in a restricted country or who hid their location; Fox News attributes state or military links to only some of the cases. The NBC News report itself was not opened.",
+      "sourceIds": [
+        "anthropic-report-pdf",
+        "aljazeera",
+        "gizmodo",
+        "fox",
+        "commondreams"
+      ]
+    },
+    {
+      "text": "Widely repeated framings that overstate the record. Headlines saying the company blocked efforts to build biological weapons go beyond what Anthropic claimed: it said it could not tell whether the work was legitimate or malicious and that it erred on the side of caution. Describing the five users as weapons developers also goes beyond it; the Congressional Research Service calls them working scientists and notes the report does not assert intent to harm. And the report is not evidence about capability: no uplift measurement for these cases was published.",
+      "sourceIds": [
+        "aljazeera",
+        "crs",
+        "sciencenews"
+      ],
+      "heading": "Overstated claims"
+    },
+    {
+      "text": "The one sceptical treatment found that comes from specialists rather than commentators is the Science News article of 26 October 2026. Its named experts are a University of Wisconsin-Madison influenza researcher, a virologist at the same university, a biodefense researcher at George Mason University and a biologist at MIT. We did not independently contact anyone, and we found no published critique arguing that the report serves the company's commercial interest; the nearest criticisms concern transparency and the legitimacy of private decision-making.",
+      "sourceIds": [
+        "sciencenews",
+        "ap-pbs",
+        "commondreams"
+      ],
+      "heading": "Sceptical readings"
+    },
+    {
+      "text": "Sources in the list that were not opened: the original and asset links to the report PDF beyond their first 120,000 characters, the White House nucleic acid synthesis screening policy document, the Senate biosecurity bill text, the National Institutes of Health implementation notice for the 2025 executive order, Anthropic's ASL-3 safeguards report, OpenAI's GPT-5 system card, the two Frontier Model Forum documents, and Anthropic's support page on its verification programme. Nothing in this record rests on them alone except where the text says so.",
+      "sourceIds": [
+        "anthropic-report-cdn",
+        "nstm6",
+        "s3741",
+        "nih-implementation",
+        "anthropic-asl3-report",
+        "openai-gpt5-card",
+        "fmf-agents",
+        "fmf-grants",
+        "lsvp-support"
+      ],
+      "label": "unverified",
+      "heading": "Sources not opened"
+    },
+    {
+      "text": "Attempts that failed. The Axios article of 11 September 2026 on AI and biological research would not load. The White House screening policy PDF could not be summarised by the page reader, which declined the request, so that policy is reported here through the Nuclear Threat Initiative and the Congressional Research Service. Direct downloads of Anthropic's report were refused by the network proxy.",
+      "sourceIds": [
+        "nti-dna",
+        "crs",
+        "nstm6"
+      ],
+      "label": "unverified"
+    },
+    {
+      "text": "Second-hand readings. The figures on uplift trials by RAND, OpenAI and Anthropic in the research section come from one review on the EA Forum and from Anthropic's own post, not from the underlying studies, which were not opened. The laboratory uplift pilot was read only as an arXiv abstract, and its submission date and identifier year do not match, which we could not resolve. The 2026 United States policy on high-risk life sciences research is described through the Congressional Research Service brief, not from its own text.",
+      "sourceIds": [
+        "uplift-review",
+        "anthropic-biorisk",
+        "lanl-uplift",
+        "crs"
+      ],
+      "label": "unverified"
+    },
+    {
+      "text": "Not established as of 10 December 2026: whether the Biological Weapons Convention working group reached consensus in the session that ends on 11 December 2026; whether any government has acted on this report beyond the research brief for Congress; whether the five cases fall within the EU AI Act's serious-incident duty; whether the developer of the model with looser safeguards was informed; and whether any of the proposed experiments was carried out.",
+      "sourceIds": [
+        "bwc",
+        "crs",
+        "eu-art55"
+      ],
+      "label": "unverified"
+    },
+    {
+      "text": "One judgement a reviewer should check first. We rated this level 2, not level 3, because no harmful operation and no uplift is established and Anthropic expressly disclaims a weapons-intent finding. A reviewer who weighs the domain, the state and military links and the repeated safeguard failures more heavily could reasonably argue for level 3; the basis line should change with it.",
+      "sourceIds": [],
+      "label": "inferred",
+      "heading": "For the reviewers"
+    },
+    {
+      "text": "A reviewer with access to the full report should check four things against the biology chapter: the number of cases, the 30-day review figure, the exact wording on weapons intent and on an imminent attack, and what the report itself says was withheld. Those four carry most of this record.",
+      "sourceIds": [
+        "anthropic-report-pdf"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2025-05-05",
+      "kind": "context",
+      "text": "Executive Order 14292 ends federal funding for dangerous gain-of-function research in countries of concern, suspends such federally funded research pending a new policy, and orders the dual-use research and synthesis screening frameworks to be replaced. It does not mention artificial intelligence.",
+      "sourceIds": [
+        "eo-14292"
+      ]
+    },
+    {
+      "date": "2025-05-22",
+      "kind": "context",
+      "text": "Anthropic activates AI Safety Level 3 protections for Claude Opus 4 as a precaution, saying it cannot clearly rule out the threshold being crossed. The deployment measures are focused at first exclusively on biological weapons.",
+      "sourceIds": [
+        "anthropic-asl3"
+      ]
+    },
+    {
+      "date": "2025-07-17",
+      "kind": "context",
+      "text": "OpenAI treats ChatGPT agent as High capability in the biological and chemical domain under its Preparedness Framework and turns on the matching safeguards, saying it has no definitive evidence of meaningful help to a novice and is being precautionary.",
+      "sourceIds": [
+        "openai-agent-bio"
+      ]
+    },
+    {
+      "date": "2025-08-02",
+      "kind": "context",
+      "text": "Article 55 of the EU AI Act comes into force, requiring providers of general-purpose AI models with systemic risk to test adversarially, mitigate systemic risks and report serious incidents to the AI Office without undue delay.",
+      "sourceIds": [
+        "eu-art55"
+      ]
+    },
+    {
+      "date": "2025-09-05",
+      "kind": "context",
+      "text": "Anthropic publishes a post on models and biological risk, reporting that its models moved above the expert baseline on a virology troubleshooting benchmark within about a year, and that an uplift trial with safeguards removed produced much higher scores than internet access alone.",
+      "sourceIds": [
+        "anthropic-biorisk"
+      ]
+    },
+    {
+      "date": "2025-12",
+      "displayDate": "December 2025",
+      "kind": "event",
+      "text": "Start of the activity window Anthropic gives for the whole report. The biological cases are not individually dated in the coverage opened, apart from two placed in May 2026.",
+      "sourceIds": [
+        "anthropic-report-page"
+      ]
+    },
+    {
+      "date": "2026-04",
+      "displayDate": "Spring 2026",
+      "kind": "research",
+      "text": "The Nuclear Threat Initiative publishes a horizon scan covering developments to April 2026: incremental capability gains, frontier models judged to give meaningful uplift to users with some technical background, and governance lagging behind capability.",
+      "sourceIds": [
+        "nti-horizon"
+      ]
+    },
+    {
+      "date": "2026-05",
+      "displayDate": "May 2026",
+      "kind": "event",
+      "text": "Anthropic detects the chikungunya grant application, said to be for a military research institute, and the avian influenza planning, and bans the accounts; the avian influenza ban is for evading access restrictions. Both dates come from press accounts.",
+      "sourceIds": [
+        "aljazeera",
+        "sciencenews"
+      ]
+    },
+    {
+      "date": "2026-07",
+      "displayDate": "July 2026",
+      "kind": "context",
+      "text": "A United States government policy for stopping high-risk life sciences research is issued, covering computational work on dangerous gain-of-function agents but generally not restricting purely computational work unless an entity of concern is involved, as described by the Congressional Research Service.",
+      "sourceIds": [
+        "crs"
+      ]
+    },
+    {
+      "date": "2026-08",
+      "displayDate": "August 2026",
+      "kind": "event",
+      "text": "End of the activity window Anthropic gives for the report.",
+      "sourceIds": [
+        "anthropic-report-page"
+      ]
+    },
+    {
+      "date": "2026-08-07",
+      "kind": "response",
+      "text": "Anthropic narrows the biology classifier on its newest model, which it says launched with almost all biology questions blocked, cutting biology-related fallbacks by about 85% in testing while still routing dual-use requests to an older model.",
+      "sourceIds": [
+        "anthropic-fable-bio"
+      ]
+    },
+    {
+      "date": "2026-09-10",
+      "kind": "disclosure",
+      "text": "Anthropic publishes its September 2026 misuse report, including a biological misuse chapter that press accounts describe as five cases, with no country, institution or person named.",
+      "sourceIds": [
+        "anthropic-report-pdf",
+        "fox",
+        "techrepublic"
+      ]
+    },
+    {
+      "date": "2026-09-10",
+      "kind": "response",
+      "text": "A member of the US House of Representatives says governments are counting on AI companies to block weapons of mass destruction voluntarily, and calls for Congress to ban catastrophic uses of AI.",
+      "sourceIds": [
+        "commondreams"
+      ]
+    },
+    {
+      "date": "2026-09-10",
+      "kind": "response",
+      "text": "Asked the same day whether he fears AI could lead to human extinction, the US president says he has no such concerns, according to Al Jazeera.",
+      "sourceIds": [
+        "aljazeera"
+      ]
+    },
+    {
+      "date": "2026-09-11",
+      "kind": "disclosure",
+      "text": "Wire and technology coverage follows. Anthropic's head of threat intelligence says what the company does not know is whether the research was meant to be weaponised. A former Pentagon official who reviewed the report before release calls for access to such models to be limited to trusted researchers.",
+      "sourceIds": [
+        "ap-pbs",
+        "aljazeera",
+        "techrepublic",
+        "gizmodo"
+      ]
+    },
+    {
+      "date": "2026-09-17",
+      "kind": "response",
+      "text": "Anthropic opens its Life Sciences Verification Program, giving vetted organisations access with biology safeguards loosened after review of credentials, security standards and ethical oversight, with enforcement moved to monitoring after the fact. The announcement cites the September threat report.",
+      "sourceIds": [
+        "anthropic-lsvp"
+      ]
+    },
+    {
+      "date": "2026-10-26",
+      "kind": "research",
+      "text": "Science News publishes expert reaction to the avian influenza case: no agreement on what the model added, agreement that too little was released to judge, and the observation that a military-affiliated institution does not by itself show weapons development.",
+      "sourceIds": [
+        "sciencenews"
+      ]
+    },
+    {
+      "date": "2026-11-05",
+      "kind": "context",
+      "text": "The national policy for nucleic acid synthesis screening is issued, binding recipients of federal life-sciences funding to certified suppliers, requiring customer verification and record-keeping by suppliers, and tying compliance to the False Claims Act, with full force by October 2027.",
+      "sourceIds": [
+        "nti-dna",
+        "crs"
+      ]
+    },
+    {
+      "date": "2026-11-12",
+      "kind": "research",
+      "text": "The Nuclear Threat Initiative analyses the new screening policy: it covers federally funded buyers only, its wider applicability is aspirational, and screening tools have missed AI-designed sequences.",
+      "sourceIds": [
+        "nti-dna"
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "kind": "response",
+      "text": "A Congressional Research Service brief for legislators cites the Anthropic report, describes the governance approach as voluntary and industry-led, notes that the report does not assert intent to harm, and states that no federal law gives broad authority over AI in the life sciences.",
+      "sourceIds": [
+        "crs"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "displayDate": "7 to 11 December 2026",
+      "kind": "context",
+      "text": "The working group on strengthening the Biological Weapons Convention holds its tenth and final session in Geneva, seeking consensus on compliance and verification machinery and on a mechanism for scientific advice. The outcome was not known when this record was written.",
+      "sourceIds": [
+        "bwc"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "kind": "context",
+      "text": "This record is drafted. The biology chapter of Anthropic's report has still not been readable through the tools available for it.",
+      "sourceIds": [
+        "anthropic-report-pdf"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "anthropic-report-page",
+      "title": "Anthropic · \"Detecting and countering misuse of AI: September 2026\", report page",
+      "url": "https://www.anthropic.com/threat-intelligence-report-september-2026"
+    },
+    {
+      "id": "anthropic-report-pdf",
+      "title": "Anthropic · full September 2026 report (PDF), 10 September 2026",
+      "url": "https://assets.claude.com/e50be2e51e7695dc4b1366a37a245a597377d3b5.pdf"
+    },
+    {
+      "id": "anthropic-report-cdn",
+      "title": "Anthropic · the same report under its original link (not opened)",
+      "url": "https://www-cdn.anthropic.com/e50be2e51e7695dc4b1366a37a245a597377d3b5/Anthropic-Detecting-and-countering-091026.pdf"
+    },
+    {
+      "id": "fox",
+      "title": "Fox News · the fullest press account of the five biological cases, 10 September 2026",
+      "url": "https://www.foxnews.com/politics/bioweapon-threat-exposed-anthropic-sounds-alarm-foreign-actors-plotting-virus-experiments.print"
+    },
+    {
+      "id": "ap-pbs",
+      "title": "Associated Press via PBS NewsHour · report on the disclosure, 11 September 2026",
+      "url": "https://www.pbs.org/newshour/nation/anthropic-says-it-blocked-misuse-of-its-ai-that-could-have-supported-biological-weapons"
+    },
+    {
+      "id": "aljazeera",
+      "title": "Al Jazeera · report with Anthropic's head of threat intelligence quoted, 11 September 2026",
+      "url": "https://www.aljazeera.com/news/2026/9/11/anthropic-warns-of-bids-to-use-ai-to-build-biological-weapons"
+    },
+    {
+      "id": "techrepublic",
+      "title": "TechRepublic · report listing the five cases and what was withheld, 11 September 2026",
+      "url": "https://www.techrepublic.com/article/news-anthropic-claude-bioweapon-research/"
+    },
+    {
+      "id": "gizmodo",
+      "title": "Gizmodo · report on the five case studies and the evasion methods, 11 September 2026",
+      "url": "https://gizmodo.com/anthropic-claims-it-stopped-suspected-bioweapons-research-conducted-with-claude-2000810609"
+    },
+    {
+      "id": "commondreams",
+      "title": "Common Dreams · report with a member of Congress on voluntary blocking, 10 September 2026",
+      "url": "https://www.commondreams.org/news/anthropic-bioweapons"
+    },
+    {
+      "id": "sciencenews",
+      "title": "Science News · expert reaction to the avian influenza case, 26 October 2026",
+      "url": "https://www.sciencenews.org/article/claude-bird-flu-research-ai-biology"
+    },
+    {
+      "id": "anthropic-biorisk",
+      "title": "Anthropic · \"LLMs and biorisk\", Frontier Red Team, 5 September 2025",
+      "url": "https://www.anthropic.com/research/biorisk"
+    },
+    {
+      "id": "anthropic-asl3",
+      "title": "Anthropic · activating AI Safety Level 3 protections, 22 May 2025",
+      "url": "https://www.anthropic.com/news/activating-asl3-protections"
+    },
+    {
+      "id": "anthropic-asl3-report",
+      "title": "Anthropic · ASL-3 deployment safeguards report (not opened)",
+      "url": "https://www-cdn.anthropic.com/dc4cb293c77da3ca5e3398bdeef75ee17b42b73f.pdf"
+    },
+    {
+      "id": "anthropic-fable-bio",
+      "title": "Anthropic · post on narrowing the biology classifier, 7 August 2026",
+      "url": "https://www.anthropic.com/news/improving-fable-5-s-biology-safeguards"
+    },
+    {
+      "id": "anthropic-lsvp",
+      "title": "Anthropic · Life Sciences Verification Program announcement, 17 September 2026",
+      "url": "https://anthropic.com/news/life-sciences-verification-program"
+    },
+    {
+      "id": "vct",
+      "title": "Goetting and colleagues · Virology Capabilities Test, arXiv abstract page",
+      "url": "https://arxiv.org/abs/2504.16137"
+    },
+    {
+      "id": "lanl-uplift",
+      "title": "Romero-Severson and colleagues · laboratory uplift pilot, arXiv abstract page",
+      "url": "https://arxiv.org/abs/2512.10960"
+    },
+    {
+      "id": "uplift-review",
+      "title": "EA Forum (Humam Aziz) · review of biological uplift studies to mid-2026",
+      "url": "https://forum.effectivealtruism.org/posts/S6ydgTdTr8sXkfs9x/the-state-of-bio-uplift-research-in-mid-2026"
+    },
+    {
+      "id": "nti-horizon",
+      "title": "Nuclear Threat Initiative (Nikki Teran) · AI and biology horizon scan, spring 2026",
+      "url": "https://www.nti.org/analysis/articles/aixbio-horizon-scan-spring-2026/"
+    },
+    {
+      "id": "nti-dna",
+      "title": "Nuclear Threat Initiative · analysis of the new US synthesis screening policy, 12 November 2026",
+      "url": "https://www.nti.org/risky-business/new-u-s-dna-screening-policy-covers-federal-grantees-what-about-everyone-else/"
+    },
+    {
+      "id": "crs",
+      "title": "Congressional Research Service via EveryCRSReport · AI and biosecurity issues, IF13269, 16 November 2026",
+      "url": "https://www.everycrsreport.com/files/2026-11-16_IF13269_4760769defddd3a1b57a8e629969e8e908a73419.html"
+    },
+    {
+      "id": "eo-14292",
+      "title": "US Government Publishing Office · Executive Order 14292, signed 5 May 2025",
+      "url": "https://www.govinfo.gov/content/pkg/DCPD-202500561/html/DCPD-202500561.htm"
+    },
+    {
+      "id": "nstm6",
+      "title": "White House · national policy for nucleic acid synthesis screening, November 2026 (not opened)",
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/11/NSTM-6-NASS-Policy.pdf"
+    },
+    {
+      "id": "nih-implementation",
+      "title": "National Institutes of Health · implementation notice for the 2025 executive order (not opened)",
+      "url": "https://grants.nih.gov/grants/guide/notice-files/NOT-OD-25-112.html"
+    },
+    {
+      "id": "s3741",
+      "title": "US Senate · Biosecurity Modernization and Innovation Act, bill text (not opened)",
+      "url": "https://www.cotton.senate.gov/imo/media/doc/biosecurity_modernization_and_innovation_act.pdf"
+    },
+    {
+      "id": "eu-art55",
+      "title": "EU AI Act · Article 55, obligations for models with systemic risk",
+      "url": "https://artificialintelligenceact.eu/article/55/"
+    },
+    {
+      "id": "bwc",
+      "title": "UN Geneva · media advisory on the final session of the BWC working group, 2 December 2026",
+      "url": "https://www.ungeneva.org/en/news-media/press-release/2026/12/final-session-working-group-strengthening-biological-weapons"
+    },
+    {
+      "id": "openai-agent-bio",
+      "title": "OpenAI Deployment Safety Hub · safeguards for high biological and chemical risk, 17 July 2025",
+      "url": "https://deploymentsafety.openai.com/chatgpt-agent/safeguards-for-high-biological-and-chemical-risk"
+    },
+    {
+      "id": "openai-gpt5-card",
+      "title": "OpenAI · GPT-5 system card (PDF, not opened)",
+      "url": "https://cdn.openai.com/gpt-5-system-card.pdf"
+    },
+    {
+      "id": "fmf-agents",
+      "title": "Frontier Model Forum · issue brief on frontier AI agents and biological tools (not opened)",
+      "url": "https://www.frontiermodelforum.org/uploads/2026/07/FMF-Issue-Brief-Frontier-AI-Agents-and-Biological-Tools-Preliminary-Risks-and-Considerations.pdf"
+    },
+    {
+      "id": "fmf-grants",
+      "title": "Frontier Model Forum · update on grant-making for AI and biology risk (not opened)",
+      "url": "https://www.frontiermodelforum.org/updates/latest-from-the-fmf-grant-making-to-address-ai-bio-risk-challenges/"
+    },
+    {
+      "id": "bluedot",
+      "title": "BlueDot · course listings, including a biosecurity course",
+      "url": "https://bluedot.org/courses"
+    },
+    {
+      "id": "eighty-k-bio",
+      "title": "80,000 Hours · career review on pandemic prevention and biosecurity, updated May 2026",
+      "url": "https://80000hours.org/career-reviews/biorisk-research/"
+    },
+    {
+      "id": "lsvp-support",
+      "title": "Anthropic support · page on the Life Sciences Verification Program (not opened)",
+      "url": "https://support.claude.com/en/articles/16975617-what-is-the-life-sciences-verification-program"
+    }
+  ],
+  "reviewedOn": null,
+  "evidenceUpdatedOn": "2026-12-10",
+  "status": "draft"
+}
