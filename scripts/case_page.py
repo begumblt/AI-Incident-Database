@@ -273,6 +273,32 @@ SECTIONS = (
      "How this record was checked and what could not be"),
 )
 
+# The case page's two reading paths, shown as tabs on the right. Each lists its sections in
+# reading order; the timeline, verification notes and sources belong to both.
+GROUPS = (
+    ("general", "General", "For every reader",
+     (("general", "General overview"), ("relevance", "Why it matters"), ("timeline", "Timeline"),
+      ("governance", "Advocacy & governance"), ("verification", "Verification"), ("sources", "Sources"))),
+    ("technical", "Technical", "For technical readers",
+     (("technical", "Technical overview"), ("gaps", "Gaps in safety"), ("research", "Current research"),
+      ("timeline", "Timeline"), ("verification", "Verification"), ("sources", "Sources"))),
+)
+
+
+def side_nav(present: set[str]) -> str:
+    """The right-hand reading paths. Without JavaScript both lists show and link into the
+    long page; case.js turns them into the General and Technical tabs."""
+    tabs = "".join(f'<button type="button" role="tab" id="tab-{g}" data-group="{g}" aria-selected="false">'
+                   f'{escape(name)}</button>' for g, name, _, _ in GROUPS)
+    out = [f'<div class="side-tabs" role="tablist" aria-label="Reading path" hidden>{tabs}</div>']
+    for g, name, intro, items in GROUPS:
+        links = "".join(f'<li><a href="#{sid}">{escape(label)}</a></li>' for sid, label in items if sid in present)
+        out.append(f'<nav class="side-group" data-group="{g}" aria-label="{escape(name)} sections">'
+                   f'<p class="side-h">{escape(name)} <span>{escape(intro)}</span></p>'
+                   f'<p class="side-intro">{escape(intro)}</p><ul>{links}</ul></nav>')
+    return '<aside class="case-side"><div class="side-in">' + "".join(out) + "</div></aside>"
+
+
 # How well a claim is established (paragraph field `label`): (short name, what it means).
 LABELS = {
     "established": ("Established", "A primary source we opened states it, or two independent "
@@ -635,7 +661,6 @@ def render_case(record) -> str:
     tags = "".join(f'<span class="tag">{text(f)}</span>' for f in record["fields"])
     basis = (f'<details class="basis"><summary>Why this date</summary>'
              f'<p>{text(record["dateBasis"])}</p></details>' if record.get("dateBasis") else "")
-    nav = "".join(f'<a href="#{sid}">{escape(name)}</a>' for sid, name in bar)
     title = escape(record["title"])
 
     return f"""<!doctype html>
@@ -646,14 +671,15 @@ def render_case(record) -> str:
 <main id="main">
 {"" if reviewed else review_notice("This case was written from checked sources. Our team will go over "
                                    "its claims and links soon.").replace("#method-link", "../../index.html#method")}
-<section class="case-hero"><div class="case-hero-art" aria-hidden="true">{wave_svg(seed=sum(map(ord, record["slug"])), quiet=True)}</div><div class="wrap">
+<div class="wrap case-layout"><div class="case-main">
+<header class="case-hero">
 <p class="crumbs"><a href="../../index.html#incidents">Incidents</a> <span aria-hidden="true">/</span> {text(record["displayDate"])}</p>
 <div class="hero-tags">{draft_note}{tags}</div>
 <h1>{text(record["title"])}</h1>
 {lead}{glance_html}{marks}{basis}
-</div></section>
-<nav class="viewbar" aria-label="Sections"><div class="wrap">{nav}</div></nav>
-<div class="wrap case-body">{timeline}{"".join(sections)}{references}</div>
+</header>
+<div class="case-body">{timeline}{"".join(sections)}{references}</div></div>
+{side_nav({sid for sid, _ in bar})}</div>
 {next_band("This record links each problem to the research and governance work on it. "
            "Wherever you are, these are good places to start.")}
 </main>
