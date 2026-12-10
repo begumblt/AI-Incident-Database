@@ -277,9 +277,9 @@ SECTIONS = (
 # what someone building technical skills needs; the timeline, verification notes and
 # sources concern both, so each is a tab of its own.
 GROUPS = (
-    ("general", "General", "What happened, why it matters, what can be done",
+    ("general", "General", "For readers from any background",
      (("general", "General overview"), ("relevance", "Why it matters"), ("governance", "Advocacy & governance"))),
-    ("technical", "Technical", "How it happened, what is missing, the research",
+    ("technical", "Technical", "For readers with a technical background, or building one",
      (("technical", "Technical overview"), ("gaps", "Gaps in safety"), ("research", "Research and where to start"))),
     ("timeline", "Timeline", "", (("timeline", "Timeline"),)),
     ("verification", "Verification", "", (("verification", "Verification"),)),
