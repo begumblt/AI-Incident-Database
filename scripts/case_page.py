@@ -273,30 +273,39 @@ SECTIONS = (
      "How this record was checked and what could not be"),
 )
 
-# The case page's two reading paths, shown as tabs on the right. Each lists its sections in
-# reading order; the timeline, verification notes and sources belong to both.
+# The case page's tabs, on the right. General holds what matters to every reader, Technical
+# what someone building technical skills needs; the timeline, verification notes and
+# sources concern both, so each is a tab of its own.
 GROUPS = (
     ("general", "General", "For every reader",
-     (("general", "General overview"), ("relevance", "Why it matters"), ("timeline", "Timeline"),
-      ("governance", "Advocacy & governance"), ("verification", "Verification"), ("sources", "Sources"))),
-    ("technical", "Technical", "For technical readers",
-     (("technical", "Technical overview"), ("gaps", "Gaps in safety"), ("research", "Current research"),
-      ("timeline", "Timeline"), ("verification", "Verification"), ("sources", "Sources"))),
+     (("general", "General overview"), ("relevance", "Why it matters"), ("governance", "Advocacy & governance"))),
+    ("technical", "Technical", "For technical readers and those upskilling",
+     (("technical", "Technical overview"), ("gaps", "Gaps in safety"), ("research", "Research and where to start"))),
+    ("timeline", "Timeline", "", (("timeline", "Timeline"),)),
+    ("verification", "Verification", "", (("verification", "Verification"),)),
+    ("sources", "Sources", "", (("sources", "Sources"),)),
 )
 
 
 def side_nav(present: set[str]) -> str:
-    """The right-hand reading paths. Without JavaScript both lists show and link into the
-    long page; case.js turns them into the General and Technical tabs."""
-    tabs = "".join(f'<button type="button" role="tab" id="tab-{g}" data-group="{g}" aria-selected="false">'
-                   f'{escape(name)}</button>' for g, name, _, _ in GROUPS)
-    out = [f'<div class="side-tabs" role="tablist" aria-label="Reading path" hidden>{tabs}</div>']
-    for g, name, intro, items in GROUPS:
-        links = "".join(f'<li><a href="#{sid}">{escape(label)}</a></li>' for sid, label in items if sid in present)
-        out.append(f'<nav class="side-group" data-group="{g}" aria-label="{escape(name)} sections">'
-                   f'<p class="side-h">{escape(name)} <span>{escape(intro)}</span></p>'
-                   f'<p class="side-intro">{escape(intro)}</p><ul>{links}</ul></nav>')
-    return '<aside class="case-side"><div class="side-in">' + "".join(out) + "</div></aside>"
+    """The tabs on the right. Without JavaScript they are a plain list of links into the long
+    page; case.js turns them into tabs that show one section at a time."""
+    items = []
+    for g, name, intro, sections in GROUPS:
+        sections = [(sid, label) for sid, label in sections if sid in present]
+        if not sections:
+            continue
+        sub = ""
+        if g in ("general", "technical"):
+            sub = '<ul class="path-sub">' + "".join(
+                f'<li><a href="#{sid}">{escape(label)}</a></li>' for sid, label in sections) + "</ul>"
+        note = f'<span class="path-note">{escape(intro)}</span>' if intro else ""
+        items.append(f'<li class="path" data-group="{g}"><a class="path-tab" href="#{sections[0][0]}">'
+                     f'<span class="path-name">{escape(name)}</span>{note}</a>{sub}</li>')
+        if g == "technical":
+            items.append('<li class="path-rule" aria-hidden="true"></li>')
+    return ('<aside class="case-side"><nav class="paths" aria-label="Sections of this case">'
+            '<ul class="path-list">' + "".join(items) + "</ul></nav></aside>")
 
 
 # How well a claim is established (paragraph field `label`): (short name, what it means).
