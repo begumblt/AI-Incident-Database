@@ -279,7 +279,7 @@ SECTIONS = (
 GROUPS = (
     ("general", "General", "For readers from any background",
      (("general", "General overview"), ("relevance", "Why it matters"), ("governance", "Advocacy & governance"))),
-    ("technical", "Technical", "For readers with a technical background, or building one",
+    ("technical", "Technical", "For readers with or building a technical background",
      (("technical", "Technical overview"), ("gaps", "Gaps in safety"), ("research", "Research and where to start"))),
     ("timeline", "Timeline", "", (("timeline", "Timeline"),)),
     ("verification", "Verification", "", (("verification", "Verification"),)),
