@@ -12,6 +12,7 @@ their source and show its domain.
 The paragraph, label and timeline helpers here are also used by the overview
 (scripts/overview_page.py), so both pages mark claims the same way.
 """
+import hashlib
 import math
 import random
 import re
@@ -151,8 +152,15 @@ def here_marker(x: float, y: float, size: float, cls: str, label_dx: float = 0) 
 
 def head_extras(prefix: str = "") -> str:
     """Favicon, and the light/dark switch, which runs before the page paints."""
-    return (f'<link rel="icon" href="{prefix}assets/faultwake-mark.svg" type="image/svg+xml">'
+    return (f'<link rel="icon" href="{prefix}assets/faultwake-icon.svg?v={ICON_VERSION}" type="image/svg+xml">'
+            f'<link rel="icon" href="{prefix}assets/favicon-32.png?v={ICON_VERSION}" sizes="32x32" type="image/png">'
+            f'<link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png?v={ICON_VERSION}">'
             f'<script src="{prefix}assets/mode.js"></script>')
+
+
+# The tab icon's content hash, so browsers drop a cached older icon.
+ICON_VERSION = hashlib.sha256(
+    (Path(__file__).resolve().parent.parent / "assets" / "faultwake-icon.svg").read_bytes()).hexdigest()[:10]
 
 
 def site_header(prefix: str = "") -> str:
